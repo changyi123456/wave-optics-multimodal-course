@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 430" role="img" aria-labelledby="title desc">
+  <title id="title">單狹縫繞射實驗器材位置示意</title>
+  <desc id="desc">低功率雷射、單狹縫片與白色屏幕由左至右排列，圖中不畫光線路徑。</desc>
+  <defs>
+    <linearGradient id="bench" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#183f3b"/>
+      <stop offset="0.55" stop-color="#2b655f"/>
+      <stop offset="1" stop-color="#183f3b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#0b1727" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="430" rx="26" fill="#f7faf8"/>
+  <text x="42" y="48" fill="#173c38" font-family="system-ui, sans-serif" font-size="26" font-weight="800">器材空間位置示意</text>
+  <text x="42" y="77" fill="#8b5142" font-family="system-ui, sans-serif" font-size="17" font-weight="750">非等比例圖・不表示光線路徑</text>
+
+  <rect x="72" y="346" width="1256" height="26" rx="13" fill="url(#bench)"/>
+  <rect x="122" y="372" width="1156" height="12" rx="6" fill="#0b1727" opacity="0.25"/>
+
+  <g filter="url(#shadow)">
+    <rect x="125" y="236" width="280" height="78" rx="38" fill="#143f3b"/>
+    <rect x="350" y="252" width="86" height="45" rx="15" fill="#0b1727"/>
+    <circle cx="165" cy="275" r="26" fill="#e16f50"/>
+    <rect x="226" y="316" width="84" height="30" rx="8" fill="#355d58"/>
+    <text x="265" y="222" text-anchor="middle" fill="#173c38" font-family="system-ui, sans-serif" font-size="24" font-weight="850">低功率雷射</text>
+    <text x="265" y="408" text-anchor="middle" fill="#60736f" font-family="system-ui, sans-serif" font-size="18" font-weight="700">固定於光凳上</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="590" y="108" width="98" height="230" rx="12" fill="#102b29"/>
+    <rect x="632" y="176" width="14" height="95" rx="7" fill="#ffffff"/>
+    <rect x="610" y="338" width="58" height="18" rx="6" fill="#355d58"/>
+    <text x="639" y="86" text-anchor="middle" fill="#173c38" font-family="system-ui, sans-serif" font-size="24" font-weight="850">單狹縫片</text>
+    <text x="639" y="408" text-anchor="middle" fill="#60736f" font-family="system-ui, sans-serif" font-size="18" font-weight="700">狹縫寬約 0.05–0.10 mm</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1044" y="86" width="250" height="250" rx="12" fill="#fffdf8" stroke="#167c78" stroke-width="9"/>
+    <rect x="1148" y="337" width="42" height="20" rx="5" fill="#355d58"/>
+    <text x="1169" y="64" text-anchor="middle" fill="#173c38" font-family="system-ui, sans-serif" font-size="24" font-weight="850">白色屏幕</text>
+    <text x="1169" y="408" text-anchor="middle" fill="#60736f" font-family="system-ui, sans-serif" font-size="18" font-weight="700">面向狹縫、保持直立</text>
+  </g>
+
+  <g fill="none" stroke="#c98c2f" stroke-width="4">
+    <path d="M700 318v26M1028 318v26M700 337h328"/>
+  </g>
+  <text x="864" y="310" text-anchor="middle" fill="#7c561d" font-family="system-ui, sans-serif" font-size="22" font-weight="850">屏距可取約 1.5 m</text>
+  <g transform="translate(486 112)">
+    <rect width="365" height="50" rx="25" fill="#dcefeb"/>
+    <text x="182.5" y="32" text-anchor="middle" fill="#12645f" font-family="system-ui, sans-serif" font-size="19" font-weight="800">三者中心大致等高，沿同一直線排列</text>
+  </g>
+</svg>

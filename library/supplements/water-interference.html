@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水波槽實驗室：干涉與法拉第波</title>
+    <meta name="description" content="水波的干涉繞射互動物理模擬：可即時調整參數、播放與觀察數據圖表，適合高中物理教學與自學。AI PHYSICS 高中物理模擬實驗室。">
+    <meta property="og:title" content="水波槽實驗室：干涉與法拉第波">
+    <meta property="og:description" content="水波的干涉繞射互動物理模擬：可即時調整參數、播放與觀察數據圖表，適合高中物理教學與自學。AI PHYSICS 高中物理模擬實驗室。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="水波的干涉繞射.png">
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            background-color: #001133;
+            color: #fff;
+            user-select: none;
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+
+        #ui-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 20, 60, 0.85);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #44aaff;
+            width: 300px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #44aaff;
+            text-align: center;
+            border-bottom: 1px solid #44aaff;
+            padding-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #88ccff;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            border-left: 3px solid #44aaff;
+            padding-left: 8px;
+            font-weight: bold;
+        }
+
+        .control-group {
+            margin-bottom: 12px;
+        }
+
+        /* 隱藏區塊用 */
+        .hidden {
+            display: none !important;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #eee;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: #44aaff;
+            height: 6px;
+            border-radius: 3px;
+        }
+        
+        input[type="checkbox"], input[type="radio"] {
+            accent-color: #44aaff;
+            margin-right: 8px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #ccc;
+        }
+        
+        .radio-label:hover {
+            color: #fff;
+        }
+
+        input[type="radio"]:checked + span {
+            color: #44aaff;
+            font-weight: bold;
+        }
+
+        .value-display {
+            font-weight: bold;
+            color: #44aaff;
+            font-family: monospace;
+        }
+        
+        /* 新增：顯示目前的共振模態 */
+        #mode-display {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 13px;
+            color: #ffcc00;
+            font-weight: bold;
+            background: rgba(0,0,0,0.3);
+            padding: 4px;
+            border-radius: 4px;
+        }
+
+        .instruction {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #aaa;
+            line-height: 1.5;
+            border-top: 1px solid #444;
+            padding-top: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        #pause-btn {
+            background-color: #44aaff;
+            color: #000;
+        }
+
+        #pause-btn:hover {
+            background-color: #3399ff;
+        }
+
+        #pause-btn.paused {
+            background-color: #ffaa00;
+        }
+        
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #44aaff;
+            font-size: 24px;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .audio-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #335577;
+            margin-bottom: 10px;
+            transition: opacity 0.3s;
+        }
+    </style>
+    <!-- Load Three.js from CDN -->
+    <script src="../../media/第1節/vendor/three.r128.min.js"></script>
+    <!-- Load OrbitControls -->
+    <script src="../../media/第1節/vendor/OrbitControls.r128.js"></script>
+
+    <style id="elastic-onepage">
+    /* 彈性一頁式：內容塞得下時維持單一畫面；塞不下（小螢幕/控制項多）時自動允許捲動，畫布保留最小高度不被壓扁 */
+    html { height: auto !important; min-height: 100%; }
+    body { height: auto !important; min-height: 100dvh; overflow-y: auto !important; overflow-x: hidden; }
+    .flex-1:has(canvas), .flex-grow:has(canvas),
+    #canvas-container, #canvasContainer, .canvas-container, .simulation-area,
+    #simulation-container, #simulation-area,
+    main:has(canvas) { min-height: min(45vh, 420px); }
+    </style>
+</head>
+<body>
+
+    <div id="loading">載入實驗室模型中...</div>
+
+    <div id="ui-container">
+        <h1>水波槽實驗室</h1>
+        
+        <div class="section-title">實驗模式 (Mode)</div>
+        <div class="radio-group">
+            <label class="radio-label">
+                <input type="radio" name="mode" value="interference" checked>
+                <span>雙狹縫干涉</span>
+            </label>
+            <label class="radio-label">
+                <input type="radio" name="mode" value="faraday">
+                <span>二維法拉第波</span>
+            </label>
+        </div>
+
+        <div class="section-title">物理參數</div>
+        
+        <div class="control-group" id="group-separation">
+            <label>
+                波源距離 (Separation)
+                <span id="val-separation" class="value-display">10.0 cm</span>
+            </label>
+            <input type="range" id="separation" min="0" max="40" step="0.5" value="10.0">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span id="label-amplitude">振幅 (Amplitude)</span>
+                <span id="val-amplitude" class="value-display">1.0</span>
+            </label>
+            <input type="range" id="amplitude" min="0.1" max="3.0" step="0.1" value="1.0">
+        </div>
+
+        <div class="control-group">
+            <label>
+                <span id="label-frequency">頻率 (Frequency)</span>
+                <span id="val-frequency" class="value-display">1.0 Hz</span>
+            </label>
+            <input type="range" id="frequency" min="0.2" max="3.0" step="0.05" value="1.0">
+            <!-- 新增模態顯示 -->
+            <div id="mode-display" class="hidden">共振模態 (n, m): 2, 2</div>
+        </div>
+
+        <div class="control-group">
+            <label>
+                模擬速度 (Speed)
+                <span id="val-speed" class="value-display">1.0x</span>
+            </label>
+            <input type="range" id="speed" min="0" max="3.0" step="0.1" value="1.0">
+        </div>
+
+        <div id="audio-control-group" class="hidden">
+            <div class="section-title">音效回饋 (Audio)</div>
+            <div class="audio-box">
+                <label style="justify-content: flex-start; align-items: center; cursor: pointer;">
+                    <input type="checkbox" id="audio-enabled">
+                    <span>開啟音效同步 (Enable Sound)</span>
+                </label>
+                <div style="font-size: 11px; color: #88aaff; margin-top: 5px;">
+                    * 聽覺輔助：頻率 20~300 Hz
+                </div>
+            </div>
+        </div>
+
+        <button id="pause-btn">暫停 (Pause)</button>
+
+        <div class="instruction">
+            • <b>干涉模式</b>：觀察雙波源疊加後形成的振幅最大與振幅為零位置。<br>
+            • <b>法拉第波</b>：模擬容器共振。調整頻率可觀察不同的<b>幾何駐波圖形 (Chladni Patterns)</b>。<br>
+        </div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <script>
+        // 全域變數
+        let scene, camera, renderer, controls;
+        let planeMesh, source1Mesh, source2Mesh;
+        let time = 0;
+        let isPaused = false;
+        
+        // 音效
+        let audioCtx;
+        let oscillator;
+        let gainNode;
+        let isAudioInitialized = false;
+
+        // 參數
+        const params = {
+            mode: 'interference', 
+            separation: 10.0,
+            amplitude: 1.0,
+            frequency: 1.0,   
+            speed: 1.0,
+            audioEnabled: false,
+            // 內部計算用的模態參數 (法拉第波)
+            n: 1,
+            m: 1
+        };
+
+        const PLANE_SIZE = 60;
+        const SEGMENTS = 150; 
+
+        function init() {
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x001133); 
+            scene.fog = new THREE.FogExp2(0x001133, 0.012);
+
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 60, 70); 
+            camera.lookAt(0, 0, 0);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxPolarAngle = Math.PI / 2 - 0.1;
+
+            // 水面
+            const geometry = new THREE.PlaneGeometry(PLANE_SIZE, PLANE_SIZE, SEGMENTS, SEGMENTS);
+            
+            const material = new THREE.MeshPhysicalMaterial({ 
+                color: 0x0066cc,
+                side: THREE.DoubleSide,
+                transparent: true,
+                opacity: 0.85,
+                roughness: 0.1,
+                metalness: 0.2,
+                reflectivity: 0.9,
+                clearcoat: 1.0,
+                clearcoatRoughness: 0.1,
+                vertexColors: true,
+                flatShading: false
+            });
+
+            planeMesh = new THREE.Mesh(geometry, material);
+            planeMesh.rotation.x = -Math.PI / 2;
+            planeMesh.receiveShadow = true;
+            scene.add(planeMesh);
+
+            const count = geometry.attributes.position.count;
+            geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
+
+            // 邊框
+            const tankGeometry = new THREE.BoxGeometry(PLANE_SIZE + 2, 5, PLANE_SIZE + 2);
+            const tankMaterial = new THREE.MeshPhysicalMaterial({
+                color: 0xaaaaaa,
+                transparent: true,
+                opacity: 0.2,
+                roughness: 0.5,
+                metalness: 0.8,
+                side: THREE.BackSide
+            });
+            const tankMesh = new THREE.Mesh(tankGeometry, tankMaterial);
+            tankMesh.position.y = -2.5; 
+            scene.add(tankMesh);
+
+            // 波源
+            const sphereGeo = new THREE.SphereGeometry(0.8, 16, 16);
+            const sphereMat = new THREE.MeshStandardMaterial({ 
+                color: 0xffaa00, 
+                emissive: 0xff4400,
+                emissiveIntensity: 0.5
+            });
+            
+            source1Mesh = new THREE.Mesh(sphereGeo, sphereMat);
+            source2Mesh = new THREE.Mesh(sphereGeo, sphereMat);
+            
+            scene.add(source1Mesh);
+            scene.add(source2Mesh);
+
+            // 燈光
+            const ambientLight = new THREE.AmbientLight(0x224466, 0.6); 
+            scene.add(ambientLight);
+
+            const mainLight = new THREE.DirectionalLight(0xffffff, 1.2);
+            mainLight.position.set(10, 50, 20);
+            mainLight.castShadow = true;
+            mainLight.shadow.mapSize.width = 2048;
+            mainLight.shadow.mapSize.height = 2048;
+            mainLight.shadow.camera.near = 0.5;
+            mainLight.shadow.camera.far = 500;
+            mainLight.shadow.camera.left = -40;
+            mainLight.shadow.camera.right = 40;
+            mainLight.shadow.camera.top = 40;
+            mainLight.shadow.camera.bottom = -40;
+            scene.add(mainLight);
+
+            const pointLight = new THREE.PointLight(0x00d2ff, 0.8, 100);
+            pointLight.position.set(-20, 15, -20);
+            scene.add(pointLight);
+
+            document.getElementById('loading').style.opacity = 0;
+
+            setupUI();
+            requestAnimationFrame(animate);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        // --- 音效 ---
+        function initAudio() {
+            if (isAudioInitialized) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            oscillator = audioCtx.createOscillator();
+            gainNode = audioCtx.createGain();
+            oscillator.type = 'sine';
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+            oscillator.start();
+            isAudioInitialized = true;
+        }
+
+        function updateAudio() {
+            if (!isAudioInitialized) return;
+            if (params.mode !== 'faraday' || !params.audioEnabled || isPaused) {
+                gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+                return;
+            }
+            const targetFreq = params.frequency * 100;
+            const targetGain = params.amplitude * 0.1;
+            oscillator.frequency.setTargetAtTime(targetFreq, audioCtx.currentTime, 0.1);
+            gainNode.gain.setTargetAtTime(targetGain, audioCtx.currentTime, 0.1);
+        }
+
+        // --- UI 更新與計算 ---
+        function updateFrequencyLogic() {
+            const val = params.frequency;
+            const labelEl = document.getElementById('val-frequency');
+            const modeDisplay = document.getElementById('mode-display');
+
+            if (params.mode === 'interference') {
+                labelEl.innerText = val.toFixed(1) + " Hz";
+                modeDisplay.classList.add('hidden');
+            } else {
+                // 法拉第波：根據頻率計算共振模態 (n, m)
+                const hz = Math.round(val * 100);
+                labelEl.innerText = hz + " Hz";
+                
+                // 這裡模擬物理現象：頻率越高，駐波的節數 (n, m) 越多
+                // 將 0.2~3.0 對應到大約 1~10 的模態
+                let n = Math.floor(val * 2) + 1;
+                let m = Math.floor(val * 2.5) + 1;
+                
+                // 為了讓圖形更多樣，偶爾改變對稱性
+                if (Math.floor(val * 10) % 2 === 0) {
+                    m = n + 2; 
+                }
+
+                params.n = n;
+                params.m = m;
+                
+                modeDisplay.innerText = `共振模態 (n, m): ${n}, ${m}`;
+                modeDisplay.classList.remove('hidden');
+            }
+        }
+
+        function setupUI() {
+            const sepInput = document.getElementById('separation');
+            const ampInput = document.getElementById('amplitude');
+            const freqInput = document.getElementById('frequency');
+            const speedInput = document.getElementById('speed');
+            const pauseBtn = document.getElementById('pause-btn');
+            const audioCheck = document.getElementById('audio-enabled');
+            const modeRadios = document.querySelectorAll('input[name="mode"]');
+            const groupSeparation = document.getElementById('group-separation');
+            const audioGroup = document.getElementById('audio-control-group');
+            const labelAmp = document.getElementById('label-amplitude');
+            const labelFreq = document.getElementById('label-frequency');
+
+            function updateModeUI() {
+                if (params.mode === 'faraday') {
+                    source1Mesh.visible = false;
+                    source2Mesh.visible = false;
+                    groupSeparation.classList.add('hidden');
+                    audioGroup.classList.remove('hidden');
+                    labelAmp.innerText = "振幅 / 音量 (Amplitude)";
+                    labelFreq.innerText = "頻率 / 音高 (Frequency)";
+                } else {
+                    source1Mesh.visible = true;
+                    source2Mesh.visible = true;
+                    groupSeparation.classList.remove('hidden');
+                    audioGroup.classList.add('hidden');
+                    labelAmp.innerText = "振幅 (Amplitude)";
+                    labelFreq.innerText = "頻率 (Frequency)";
+                    
+                    if (isAudioInitialized && gainNode) {
+                        gainNode.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+                    }
+                }
+                updateFrequencyLogic();
+            }
+
+            modeRadios.forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    params.mode = e.target.value;
+                    updateModeUI();
+                });
+            });
+
+            sepInput.addEventListener('input', (e) => {
+                params.separation = parseFloat(e.target.value);
+                document.getElementById('val-separation').innerText = params.separation.toFixed(1) + " cm";
+            });
+
+            ampInput.addEventListener('input', (e) => {
+                params.amplitude = parseFloat(e.target.value);
+                document.getElementById('val-amplitude').innerText = params.amplitude.toFixed(1);
+            });
+
+            freqInput.addEventListener('input', (e) => {
+                params.frequency = parseFloat(e.target.value);
+                updateFrequencyLogic();
+            });
+
+            speedInput.addEventListener('input', (e) => {
+                params.speed = parseFloat(e.target.value);
+                document.getElementById('val-speed').innerText = params.speed.toFixed(1) + "x";
+            });
+
+            audioCheck.addEventListener('change', (e) => {
+                params.audioEnabled = e.target.checked;
+                if (params.audioEnabled) {
+                    if (!isAudioInitialized) initAudio();
+                    else if (audioCtx.state === 'suspended') audioCtx.resume();
+                }
+            });
+
+            pauseBtn.addEventListener('click', () => {
+                isPaused = !isPaused;
+                if (isPaused) {
+                    pauseBtn.innerText = "繼續 (Resume)";
+                    pauseBtn.classList.add("paused");
+                } else {
+                    pauseBtn.innerText = "暫停 (Pause)";
+                    pauseBtn.classList.remove("paused");
+                    if (params.audioEnabled && audioCtx && audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+                }
+            });
+
+            updateModeUI();
+        }
+
+        // --- 物理計算 ---
+
+        function calculateInterference(x, y, t, k, A) {
+            const halfSep = params.separation / 2;
+            const sourceLocalY = -PLANE_SIZE / 2 + 4;
+            const s1x = -halfSep;
+            const s1y = sourceLocalY;
+            const s2x = halfSep;
+            const s2y = sourceLocalY;
+
+            source1Mesh.position.set(s1x, 0, -s1y);
+            source2Mesh.position.set(s2x, 0, -s2y);
+
+            const dist1 = Math.sqrt((x - s1x) ** 2 + (y - s1y) ** 2);
+            const dist2 = Math.sqrt((x - s2x) ** 2 + (y - s2y) ** 2);
+
+            const wave1 = A * Math.cos(k * dist1 - t) / (Math.sqrt(dist1) + 1);
+            const wave2 = A * Math.cos(k * dist2 - t) / (Math.sqrt(dist2) + 1);
+            
+            return wave1 + wave2;
+        }
+
+        function calculateFaraday(x, y, t, A) {
+            // 使用 Chladni 駐波公式來模擬複雜的幾何圖形
+            // 公式變形： cos(n*pi*x/L)*cos(m*pi*y/L) - cos(m*pi*x/L)*cos(n*pi*y/L)
+            
+            // 歸一化座標 (-1 ~ 1)
+            const nx = x / (PLANE_SIZE / 2);
+            const ny = y / (PLANE_SIZE / 2);
+            
+            const n = params.n;
+            const m = params.m;
+            
+            // 讓時間震盪頻率跟 n, m 相關，讓高頻看起來震動較快
+            const omega = t * (1 + (n+m)/5);
+
+            // Chladni 類型 1 (對稱減法，產生交叉線)
+            // 為了讓波形更豐富，我們混合一些 sin 和 cos
+            const pi = Math.PI;
+            
+            let val = 0;
+            
+            // 根據 m, n 的奇偶性選擇不同的駐波方程，增加圖案多樣性
+            if ((n+m) % 2 === 0) {
+                 val = (Math.cos(n * pi * nx) * Math.cos(m * pi * ny) - 
+                        Math.cos(m * pi * nx) * Math.cos(n * pi * ny));
+            } else {
+                 val = (Math.sin(n * pi * nx) * Math.sin(m * pi * ny) + 
+                        Math.sin(m * pi * nx) * Math.sin(n * pi * ny));
+            }
+            
+            // 加上時間項的震盪 (駐波)
+            return A * val * Math.cos(omega) * 0.8;
+        }
+
+        function updateWaves() {
+            const positionAttribute = planeMesh.geometry.attributes.position;
+            const colorAttribute = planeMesh.geometry.attributes.color;
+            const positions = positionAttribute.array;
+            const colors = colorAttribute.array;
+            const vertexCount = positionAttribute.count;
+
+            const k = params.frequency * 1.5; 
+            const t = time;
+            const A = Math.max(0.001, params.amplitude);
+
+            const baseColor = new THREE.Color(0x004488);
+            const crestColor = new THREE.Color(0x88ccff);
+            const troughColor = new THREE.Color(0x002244);
+
+            for (let i = 0; i < vertexCount; i++) {
+                const x = positions[i * 3];
+                const y = positions[i * 3 + 1];
+                let z = 0;
+
+                if (params.mode === 'faraday') {
+                    // 法拉第波不需要 k，因為幾何圖形由 m, n 決定
+                    z = calculateFaraday(x, y, t, A);
+                } else {
+                    z = calculateInterference(x, y, t, k, A);
+                }
+                
+                if (isNaN(z)) z = 0;
+
+                positions[i * 3 + 2] = z;
+
+                let mixRatio = (z / (A * 1.2)) * 0.5 + 0.5;
+                mixRatio = Math.max(0, Math.min(1, mixRatio));
+
+                let finalColor;
+                if (mixRatio > 0.5) {
+                    finalColor = baseColor.clone().lerp(crestColor, (mixRatio - 0.5) * 2);
+                } else {
+                    finalColor = troughColor.clone().lerp(baseColor, mixRatio * 2);
+                }
+
+                colors[i * 3] = finalColor.r;
+                colors[i * 3 + 1] = finalColor.g;
+                colors[i * 3 + 2] = finalColor.b;
+            }
+
+            positionAttribute.needsUpdate = true;
+            colorAttribute.needsUpdate = true;
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        let lastTime = 0;
+
+        function animate(timestamp) {
+            requestAnimationFrame(animate);
+            if (timestamp === undefined) return;
+            if (!lastTime) {
+                lastTime = timestamp;
+                return;
+            }
+            const deltaTime = (timestamp - lastTime) / 1000;
+            lastTime = timestamp;
+            if (isNaN(deltaTime)) return;
+
+            if (!isPaused) {
+                time += deltaTime * params.speed * 5; 
+                if (isNaN(time)) time = 0;
+                updateWaves();
+            }
+
+            updateAudio();
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        init();
+
+    </script>
+
+<!-- 返回首頁按鈕 (auto-added) -->
+<a href="../../index.html" target="_top" title="返回教材入口" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(255,255,255,.95);color:#2563eb;border:1px solid #bfdbfe;border-radius:9999px;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:500;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)">&#8962; 返回教材入口</a>
+</body>
+</html>

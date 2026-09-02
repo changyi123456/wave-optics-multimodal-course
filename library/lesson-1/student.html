@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e4f4a">
+  <meta name="description" content="高中物理第1節：從繩波脈衝相遇，定性理解建設性干涉、破壞性干涉與雙點波源的水波干涉。">
+  <title>第1節｜波的疊加與水波干涉</title>
+  <link rel="stylesheet" href="../../media/第1節/styles.css?v=20260831-1">
+  <link rel="stylesheet" href="../../backlink.css">
+</head>
+<body>
+  <a class="skip-link" href="#lesson-main">跳到課程內容</a>
+
+  <header class="app-header">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M4 25c6-15 12 15 20 0s14 15 20 0"/><path d="M4 34h40"/></svg>
+      </div>
+      <div>
+        <p class="eyebrow">干涉與繞射 · 第 1 節／共 3 節</p>
+        <h1>波的疊加與水波干涉</h1>
+      </div>
+    </div>
+    <div class="header-tools">
+      <div class="save-state" id="save-state" aria-live="polite"><span></span>尚未開始</div>
+      <button class="btn btn-quiet btn-sm" id="download-progress" type="button">下載目前紀錄</button>
+      <button class="icon-btn" id="toggle-menu" type="button" aria-label="開啟課程目錄" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="progress-strip" aria-label="本節課進度">
+    <div class="progress-fill" id="progress-fill"></div>
+    <ol id="progress-dots">
+      <li data-progress="0"><span>開始</span></li>
+      <li data-progress="1"><span>繩波相遇</span></li>
+      <li data-progress="2"><span>水波干涉</span></li>
+      <li data-progress="3"><span>整理繳交</span></li>
+    </ol>
+  </div>
+
+  <div class="app-shell">
+    <aside class="lesson-nav" id="lesson-nav" aria-label="課程活動">
+      <div class="nav-intro">
+        <span class="lesson-chip">50 分鐘</span>
+        <p>一個物理現象完成後，才進入下一個。每個活動內只鎖住還沒完成的預測。</p>
+      </div>
+      <nav>
+        <button class="stage-link is-active" type="button" data-target-stage="0">
+          <span class="stage-number">00</span><span><b>開始上課</b><small>約 2 分鐘</small></span><span class="lock-icon" aria-hidden="true"></span>
+        </button>
+        <button class="stage-link" type="button" data-target-stage="1" disabled>
+          <span class="stage-number">01</span><span><b>繩波脈衝相遇</b><small>0–22 分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
+        </button>
+        <button class="stage-link" type="button" data-target-stage="2" disabled>
+          <span class="stage-number">02</span><span><b>雙點波源水波</b><small>22–47 分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
+        </button>
+        <button class="stage-link" type="button" data-target-stage="3" disabled>
+          <span class="stage-number">03</span><span><b>整理與繳交</b><small>47–50 分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
+        </button>
+      </nav>
+      <div class="nav-footer">
+        <p><b>離線本機版</b>：回答只保存在目前瀏覽器，不會上傳。</p>
+        <button class="text-btn danger-text" id="reset-course" type="button">清除本機紀錄並重來</button>
+      </div>
+    </aside>
+
+    <main id="lesson-main" tabindex="-1">
+      <section class="lesson-stage is-visible" id="stage-0" data-stage="0" aria-labelledby="stage-0-title">
+        <div class="stage-hero intro-hero">
+          <div>
+            <p class="stage-kicker">開始上課 · 約 2 分鐘</p>
+            <h2 id="stage-0-title">兩個波相遇後，波去了哪裡？</h2>
+            <p class="lead">先從看得清楚的繩波開始，再把同一個波的疊加規則用到水面。你會比較重疊前、重疊時與通過後的變化。</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span><i></i><i></i></div>
+        </div>
+
+        <div class="goal-band" aria-label="本節學習重點">
+          <div><span>01</span><p>畫出兩個脈衝完全重疊時的合成波形。</p></div>
+          <div><span>02</span><p>分辨建設性干涉與破壞性干涉。</p></div>
+          <div><span>03</span><p>解釋水面上為什麼同時出現振幅最大與接近不動的線。</p></div>
+        </div>
+
+        <div class="two-column start-grid">
+          <article class="panel form-panel">
+            <div class="panel-heading">
+              <div><p class="section-label">基本資料</p><h3>建立本機作答檔</h3></div>
+              <span class="local-badge">只存在這台裝置</span>
+            </div>
+            <p class="field-help">學生代碼必填，姓名可留白。完成後再由你下載檔案交給老師。</p>
+            <div class="field-grid">
+              <label>班級<input type="text" data-qid="META_CLASS" autocomplete="off" maxlength="24" placeholder="例：高一甲"></label>
+              <label>座號<input type="text" data-qid="META_SEAT" autocomplete="off" maxlength="12" inputmode="numeric" placeholder="例：12"></label>
+              <label>學生代碼 <span class="required">必填</span><input type="text" data-qid="META_STUDENT_CODE" autocomplete="off" maxlength="30" placeholder="例：A101-12" required></label>
+              <label>姓名（可留白）<input type="text" data-qid="META_NAME" autocomplete="off" maxlength="30"></label>
+            </div>
+            <button class="btn btn-primary btn-block" id="start-course" type="button">開始活動一</button>
+            <p class="validation" id="validation-0" role="alert"></p>
+          </article>
+
+          <article class="panel lesson-contract">
+            <p class="section-label">上課方式</p>
+            <h3>先想，再看，最後說清楚</h3>
+            <ol class="contract-list">
+              <li><b>先完成預測</b><span>預測送出後才會打開模擬，避免先看到結果。</span></li>
+              <li><b>用控制鍵比較三個時刻</b><span>相遇前、完全重疊、通過後都要看。</span></li>
+              <li><b>回答時寫出物理關係</b><span>不要只寫「因為畫面是這樣」。</span></li>
+              <li><b>可以修正想法</b><span>重點是說明你看到什麼，以及為什麼改變。</span></li>
+            </ol>
+            <div class="notice"><b>模擬的限制</b>　本課使用理想線性介質；真實水槽還會受到反射、阻尼、水深與波幅衰減影響。</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson-stage" id="stage-1" data-stage="1" aria-labelledby="stage-1-title" hidden>
+        <div class="stage-header">
+          <div><p class="stage-kicker">活動一 · 0–22 分鐘</p><h2 id="stage-1-title">兩個繩波脈衝相遇</h2></div>
+          <span class="phase-badge observe">繩波</span>
+        </div>
+
+        <article class="activity-block prediction-block">
+          <div class="step-heading"><span>先想一想</span><div><h3>完全重疊時，繩子的形狀會怎樣？</h3><p>先完成 Q1。送出後答案會保留，模擬才會出現。</p></div></div>
+          <div class="teacher-prompt">
+            <div class="prompt-icon" aria-hidden="true">問</div>
+            <div><p class="section-label">老師可能會追問</p><p>「你畫的是完全重疊那一刻，還是通過後？兩個向上的脈衝重疊時，中央的振幅會變大還是變小？」</p></div>
+          </div>
+
+          <div class="scenario-response">
+            <article class="panel prediction-scene" aria-label="兩個向上脈衝相遇前">
+              <svg viewBox="0 0 900 230" role="img" aria-labelledby="rope-predict-title rope-predict-desc">
+                <title id="rope-predict-title">兩個等大、向上的脈衝相向移動</title>
+                <desc id="rope-predict-desc">左側向上的脈衝 A 向右，右側向上的脈衝 B 向左，尚未重疊。</desc>
+                <defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/></marker></defs>
+                <path class="rope-axis" d="M40 145H860"/>
+                <path class="wave-a" d="M40 145H170 C205 145 215 58 260 58 C305 58 315 145 350 145 H430"/>
+                <path class="wave-b same-direction" d="M470 145H550 C585 145 595 58 640 58 C685 58 695 145 730 145 H860"/>
+                <path class="motion-a" d="M205 32H330" marker-end="url(#arrowhead)"/>
+                <path class="motion-b" d="M695 32H570" marker-end="url(#arrowhead)"/>
+                <text x="255" y="29">A 向右</text><text x="605" y="29">B 向左</text>
+              </svg>
+              <p class="figure-note">兩個脈衝大小、形狀相同，且位移方向都向上。</p>
+            </article>
+
+            <div class="response-block compact-response">
+              <div class="question-title"><span>學習單 Q1</span><h3>畫出完全重疊時的合成波</h3></div>
+              <div class="draw-toolbar"><p>水平線代表平衡位置。</p><button class="btn btn-quiet btn-sm clear-drawing" type="button" data-canvas-target="draw-rope-q1">清除重畫</button></div>
+              <canvas class="drawing-pad" id="draw-rope-q1" data-drawing-qid="L1_Q01_ROPE_DRAW" data-prediction="rope" width="900" height="280" aria-label="Q1 完全重疊時的合成波繪圖區"></canvas>
+              <label class="fallback-field">若無法畫圖，可改用文字描述
+                <textarea data-qid="L1_Q01_ROPE_DRAW_ALT" data-prediction="rope" rows="2" maxlength="400"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="response-grid">
+            <label class="response-card"><span>Q1</span>兩個脈衝通過彼此後，你預測會怎樣？
+              <select data-qid="L1_Q01_ROPE_AFTER" data-prediction="rope">
+                <option value="">請選擇</option><option>各自以原方向繼續前進</option><option>反彈</option><option>黏在一起</option><option>消失</option><option>其他</option>
+              </select>
+            </label>
+            <label class="response-card"><span>Q1</span>我這樣預測，因為：
+              <textarea data-qid="L1_Q01_ROPE_REASON" data-prediction="rope" rows="4" maxlength="700" placeholder="請同時說明完全重疊時與通過後。"></textarea>
+            </label>
+          </div>
+          <div class="stage-actions"><p class="validation" id="rope-prediction-validation" role="alert"></p><button class="btn btn-primary" id="lock-rope-prediction" type="button">保留 Q1，開啟繩波模擬</button></div>
+        </article>
+
+        <div id="rope-reveal" class="revealed-activity" hidden>
+          <article class="lab-panel">
+            <div class="lab-heading">
+              <div><p class="section-label">操作 Q2</p><h3>繩波脈衝重疊觀察器</h3></div>
+              <div class="model-tag">比較相遇前、完全重疊與通過後</div>
+            </div>
+            <div class="case-tabs" role="tablist" aria-label="繩波案例">
+              <button class="case-tab is-active" type="button" role="tab" aria-selected="true" data-rope-case="constructive">案例 A　同向位移</button>
+              <button class="case-tab" type="button" role="tab" aria-selected="false" data-rope-case="destructive">案例 B　反向等大位移</button>
+            </div>
+            <div class="canvas-frame">
+              <canvas id="rope-sim" width="1000" height="560" aria-label="兩個繩波脈衝相遇與重疊動畫"></canvas>
+              <div class="canvas-legend" aria-hidden="true"><span class="legend-a">脈衝 A</span><span class="legend-b">脈衝 B</span><span class="legend-sum">重疊結果</span></div>
+            </div>
+            <div class="sim-controls">
+              <button class="btn btn-primary" id="rope-play" type="button">播放相遇</button>
+              <button class="btn btn-quiet" id="rope-pause" type="button">暫停</button>
+              <div class="moment-group" role="group" aria-label="代表時刻">
+                <button type="button" data-rope-moment="0">相遇前</button><button type="button" data-rope-moment="0.5">完全重疊</button><button type="button" data-rope-moment="1">通過後</button>
+              </div>
+              <button class="btn btn-accent" id="capture-rope" type="button">保存目前畫面</button>
+            </div>
+            <div class="probe-readout qualitative-readout" aria-live="polite">
+              <div><span>目前時刻</span><strong id="rope-moment-label">相遇前</strong></div>
+              <div><span>觀察重點</span><strong>中央振幅變大或變小</strong></div>
+            </div>
+            <details class="model-note"><summary>這個模擬代表什麼？</summary><p>它呈現一維理想橫波，畫面上下代表繩上各位置的橫向位移。忽略阻尼、反射、色散與繩端效應。</p></details>
+          </article>
+
+          <div class="observation-status" id="rope-observation-status" aria-live="polite">
+            <span data-check="constructive">看過案例 A 完全重疊</span><span data-check="destructive">看過案例 B 完全重疊</span><span data-check="after">看過通過後</span>
+          </div>
+
+          <div class="question-set">
+            <div class="question-title"><span>學習單 Q2</span><h3>觀看完模擬，依序查看兩個案例的相遇前、完全重疊、通過後，並直接畫在表格中。</h3></div>
+            <p class="field-help">紙本表格用來畫三個時刻；網頁先確認你已看過各時刻，再記下中央合成位移變大或變小。</p>
+            <div class="response-grid">
+              <label class="response-card"><span>案例 A　同向位移</span>中央合成位移
+                <select data-qid="L1_Q02_ROPE_SAME"><option value="">請選擇</option><option>變大</option><option>變小</option></select>
+              </label>
+              <label class="response-card"><span>案例 B　反向位移</span>中央合成位移
+                <select data-qid="L1_Q02_ROPE_OPPOSITE"><option value="">請選擇</option><option>變大</option><option>變小</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="concept-ledger three">
+            <article><p class="concept-index">1</p><h3>建設性干涉</h3><p>位移同向時，重疊當下的合成位移絕對值增大，稱為建設性干涉。</p></article>
+            <article><p class="concept-index">2</p><h3>破壞性干涉</h3><p>位移反向時，重疊當下的合成位移絕對值減小，稱為破壞性干涉。</p></article>
+            <article><p class="concept-index">3</p><h3>通過後仍傳播</h3><p>脈衝通過後仍各自傳播；反向脈衝短暫抵銷，不表示波或能量消失。</p></article>
+          </div>
+          <div class="connection-callout"><b>接到下一個活動</b><p>脈衝題比較的是重疊當下的合成位移；下一個活動改看持續週期波在一段時間內形成的穩定振幅分布。</p></div>
+
+          <div class="question-set">
+            <div class="question-title"><span>學習單 Q3</span><h3>請用剛才波的疊加模擬，解釋兩種脈衝完全重疊時的合成位移關係；不要把短暫抵銷說成波或能量消失。</h3></div>
+            <div class="guided-response">
+              <label><b>我認為位移同向時，重疊當下的合成位移絕對值＿＿＿＿，稱為建設性干涉；位移反向時，合成位移絕對值＿＿＿＿，稱為破壞性干涉。</b><textarea data-qid="L1_Q03_ROPE_ENERGY_COMPARE" rows="2" maxlength="600"></textarea></label>
+              <label><b>因為我在模擬中看到：</b><textarea data-qid="L1_Q03_ROPE_ENERGY_SEEN" rows="2" maxlength="600"></textarea></label>
+            </div>
+          </div>
+          <div class="stage-actions"><p class="validation" id="validation-1" role="alert"></p><button class="btn btn-primary complete-stage" type="button" data-complete-stage="1">完成活動一，進入水波</button></div>
+        </div>
+      </section>
+
+      <section class="lesson-stage" id="stage-2" data-stage="2" aria-labelledby="stage-2-title" hidden>
+        <div class="stage-header">
+          <div><p class="stage-kicker">活動二 · 22–47 分鐘</p><h2 id="stage-2-title">兩個同相點波源的水波</h2></div>
+          <span class="phase-badge observe">水波</span>
+        </div>
+
+        <article class="activity-block prediction-block">
+          <div class="step-heading"><span>先想一想</span><div><h3>A、B 兩點會出現哪一種干涉？</h3><p>S₁、S₂ 等振幅、同頻且同相。圓線表示同一瞬間的波峰位置。</p></div></div>
+          <div class="teacher-prompt"><div class="prompt-icon" aria-hidden="true">問</div><div><p class="section-label">老師可能會追問</p><p>「A、B 點各自同時收到哪兩列波？它們的位移方向相同還是相反？」</p></div></div>
+
+          <article class="panel water-question-figure">
+            <svg viewBox="0 0 900 460" role="img" aria-labelledby="water-ab-title water-ab-desc">
+              <title id="water-ab-title">兩個同相點波源與 A、B 兩點</title>
+              <desc id="water-ab-desc">兩個同相點波源 S1、S2 產生多組圓形波峰。A 位於兩組波峰線的交點；B 位於一組波峰線上，同時落在另一組相鄰波峰線的中間。</desc>
+              <rect width="900" height="460" rx="18" fill="#e2f3f0"/>
+              <g fill="none" stroke="#3f8e87" stroke-width="3">
+                <circle cx="300" cy="350" r="55"/><circle cx="300" cy="350" r="110"/><circle cx="300" cy="350" r="165"/><circle cx="300" cy="350" r="220"/><circle cx="300" cy="350" r="275"/>
+                <circle cx="600" cy="350" r="55"/><circle cx="600" cy="350" r="110"/><circle cx="600" cy="350" r="165"/><circle cx="600" cy="350" r="220"/><circle cx="600" cy="350" r="275"/>
+              </g>
+              <circle cx="300" cy="350" r="11" fill="#df6b4f"/><circle cx="600" cy="350" r="11" fill="#df6b4f"/>
+              <g fill="none" stroke="#fff" stroke-width="5"><circle cx="450" cy="189" r="18"/><circle cx="545" cy="224" r="18"/></g>
+              <circle cx="450" cy="189" r="10" fill="#183b38"/><circle cx="545" cy="224" r="10" fill="#183b38"/>
+              <g fill="#183b38" font-family="system-ui" font-weight="800"><text x="278" y="385">S₁</text><text x="585" y="385">S₂</text><text x="466" y="183">A</text><text x="561" y="218">B</text></g>
+            </svg>
+            <p class="figure-note">題圖和紙本採同一物理設定；請在下方 A、B 兩個作圖區分別畫出位移疊加。</p>
+          </article>
+
+          <div class="response-block">
+            <div class="question-title"><span>學習單 Q4</span><h3>在題圖右側畫出 A、B 點的兩列波位移與合成位移，並判斷各屬於哪一種干涉。</h3></div>
+            <div class="draw-toolbar"><p>左半是 A 點作圖區，右半是 B 點作圖區；各區水平線代表平衡位置。</p><button class="btn btn-quiet btn-sm clear-drawing" type="button" data-canvas-target="draw-water-q4">清除重畫</button></div>
+            <canvas class="drawing-pad water-ab-pad" id="draw-water-q4" data-drawing-qid="L1_Q04_WATER_DRAW" data-prediction="water" width="900" height="300" aria-label="Q4 A、B 點疊加圖繪圖區"></canvas>
+            <label class="fallback-field">若無法畫圖，可改用文字描述
+              <textarea data-qid="L1_Q04_WATER_DRAW_ALT" data-prediction="water" rows="2" maxlength="500"></textarea>
+            </label>
+          </div>
+          <div class="response-grid three">
+            <label class="response-card"><span>Q4</span>A 點
+              <select data-qid="L1_Q04_WATER_A" data-prediction="water"><option value="">請選擇</option><option>建設性干涉</option><option>破壞性干涉</option></select>
+            </label>
+            <label class="response-card"><span>Q4</span>B 點
+              <select data-qid="L1_Q04_WATER_B" data-prediction="water"><option value="">請選擇</option><option>建設性干涉</option><option>破壞性干涉</option></select>
+            </label>
+            <label class="response-card"><span>Q4</span>我判斷的理由：
+              <textarea data-qid="L1_Q04_WATER_REASON" data-prediction="water" rows="3" maxlength="700"></textarea>
+            </label>
+          </div>
+          <div class="stage-actions"><p class="validation" id="water-prediction-validation" role="alert"></p><button class="btn btn-primary" id="lock-water-prediction" type="button">保留 Q4，開啟 3D 水波模擬</button></div>
+        </article>
+
+        <div id="water-reveal" class="revealed-activity" hidden>
+          <article class="lab-panel water-lab">
+            <div class="lab-heading"><div><p class="section-label">操作 Q5、Q6</p><h3>雙點波源水面觀察器</h3></div><div class="model-tag">3D 與俯視圖使用同一個位移場</div></div>
+            <div class="water-layout">
+              <div>
+                <div class="view-tabs" role="tablist" aria-label="水波視圖">
+                  <button class="view-tab is-active" type="button" role="tab" aria-selected="true" data-water-view="3d">3D 水面</button>
+                  <button class="view-tab" type="button" role="tab" aria-selected="false" data-water-view="map">俯視圖</button>
+                </div>
+                <div class="canvas-frame water-frame">
+                  <div id="water-3d-host" class="water-3d-host" role="img" aria-label="兩個同相點波源造成的可旋轉 3D 水面動畫"></div>
+                  <canvas id="water-sim" width="900" height="560" aria-label="兩個同相點波源造成的俯視水波圖"></canvas>
+                  <div class="water-legend"><span class="crest">波峰（正位移）</span><span class="zero">平衡位置</span><span class="trough">波谷（負位移）</span></div>
+                  <div class="view-hint" id="water-view-hint">拖曳可旋轉 3D 水面、滾輪可縮放；切換俯視圖可精確選點。</div>
+                </div>
+                <div class="sim-controls"><button class="btn btn-primary" id="water-play" type="button">播放</button><button class="btn btn-quiet" id="water-pause" type="button">暫停</button><button class="btn btn-quiet" id="water-step" type="button">前進 1/12 週期</button></div>
+              </div>
+              <aside class="probe-panel" aria-label="點位變化紀錄">
+                <p class="section-label">點位探針</p><h4>點水面，追蹤同一位置</h4>
+                <canvas id="probe-chart" width="480" height="220" aria-label="選定位置一個週期內的位移變化圖"></canvas>
+                <dl><div><dt>座標</dt><dd id="probe-coordinate">尚未選點</dd></div><div><dt>相對振幅</dt><dd id="probe-amplitude">—</dd></div><div><dt>目前位移</dt><dd id="probe-current">—</dd></div></dl>
+                <p class="field-help">曲線保留較大的顯示比例，方便比較一週期內的變化；先找一個振幅最大的位置，再找一個接近不動的位置。</p>
+                <div class="mark-buttons"><button type="button" id="mark-large">記下為振幅最大位置</button><button type="button" id="mark-near-zero">記下為接近不動位置</button></div>
+                <div class="marker-list" id="marker-list"><p>尚未記下位置。</p></div>
+              </aside>
+            </div>
+            <details class="model-note"><summary>3D 光影與模擬限制</summary><p>3D 會把波峰抬高、波谷壓低並加上固定方向的明暗塑形；俯視圖顏色表示瞬時垂直位移。不要只用某一格顏色判斷振幅，應看同一點一週期內的最大變化。</p></details>
+          </article>
+
+          <div class="observation-status" id="water-observation-status" aria-live="polite"><span data-check="large">記下振幅最大位置</span><span data-check="nearZero">記下接近不動位置</span></div>
+
+          <div class="question-set">
+            <div class="question-title"><span>學習單 Q5</span><h3>完成上表後，描述振幅最大與接近不動的位置如何分布。</h3></div>
+            <label class="wide-answer"><b>我在俯視圖看到：</b><textarea data-qid="L1_Q05_WATER_SPATIAL" rows="3" maxlength="800" placeholder="可寫是否對稱、是否連成線，以及從哪裡向外延伸。"></textarea></label>
+          </div>
+          <div class="question-set">
+            <div class="question-title"><span>學習單 Q6</span><h3>模擬結果和 Q4 的預測有哪些相同或不同？</h3></div>
+            <div class="guided-response three-lines">
+              <label><b>原本預測：</b><textarea data-qid="L1_Q06_WATER_ORIGINAL" rows="2"></textarea></label>
+              <label><b>實際看到：</b><textarea data-qid="L1_Q06_WATER_SEEN" rows="2"></textarea></label>
+              <label><b>我需要修正的是：</b><textarea data-qid="L1_Q06_WATER_REVISE" rows="2"></textarea></label>
+            </div>
+          </div>
+
+          <div class="concept-ledger three water-concepts">
+            <article><p class="concept-index">1</p><h3>建設性干涉</h3><p>兩列波的位移同向，合成振幅增大；完全建設性干涉的位置有最大振幅。</p></article>
+            <article><p class="concept-index">2</p><h3>破壞性干涉</h3><p>兩列波的位移反向，合成振幅減小；完全破壞性干涉的位置振幅為零。</p></article>
+            <article><p class="concept-index">3</p><h3>固定分布</h3><p>相同干涉結果的位置會連成線，因此水面同時出現振幅最大的線與接近不動的線。</p></article>
+          </div>
+
+          <div class="question-set">
+            <div class="question-title"><span>學習單 Q7</span><h3>請用波的疊加，解釋水面上為什麼同時出現振幅較大的線與接近不動的線。</h3></div>
+            <div class="guided-response">
+              <label><b>我認為振幅較大的位置：</b><textarea data-qid="L1_Q07_WATER_LARGE" rows="2"></textarea></label>
+              <label><b>我在 3D 水面與俯視圖看到：</b><textarea data-qid="L1_Q07_WATER_LARGE_SEEN" rows="2"></textarea></label>
+              <label><b>我認為接近不動的位置：</b><textarea data-qid="L1_Q07_WATER_NEAR_ZERO" rows="2"></textarea></label>
+              <label><b>我在 3D 水面與俯視圖看到：</b><textarea data-qid="L1_Q07_WATER_NEAR_ZERO_SEEN" rows="2"></textarea></label>
+            </div>
+          </div>
+          <div class="stage-actions"><p class="validation" id="validation-2" role="alert"></p><button class="btn btn-primary complete-stage" type="button" data-complete-stage="2">完成活動二，整理本節內容</button></div>
+        </div>
+      </section>
+
+      <section class="lesson-stage" id="stage-3" data-stage="3" aria-labelledby="stage-3-title" hidden>
+        <div class="stage-header">
+          <div><p class="stage-kicker">整理與繳交 · 47–50 分鐘</p><h2 id="stage-3-title">把兩個現象連成同一套物理圖像</h2></div>
+          <span class="phase-badge explain">整理</span>
+        </div>
+        <div class="summary-strip">
+          <p><b>1</b> 位移同向相加稱建設性干涉；位移反向而振幅減小稱破壞性干涉。</p>
+          <p><b>2</b> 波的重疊是暫時的；在線性介質中，通過後仍各自傳播。</p>
+          <p><b>3</b> 同相雙點波源中，完全建設性干涉的位置會有最大振幅，完全破壞性位置振幅為零。</p>
+        </div>
+
+        <div class="question-set">
+          <div class="question-title"><span>學習單 Q8</span><h3>這一節課中，你的想法有何改變？</h3></div>
+          <div class="guided-response three-lines">
+            <label><b>原本認為：</b><textarea data-qid="L1_Q08_ORIGINAL" rows="2"></textarea></label>
+            <label><b>觀察到：</b><textarea data-qid="L1_Q08_OBSERVED" rows="2"></textarea></label>
+            <label><b>現在認為：</b><textarea data-qid="L1_Q08_NOW" rows="2"></textarea></label>
+          </div>
+        </div>
+
+        <div class="response-grid">
+          <div class="response-card">
+            <label><span>Q8</span>我對解釋水波干涉的信心
+              <input class="confidence-range" type="range" min="0" max="100" step="10" value="50" data-qid="L1_Q08_CONFIDENCE">
+            </label>
+            <output class="range-output" data-output-for="L1_Q08_CONFIDENCE">50%</output>
+          </div>
+          <label class="response-card"><span>Q8</span>我最需要老師協助的物理概念
+            <select data-qid="L1_Q08_HELP"><option value="">請選擇</option><option>完全重疊時的合成波</option><option>建設性／破壞性干涉</option><option>波為何能通過彼此</option></select>
+          </label>
+        </div>
+        <div class="stage-actions final-actions"><p class="validation" id="validation-3" role="alert"></p><button class="btn btn-primary complete-stage" type="button" data-complete-stage="3">完成第 1 節並整理下載檔</button></div>
+
+        <section class="completion-panel" id="completion-panel" hidden aria-labelledby="completion-title">
+          <div class="completion-mark" aria-hidden="true">✓</div><p class="section-label">第 1 節完成</p><h3 id="completion-title">回答、畫圖與操作紀錄已整理</h3>
+          <p>JSON 是完整 logfile；CSV 適合老師快速查看回答，HTML 適合列印或另存 PDF。</p>
+          <div class="export-buttons"><button class="btn btn-primary" id="download-json" type="button">下載完整 logfile（JSON）</button><button class="btn btn-quiet" id="download-csv" type="button">下載回答摘要（CSV）</button><button class="btn btn-quiet" id="download-report" type="button">下載可列印作答報告（HTML）</button></div>
+          <div class="export-audit" id="export-audit"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">此互動教材需要啟用 JavaScript。無法使用時，請改用資料夾內的紙本學習單與教師用備援畫面。</div></noscript>
+  <script src="../../media/第1節/vendor/three.r128.min.js?v=20260830-3"></script>
+  <script src="../../media/第1節/vendor/OrbitControls.r128.js?v=20260830-3"></script>
+  <script src="../../media/第1節/content.js?v=20260831-2"></script>
+  <script src="../../media/第1節/simulations.js?v=20260830-4"></script>
+  <script src="../../media/第1節/app.js?v=20260831-2"></script>
+  <a class="portal-back" href="../../index.html">← 返回教材入口</a>
+</body>
+</html>

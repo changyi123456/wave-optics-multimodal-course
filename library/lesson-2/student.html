@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e4f4a">
+  <meta name="description" content="高中物理第2節：從雙狹縫屏幕亮暗分布，定性理解光的建設性干涉與破壞性干涉。">
+  <title>第2節｜光的雙狹縫干涉</title>
+  <link rel="stylesheet" href="../../media/第2節/styles.css">
+  <link rel="stylesheet" href="../../backlink.css">
+</head>
+<body>
+  <a class="skip-link" href="#lesson-main">跳到課程內容</a>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div><p>干涉與繞射 · 第 2 節／共 3 節</p><h1>光的雙狹縫干涉</h1></div>
+    </div>
+    <div class="header-tools">
+      <span class="save-state" id="save-state" aria-live="polite"><i></i>尚未開始</span>
+      <button class="btn btn-ghost btn-sm" id="quick-download" type="button">下載目前紀錄</button>
+      <button class="menu-button" id="menu-button" type="button" aria-label="開啟課程目錄" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="progress-rail" aria-label="課程進度"><div id="progress-fill"></div></div>
+
+  <div class="app-shell">
+    <aside class="lesson-nav" id="lesson-nav" aria-label="課程活動">
+      <div class="nav-summary"><b>50 分鐘 · 三個大活動</b><p>先保留預測，再看屏幕，最後用光的波動性說明亮暗紋。</p></div>
+      <nav>
+        <button class="nav-item is-current" type="button" data-nav="0"><span>00</span><b>開始上課</b><small>約 3 分</small></button>
+        <button class="nav-item" type="button" data-nav="1" disabled><span>01</span><b>先畫預測</b><small>3–15 分</small></button>
+        <button class="nav-item" type="button" data-nav="2" disabled><span>02</span><b>看屏幕</b><small>15–32 分</small></button>
+        <button class="nav-item" type="button" data-nav="3" disabled><span>03</span><b>解釋亮暗</b><small>32–50 分</small></button>
+      </nav>
+      <div class="nav-note"><b>離線本機版</b><p>回答只存在目前瀏覽器，不會自動上傳。</p><button id="reset-course" class="text-danger" type="button">清除本機紀錄並重來</button></div>
+    </aside>
+
+    <main id="lesson-main" tabindex="-1">
+      <section class="lesson-stage is-visible" id="stage-0" data-stage="0">
+        <div class="stage-hero">
+          <div><p class="kicker">開始上課 · 約 3 分鐘</p><h2>兩條狹縫，為什麼不只留下兩條亮線？</h2><p class="lead">這一節只追一個現象：雷射光通過兩條靠得很近的狹縫後，屏幕上出現多條明暗相間的條紋。我們先預測，再把實際觀察和模型分開看，最後說清楚亮紋與暗紋如何形成。</p></div>
+          <div class="fringe-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="lesson-map">
+          <article><span>01</span><h3>先畫預測</h3><p>保留你原先認為屏幕會出現的圖樣。</p></article>
+          <article><span>02</span><h3>看屏幕</h3><p>記錄實際亮暗分布，分清證據與模型。</p></article>
+          <article><span>03</span><h3>解釋亮暗</h3><p>用兩個次波源與波的干涉作定性說明。</p></article>
+        </div>
+
+        <div class="two-col">
+          <article class="panel">
+            <div class="panel-head"><div><p class="section-label">基本資料</p><h3>建立本機作答檔</h3></div><span class="local-pill">不上傳</span></div>
+            <div class="field-grid">
+              <label>班級<input type="text" data-qid="META_CLASS" autocomplete="off"></label>
+              <label>座號<input type="text" data-qid="META_SEAT" autocomplete="off" inputmode="numeric"></label>
+              <label>學生代碼 <em>必填</em><input type="text" data-qid="META_STUDENT_CODE" autocomplete="off" required placeholder="例：A101-12"></label>
+              <label>姓名（可留白）<input type="text" data-qid="META_NAME" autocomplete="off"></label>
+            </div>
+            <button class="btn btn-primary btn-block" id="start-course" type="button">開始活動一</button>
+            <p class="validation" id="validation-0" role="alert"></p>
+          </article>
+          <article class="panel class-rules">
+            <p class="section-label">上課方式</p><h3>先想，再看，最後說清楚</h3>
+            <ol><li><b>先保留預測</b><span>Q1 送出後才會開啟觀察畫面。</span></li><li><b>先看現象，再看模型</b><span>屏幕亮暗是證據；波面動畫是解釋。</span></li><li><b>可以修正想法</b><span>重點是指出哪個觀察讓你改變。</span></li></ol>
+            <div class="notice"><b>安全提醒</b>　若課堂使用雷射，任何人都不能直視光束，也不能把光束指向眼睛或會反射的表面。</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson-stage" id="stage-1" data-stage="1" hidden>
+        <div class="stage-title"><div><p class="kicker">活動一 · 3–15 分鐘</p><h2>雷射通過雙狹縫：先畫你的預測</h2></div><span class="phase-pill predict">先想</span></div>
+        <div class="prompt-band"><b>先不要開啟答案。</b><p>一束穩定紅色雷射光通過教師設定的代表性雙狹縫後，遠方屏幕上會出現什麼圖樣？先用自己的想法預測，本節不必計算。</p></div>
+
+        <article class="apparatus-card" aria-label="雷射、雙狹縫與屏幕裝置示意">
+          <div class="laser"><i></i><b>紅光雷射</b></div><div class="beam"></div>
+          <div class="barrier"><i></i><i></i></div>
+          <div class="unknown-result"><b>?</b><span>先預測屏幕圖樣</span></div>
+          <div class="blank-screen"><b>屏幕</b></div>
+          <p class="apparatus-scale">代表性尺度：紅光約 650 nm｜狹縫寬約 0.04 mm｜兩狹縫中心間距約 0.25 mm｜屏距約 1.5 m</p>
+        </article>
+
+        <article class="question-card">
+          <div class="question-head"><span>Q1</span><div><h3>你預測屏幕上會看到什麼圖樣？先選擇，再把明暗分布畫在下方屏幕區。</h3><p>畫的是面向屏幕時看到的圖樣；可用深色代表暗，留白或淡色代表亮。</p></div></div>
+          <fieldset class="choice-grid" data-required-group="L2_Q01_PATTERN_CHOICE"><legend class="sr-only">預測的屏幕圖樣</legend>
+            <label><input type="radio" name="q1-pattern" value="主要只有兩條亮紋" data-qid="L2_Q01_PATTERN_CHOICE">主要只有兩條亮紋</label>
+            <label><input type="radio" name="q1-pattern" value="整片亮度差不多" data-qid="L2_Q01_PATTERN_CHOICE">整片亮度差不多</label>
+            <label><input type="radio" name="q1-pattern" value="出現多條明暗相間的條紋" data-qid="L2_Q01_PATTERN_CHOICE">出現多條明暗相間的條紋</label>
+            <label><input type="radio" name="q1-pattern" value="其他圖樣" data-qid="L2_Q01_PATTERN_CHOICE">其他圖樣</label>
+          </fieldset>
+          <div class="draw-top"><b>我的屏幕圖樣預測</b><button class="btn btn-light btn-sm" type="button" data-clear-canvas="prediction-pad">清除重畫</button></div>
+          <canvas class="drawing-pad screen-pad" id="prediction-pad" width="1000" height="430" data-drawing-qid="L2_Q01_PATTERN_DRAW" aria-label="Q1 屏幕圖樣預測繪圖區"></canvas>
+          <label class="text-field">若不方便畫圖，可用文字描述<textarea data-qid="L2_Q01_PATTERN_DRAW_ALT" rows="2"></textarea></label>
+          <label class="text-field"><b>我這樣預測，因為：</b><textarea data-qid="L2_Q01_REASON" rows="3"></textarea></label>
+          <div class="card-actions"><p class="validation" id="validation-1" role="alert"></p><button class="btn btn-primary" id="lock-prediction" type="button">保留 Q1，開啟活動二</button></div>
+        </article>
+      </section>
+
+      <section class="lesson-stage" id="stage-2" data-stage="2" hidden>
+        <div class="stage-title"><div><p class="kicker">活動二 · 15–32 分鐘</p><h2>把預測和屏幕觀察放在一起</h2></div><span class="phase-pill observe">觀察</span></div>
+        <div class="evidence-banner"><b>先分清楚：</b><span><i class="dot evidence"></i>現場屏幕／可回查實拍＝觀察證據</span><span><i class="dot model"></i>重建畫面／波面動畫＝解釋模型</span></div>
+
+        <article class="question-card compact-card">
+          <div class="question-head"><span>Q2</span><div><h3>你今天用哪一種資料觀察屏幕？若是現場或可回查實拍，請記錄實際亮暗分布；若只有理想模型，須明確註記，不可把它當成實驗證據。</h3></div></div>
+          <fieldset class="choice-grid three" data-required-group="L2_Q02_SOURCE"><legend class="sr-only">觀察資料來源</legend>
+            <label><input type="radio" name="q2-source" value="教師現場雷射示範" data-qid="L2_Q02_SOURCE">教師現場雷射示範</label>
+            <label><input type="radio" name="q2-source" value="教師提供的實驗影片或照片" data-qid="L2_Q02_SOURCE">教師提供且可回查來源的實拍影片／照片</label>
+            <label><input type="radio" name="q2-source" value="本節只有觀看理想模型" data-qid="L2_Q02_SOURCE">本節只有觀看理想模型</label>
+          </fieldset>
+          <div class="draw-top"><b>觀察紀錄：面向屏幕時看到的亮暗分布</b><button class="btn btn-light btn-sm" type="button" data-clear-canvas="observation-pad">清除重畫</button></div>
+          <canvas class="drawing-pad screen-pad" id="observation-pad" width="1000" height="370" data-drawing-qid="L2_Q02_OBSERVATION_DRAW" aria-label="Q2 屏幕亮暗分布觀察繪圖區"></canvas>
+          <label class="text-field">若不方便畫圖，可用文字描述<textarea data-qid="L2_Q02_OBSERVATION_DRAW_ALT" rows="2"></textarea></label>
+          <label class="text-field"><b>我看到的兩個圖樣特徵：</b><textarea data-qid="L2_Q02_FEATURES" rows="3" placeholder="例如：中央、左右排列或亮暗變化。"></textarea></label>
+        </article>
+
+        <article class="simulation-card">
+          <div class="sim-head"><div><p class="section-label">雙狹縫觀察器</p><h3>先看屏幕，再打開次波模型</h3></div><span class="model-pill">固定代表圖樣</span></div>
+          <div class="view-tabs" role="tablist" aria-label="觀察器畫面">
+            <button class="is-active" type="button" role="tab" aria-selected="true" data-sim-view="screen">只看屏幕</button>
+            <button type="button" role="tab" aria-selected="false" data-sim-view="model">次波模型</button>
+          </div>
+          <canvas id="double-slit-sim" width="1200" height="620" aria-label="雙狹縫屏幕亮暗分布與次波模型動畫"></canvas>
+          <div class="sim-controls"><button class="btn btn-primary" id="sim-play" type="button">播放</button><button class="btn btn-light" id="sim-pause" type="button">暫停</button><button class="btn btn-light" id="sim-labels" type="button" aria-pressed="false">顯示 B 亮與 D 暗</button></div>
+          <div class="sim-reading" aria-live="polite"><div><span>目前畫面</span><b id="view-readout">屏幕亮暗分布</b></div><div><span>請注意</span><b id="focus-readout">中央亮紋與左右交替的亮暗紋</b></div></div>
+          <details><summary>這個畫面能證明什麼？</summary><p>「只看屏幕」是理想化的亮度分布重建，不是實拍；若課堂有現場示範或可信影片，應以實際屏幕紀錄為主要證據。「次波模型」只協助解釋兩列光波如何重疊。</p></details>
+        </article>
+
+        <article class="question-card compact-card">
+          <div class="question-head"><span>Q3</span><div><h3>你的觀察和 Q1 預測相同嗎？請選擇，並寫出你保留或修正了哪一點。</h3></div></div>
+          <label class="text-field select-field">比較結果<select data-qid="L2_Q04_COMPARE"><option value="">請選擇</option><option>大致相同</option><option>只有一部分相同</option><option>和原先預測不同</option></select></label>
+          <label class="text-field"><b>比較後，我保留／修正的是：</b><textarea data-qid="L2_Q04_REVISION" rows="3"></textarea></label>
+          <div class="huygens-intro-block">
+            <div><p class="section-label">進入活動三前｜惠更斯原理</p><h3>新的波面怎麼向前傳播？</h3><p>波面上的每一點都可視為發出次波的波源；經過一小段時間，所有次波的共同包絡面形成新的波面。圖左先看點波源的圓形波面，圖右再看平面波；套用到雙狹縫時，每一條狹縫都可視為一個次波源。</p></div>
+            <canvas id="huygens-intro-canvas" width="1100" height="420" aria-label="惠更斯原理的兩個例子：點波源形成完整圓形波面，平面波的次波共同形成完整新波面"></canvas>
+          </div>
+          <div class="card-actions"><p class="validation" id="validation-2" role="alert"></p><button class="btn btn-primary" id="complete-observation" type="button">完成觀察，進入活動三</button></div>
+        </article>
+      </section>
+
+      <section class="lesson-stage" id="stage-3" data-stage="3" hidden>
+        <div class="stage-title"><div><p class="kicker">活動三 · 32–50 分鐘</p><h2>用波的干涉解釋亮紋與暗紋</h2></div><span class="phase-pill explain">解釋</span></div>
+        <article class="concept-panel">
+          <div class="concept-copy"><p class="section-label">把惠更斯原理套用到雙狹縫</p><h3>兩條狹縫成為兩個相干次波源</h3><p>兩條狹縫受同一列入射光驅動，可視為頻率相同且相位關係固定的兩個相干次波源；屏幕上的現象是兩列光波在各處重疊干涉的結果。</p><p class="model-warning"><b>讀圖方式：</b>圖中的每一條圓弧都是波峰，相鄰波峰間距代表同一個模型波長。波前、B／D 位置與屏幕亮暗都由同一組狹縫間距、屏距及波長計算；在 D，一列波的波峰恰好位於另一列波相鄰兩個波峰的正中間，因此對準暗紋。本圖為放大的幾何模型，不代表實驗裝置的真實比例。</p></div>
+          <canvas id="huygens-canvas" width="900" height="620" aria-label="雙狹縫波前模型：所有圓弧波峰使用同一模型波長；D 位於一列波的波峰與另一列波相鄰兩個波峰的正中間，並對準屏幕暗紋"></canvas>
+        </article>
+
+        <article class="question-card compact-card">
+          <div class="question-head"><span>Q4</span><div><h3>依模型判斷 B 亮處與 D 暗處發生的情形，完成下列說明。</h3></div></div>
+          <div class="physics-table">
+            <div class="table-head four"><b>屏幕位置</b><b>兩列光波的振動關係</b><b>干涉結果</b><b>屏幕亮度</b></div>
+            <div class="physics-row"><b>B 點</b><select data-qid="L2_Q05_B_PHASE"><option value="">請選擇</option><option>同相</option><option>反相</option></select><select data-qid="L2_Q05_B_INTERFERENCE"><option value="">請選擇</option><option>建設性干涉</option><option>破壞性干涉</option></select><select data-qid="L2_Q05_B_BRIGHTNESS"><option value="">請選擇</option><option>較亮</option><option>很暗</option></select></div>
+            <div class="physics-row"><b>D 點</b><select data-qid="L2_Q05_D_PHASE"><option value="">請選擇</option><option>同相</option><option>反相</option></select><select data-qid="L2_Q05_D_INTERFERENCE"><option value="">請選擇</option><option>建設性干涉</option><option>破壞性干涉</option></select><select data-qid="L2_Q05_D_BRIGHTNESS"><option value="">請選擇</option><option>較亮</option><option>很暗</option></select></div>
+          </div>
+          <label class="text-field"><b>用一句完整的物理敘述說明：為什麼屏幕會同時出現亮紋與暗紋？</b><textarea data-qid="L2_Q05_EXPLANATION" rows="3"></textarea></label>
+          <div class="notice amber"><b>暗紋不是「沒有光到達」</b>　在理想情況下，兩列光都到達暗紋位置，但振動方向相反而發生破壞性干涉，使該處光強非常小。亮暗分布表示光的能量在屏幕上重新分布，不是能量憑空消失。</div>
+        </article>
+
+        <article class="question-card compact-card">
+          <div class="question-head"><span>Q5</span><div><h3>水波干涉與光的雙狹縫干涉，哪些地方相同？哪些地方不能直接畫上等號？</h3></div></div>
+          <div class="comparison-grid">
+            <div class="table-head three"><b>比較面向</b><b>水波干涉</b><b>光的雙狹縫干涉</b></div>
+            <div><b>可直接觀察</b><span>水面上振幅最大與振幅為零的位置分布</span><span>屏幕上的亮度分布</span></div>
+            <div><b>共同的波動規則</b><span>兩列波重疊，可有建設性與破壞性干涉</span><span>兩列光波重疊，可有建設性與破壞性干涉</span></div>
+            <div><b>要小心的差別</b><span>水波需要水面作介質，可看某一時刻的位移</span><span>屏幕呈現一段時間累積的光強；模型波面不是直接看到的光路</span></div>
+          </div>
+          <label class="text-field"><b>我認為兩種現象最重要的共同點是：</b><textarea data-qid="L2_Q06_COMMON_POINT" rows="3"></textarea></label>
+          <div class="question-head sub-question"><span>Q6</span><div><h3>請依照提示，用 4～5 句話完整解釋雙狹縫亮暗紋。</h3><p>依序寫出：光通過兩狹縫後 → 兩列光波重疊 → 亮紋 → 暗紋 → 屏幕證據。</p></div></div>
+          <label class="text-field"><b>我的完整解釋</b><textarea data-qid="L2_Q07_FULL_EXPLANATION" rows="7"></textarea></label>
+          <div class="completion-check"><b>完成前讀一次</b><p>我的說明同時出現「兩個次波源、重疊、建設性干涉、破壞性干涉、屏幕亮暗分布」，而且沒有把模型弧線說成肉眼直接看見的光路。</p></div>
+          <div class="card-actions"><p class="validation" id="validation-3" role="alert"></p><button class="btn btn-primary" id="complete-course" type="button">完成本節並整理紀錄</button></div>
+        </article>
+
+        <article class="download-panel" id="download-panel" hidden>
+          <div><p class="section-label">完成</p><h3>請下載本節完整學習紀錄</h3><p>JSON 保留全部答案、繪圖與操作事件；CSV 適合整理答案；HTML 可直接開啟或列印。</p></div>
+          <div class="download-actions"><button class="btn btn-primary" type="button" data-export="json">完整紀錄 JSON</button><button class="btn btn-light" type="button" data-export="csv">回答 CSV</button><button class="btn btn-light" type="button" data-export="html">列印報告 HTML</button></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../../media/第2節/content.js"></script>
+  <script src="../../media/第2節/simulations.js"></script>
+  <script src="../../media/第2節/app.js"></script>
+  <a class="portal-back" href="../../index.html">← 返回教材入口</a>
+</body>
+</html>
