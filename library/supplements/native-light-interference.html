@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>雙狹縫干涉模擬器</title>
+    <meta name="description" content="光的干涉互動物理模擬：可即時調整參數、播放與觀察干涉條紋，適合高中物理教學與自學。AI PHYSICS 高中物理模擬實驗室。">
+    <meta property="og:title" content="雙狹縫干涉模擬器">
+    <meta property="og:description" content="光的干涉互動物理模擬：可即時調整參數、播放與觀察干涉條紋，適合高中物理教學與自學。AI PHYSICS 高中物理模擬實驗室。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="光的干涉.png">
+
+    <script src="../../media/%E5%85%AC%E7%89%88UI/tailwind-runtime.js"></script>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- 一頁式內建排版：單一視窗、不捲動。所有樣式內建，不依賴外掛公版。 -->
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        html, body { height: 100%; margin: 0; }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #0f172a;
+            color: #d1d5db;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            padding: clamp(8px, 1.5vh, 16px);
+            gap: clamp(6px, 1.2vh, 12px);
+            -webkit-user-select: none; user-select: none;
+        }
+        canvas { width: 100%; height: 100%; display: block; background: #0f172a; border-radius: 1rem; border: 1px solid #334155; }
+        .control-panel { background: #1e293b; border: 1px solid #334155; border-radius: 1rem; flex: 0 0 auto; }
+        .slider-row label { font-size: 0.7rem; color: #94a3b8; display:block; margin-bottom: 0.15rem; }
+        input[type="range"] { -webkit-appearance:none; appearance:none; width:100%; height:6px; background:#475569; border-radius:5px; outline:none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:16px; height:16px; background:var(--thumb-color,#3b82f6); cursor:pointer; border-radius:50%; }
+        input[type="range"]::-moz-range-thumb { width:16px; height:16px; background:var(--thumb-color,#3b82f6); cursor:pointer; border-radius:50%; }
+        #conceptsOverlay { position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; padding:16px; }
+        #conceptsOverlay.open { display:flex; }
+        #conceptsCard { background:#1e293b; border:1px solid #334155; border-radius:1rem; max-width:720px; width:100%; max-height:86dvh; overflow-y:auto; }
+    </style>
+    <style id="elastic-onepage">
+    /* 彈性一頁式：內容塞得下時維持單一畫面；塞不下（小螢幕/控制項多）時自動允許捲動，畫布保留最小高度不被壓扁 */
+    html { height: auto !important; min-height: 100%; }
+    body { height: auto !important; min-height: 100dvh; overflow-y: auto !important; overflow-x: hidden; }
+    .flex-1:has(canvas), .flex-grow:has(canvas),
+    #canvas-container, #canvasContainer, .canvas-container, .simulation-area,
+    #simulation-container, #simulation-area,
+    main:has(canvas) { min-height: min(45vh, 420px); }
+    </style>
+<script>try{document.documentElement.removeAttribute("data-theme");localStorage.removeItem("wave-optics-ui-theme")}catch(_){}</script><link rel="stylesheet" href="../../media/%E5%85%AC%E7%89%88UI/template.css"><style>body{background:var(--paper)!important;color:var(--ink)!important}button{border-radius:4px!important;font-family:var(--body)!important}header,aside,.control-panel,.controls-panel{border-color:var(--line)!important}body>.portal-back{display:none!important}h1,h2{font-family:var(--heading)!important}</style><style>body{font-family:var(--body)!important}</style><style>h1,h2,h3{color:var(--ink)!important}button{background:var(--board)!important;color:var(--onboard)!important;border:1px solid var(--line)!important;border-radius:4px!important}button.btn-active,button.active,button[aria-pressed=true],button.bg-blue-600{background:var(--accent)!important;color:var(--board)!important}input[type=range]{accent-color:var(--action)}.portal-back{display:none!important}</style><style>.bg-slate-800,.bg-slate-900,.bg-gray-800{background:var(--board2)!important}.text-slate-400,.text-gray-400{color:var(--dim)!important}</style></head>
+<body>
+    <!-- 標題列（緊湊） -->
+    <header class="flex items-center justify-between flex-none">
+        <h1 class="text-lg md:text-2xl font-bold text-white">雙狹縫干涉模擬器</h1>
+        <button id="toggleConcepts" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold">📘 物理公式</button>
+    </header>
+
+    <!-- 畫布區域：填滿剩餘空間 -->
+    <div class="relative flex-1 min-h-0">
+        <canvas id="simulationCanvas"></canvas>
+    </div>
+
+    <!-- 操控區域（固定高度，不撐版） -->
+    <div class="control-panel p-3 lg:p-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-3 items-end">
+            <div class="slider-row">
+                <label for="wavelengthSlider">光源波長 \(\lambda\)：<span id="wavelengthValue" class="text-white">550 nm</span></label>
+                <input type="range" id="wavelengthSlider" min="400" max="700" value="550">
+            </div>
+            <div class="slider-row">
+                <label for="slitSeparationSlider">狹縫間距 \(d\)：<span id="slitSeparationValue" class="text-white">2500 nm</span></label>
+                <input type="range" id="slitSeparationSlider" min="1000" max="5000" value="2500">
+            </div>
+            <div class="slider-row">
+                <label for="screenDistanceSlider">屏幕距離 \(L\)：<span id="screenDistanceValue" class="text-white">60 %</span></label>
+                <input type="range" id="screenDistanceSlider" min="0.4" max="0.8" value="0.6" step="0.01">
+            </div>
+
+            <div class="md:col-span-3 flex flex-wrap gap-2 items-center justify-center pt-1">
+                <div class="flex gap-1 p-1 bg-slate-700 rounded-lg">
+                    <button id="monochromaticBtn" class="px-4 py-1.5 text-sm font-medium rounded-md transition-colors">單色光</button>
+                    <button id="whiteLightBtn" class="px-4 py-1.5 text-sm font-medium rounded-md transition-colors">白光</button>
+                </div>
+                <button id="playPauseBtn" class="px-4 py-1.5 text-sm font-bold rounded-md bg-amber-500 hover:bg-amber-600 text-white transition-colors">⏸ 暫停</button>
+                <button id="resetBtn" class="px-4 py-1.5 text-sm font-bold rounded-md bg-red-500 hover:bg-red-600 text-white transition-colors">↺ 重設</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 公式浮層 -->
+    <div id="conceptsOverlay">
+        <div id="conceptsCard" class="p-6">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-lg font-bold text-white">物理公式</h2>
+                <button id="closeConcepts" class="px-3 py-1 bg-slate-600 hover:bg-slate-500 rounded-lg text-sm text-white">✕ 關閉</button>
+            </div>
+            <div class="text-sm text-gray-300 space-y-3">
+                <p>屏幕上任意點的光強度 \( I(\theta) \) 由干涉項與繞射項共同決定：</p>
+                <p class="text-center text-base bg-slate-800 p-3 rounded-lg">\[ I(\theta) = I_{max}\,\cos^2(\alpha)\left[\frac{\sin\beta}{\beta}\right]^2 \]</p>
+                <p class="text-xs">其中 \( \alpha = \dfrac{\pi d \sin\theta}{\lambda} \)（雙狹縫干涉項），\( \beta = \dfrac{\pi w \sin\theta}{\lambda} \)（單狹縫繞射包絡），\(w\) 為單狹縫寬度。</p>
+                <p class="text-xs text-slate-400">亮紋條件：\( d\sin\theta = m\lambda \)；條紋間距 \( \Delta y \approx \dfrac{\lambda L}{d} \)。波長越短、間距越大，條紋越密。</p>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.body.addEventListener('contextmenu', event => event.preventDefault());
+
+        const canvas = document.getElementById('simulationCanvas');
+        const ctx = canvas.getContext('2d');
+        const monochromaticBtn = document.getElementById('monochromaticBtn');
+        const whiteLightBtn = document.getElementById('whiteLightBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const wavelengthSlider = document.getElementById('wavelengthSlider');
+        const slitSeparationSlider = document.getElementById('slitSeparationSlider');
+        const screenDistanceSlider = document.getElementById('screenDistanceSlider');
+        const wavelengthValue = document.getElementById('wavelengthValue');
+        const slitSeparationValue = document.getElementById('slitSeparationValue');
+        const screenDistanceValue = document.getElementById('screenDistanceValue');
+
+        let simParams = { light: 'mono', wavelength: 550, slitWidth: 500, slitSeparation: 2500, screenDistance: 0.6, time: 0 };
+        const defaultParams = { ...simParams };
+        let isPaused = false;
+
+        function wavelengthToRGB(wavelength) {
+            let r, g, b;
+            if (wavelength >= 380 && wavelength <= 439) { r = -(wavelength - 440) / 60; g = 0.0; b = 1.0; }
+            else if (wavelength >= 440 && wavelength <= 489) { r = 0.0; g = (wavelength - 440) / 50; b = 1.0; }
+            else if (wavelength >= 490 && wavelength <= 509) { r = 0.0; g = 1.0; b = -(wavelength - 510) / 20; }
+            else if (wavelength >= 510 && wavelength <= 579) { r = (wavelength - 510) / 70; g = 1.0; b = 0.0; }
+            else if (wavelength >= 580 && wavelength <= 644) { r = 1.0; g = -(wavelength - 645) / 65; b = 0.0; }
+            else if (wavelength >= 645 && wavelength <= 780) { r = 1.0; g = 0.0; b = 0.0; }
+            else { r = 0.0; g = 0.0; b = 0.0; }
+            let factor = 1.0;
+            if (wavelength >= 380 && wavelength <= 419) factor = 0.3 + 0.7 * (wavelength - 380) / 40;
+            else if (wavelength >= 701 && wavelength <= 780) factor = 0.3 + 0.7 * (780 - wavelength) / 80;
+            return [r * 255 * factor, g * 255 * factor, b * 255 * factor];
+        }
+
+        function updateUI() {
+            wavelengthValue.textContent = `${simParams.wavelength} nm`;
+            slitSeparationValue.textContent = `${simParams.slitSeparation} nm`;
+            screenDistanceValue.textContent = `${Math.round(simParams.screenDistance * 100)} %`;
+            const waveColor = wavelengthToRGB(simParams.wavelength);
+            document.documentElement.style.setProperty('--thumb-color', `rgb(${waveColor[0]}, ${waveColor[1]}, ${waveColor[2]})`);
+            const isMono = simParams.light === 'mono';
+            wavelengthSlider.disabled = !isMono;
+            wavelengthSlider.style.opacity = isMono ? 1 : 0.5;
+            wavelengthValue.style.opacity = isMono ? 1 : 0.5;
+            monochromaticBtn.className = `px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${isMono ? 'bg-blue-600 text-white' : 'bg-gray-600 hover:bg-gray-500'}`;
+            whiteLightBtn.className = `px-4 py-1.5 text-sm font-medium rounded-md transition-colors ${!isMono ? 'bg-blue-600 text-white' : 'bg-gray-600 hover:bg-gray-500'}`;
+        }
+
+        function setupEventListeners() {
+            monochromaticBtn.addEventListener('click', () => { simParams.light = 'mono'; updateUI(); });
+            whiteLightBtn.addEventListener('click', () => { simParams.light = 'white'; updateUI(); });
+            resetBtn.addEventListener('click', () => {
+                simParams = { ...defaultParams };
+                wavelengthSlider.value = defaultParams.wavelength;
+                slitSeparationSlider.value = defaultParams.slitSeparation;
+                screenDistanceSlider.value = defaultParams.screenDistance;
+                isPaused = false; playPauseBtn.textContent = '⏸ 暫停';
+                updateUI();
+            });
+            playPauseBtn.addEventListener('click', () => { isPaused = !isPaused; playPauseBtn.textContent = isPaused ? '▶ 播放' : '⏸ 暫停'; });
+            wavelengthSlider.addEventListener('input', e => { simParams.wavelength = parseInt(e.target.value); updateUI(); });
+            slitSeparationSlider.addEventListener('input', e => { simParams.slitSeparation = parseInt(e.target.value); updateUI(); });
+            screenDistanceSlider.addEventListener('input', e => { simParams.screenDistance = parseFloat(e.target.value); updateUI(); });
+
+            const overlay = document.getElementById('conceptsOverlay');
+            document.getElementById('toggleConcepts').addEventListener('click', () => overlay.classList.add('open'));
+            document.getElementById('closeConcepts').addEventListener('click', () => overlay.classList.remove('open'));
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('open'); });
+        }
+
+        let width, height, scale;
+        function resizeCanvas() {
+            const rect = canvas.getBoundingClientRect();
+            width = Math.max(1, Math.floor(rect.width)); height = Math.max(1, Math.floor(rect.height));
+            canvas.width = width; canvas.height = height;
+            scale = (height / 3) / 10000;
+        }
+
+        function drawBarrierAndSlits() {
+            const barrierX = width * 0.2;
+            const slitWidthPx = simParams.slitWidth * scale;
+            const slitSeparationPx = simParams.slitSeparation * scale;
+            ctx.fillStyle = '#4a5568';
+            ctx.fillRect(barrierX - 5, 0, 10, height);
+            ctx.clearRect(barrierX - 5, height / 2 - slitSeparationPx / 2 - slitWidthPx / 2, 10, slitWidthPx);
+            ctx.clearRect(barrierX - 5, height / 2 + slitSeparationPx / 2 - slitWidthPx / 2, 10, slitWidthPx);
+        }
+
+        function drawWaves() {
+            const barrierX = width * 0.2;
+            const maxRadius = width * (0.2 + simParams.screenDistance) - barrierX;
+            const sources = [
+                { x: barrierX, y: height / 2 - (simParams.slitSeparation * scale) / 2 },
+                { x: barrierX, y: height / 2 + (simParams.slitSeparation * scale) / 2 }
+            ];
+            const color = simParams.light === 'mono' ? wavelengthToRGB(simParams.wavelength) : [255, 255, 255];
+            ctx.strokeStyle = `rgba(${color[0]}, ${color[1]}, ${color[2]}, 0.5)`;
+            ctx.lineWidth = 1.5;
+            const startRadiusOffset = (simParams.time * 2) % 25;
+            for (const source of sources) {
+                for (let r = startRadiusOffset; r < maxRadius; r += 25) {
+                    if (r < 0) continue;
+                    ctx.beginPath();
+                    ctx.arc(source.x, source.y, r, -Math.PI / 2, Math.PI / 2);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        function drawInterferencePattern() {
+            const screenX = width * (0.2 + simParams.screenDistance);
+            const L = (screenX - width * 0.2) / scale;
+            const maxIntensity = 4;
+            for (let y_px = 0; y_px < height; y_px++) {
+                const y_nm = (y_px - height / 2) / scale;
+                let totalIntensity = { r: 0, g: 0, b: 0 };
+                if (simParams.light === 'mono') {
+                    const intensity = calculateIntensity(y_nm, simParams.wavelength, simParams.slitWidth, simParams.slitSeparation, L);
+                    const color = wavelengthToRGB(simParams.wavelength);
+                    const finalIntensity = intensity / maxIntensity;
+                    totalIntensity = { r: color[0] * finalIntensity, g: color[1] * finalIntensity, b: color[2] * finalIntensity };
+                } else {
+                    for (let wl = 400; wl <= 700; wl += 5) {
+                        const intensity = calculateIntensity(y_nm, wl, simParams.slitWidth, simParams.slitSeparation, L);
+                        const color = wavelengthToRGB(wl);
+                        totalIntensity.r += color[0] * (intensity / maxIntensity);
+                        totalIntensity.g += color[1] * (intensity / maxIntensity);
+                        totalIntensity.b += color[2] * (intensity / maxIntensity);
+                    }
+                    totalIntensity.r /= 61; totalIntensity.g /= 61; totalIntensity.b /= 61;
+                }
+                ctx.fillStyle = `rgb(${Math.min(255, totalIntensity.r)}, ${Math.min(255, totalIntensity.g)}, ${Math.min(255, totalIntensity.b)})`;
+                ctx.fillRect(screenX, y_px, width - screenX, 1);
+            }
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(screenX, 0); ctx.lineTo(screenX, height); ctx.stroke();
+        }
+
+        function calculateIntensity(y, wavelength, w, d, L) {
+            const theta = Math.atan2(y, L);
+            const beta_arg = (Math.PI * w / wavelength) * Math.sin(theta);
+            const diffraction_intensity = (beta_arg === 0) ? 1 : Math.pow(Math.sin(beta_arg) / beta_arg, 2);
+            const alpha_arg = (Math.PI * d / wavelength) * Math.sin(theta);
+            const interference_intensity = Math.pow(Math.cos(alpha_arg), 2);
+            return 4 * diffraction_intensity * interference_intensity;
+        }
+
+        function animate() {
+            if (!isPaused) simParams.time++;
+            ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, width, height);
+            drawWaves(); drawBarrierAndSlits(); drawInterferencePattern();
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => { requestAnimationFrame(resizeCanvas); });
+        requestAnimationFrame(() => {
+            resizeCanvas();
+            setupEventListeners();
+            updateUI();
+            animate();
+        });
+    });
+</script>
+
+    <!-- 返回首頁按鈕 -->
+    </body>
+</html>

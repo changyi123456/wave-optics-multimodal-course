@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1727">
-  <meta name="description" content="高中物理第2節教師同步投影版：依學生網頁與學習單，引導預測、觀察並定性解釋光的雙狹縫干涉。">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='9' fill='none' stroke='%23167c78' stroke-width='3'/%3E%3Ccircle cx='20' cy='16' r='9' fill='none' stroke='%23e16f50' stroke-width='3'/%3E%3C/svg%3E">
-  <title>第2節｜教師同步投影版</title>
+  <meta name="description" content="高中物理第3節課教師同步投影版：依學生網頁與學習單，引導預測、觀察並定性解釋光的雙狹縫干涉。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Ccircle%20cx='12'%20cy='16'%20r='9'%20fill='none'%20stroke='%23167c78'%20stroke-width='3'/%3E%3Ccircle%20cx='20'%20cy='16'%20r='9'%20fill='none'%20stroke='%23e16f50'%20stroke-width='3'/%3E%3C/svg%3E">
+  <title>第3節課｜教師同步投影版</title>
   <style>
     :root{--navy:#0b1727;--green:#123f3b;--teal:#167c78;--teal-soft:#dcefeb;--coral:#e16f50;--gold:#c98c2f;--paper:#f5f2ea;--white:#fff;--ink:#182a2d;--muted:#63736f;--line:#c9d7d2;--header:76px;--footer:96px;--rail:218px}
     *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink)}button,a{font:inherit}.skip-link{position:fixed;top:-60px;left:12px;z-index:100;background:#fff;color:#000;padding:9px 13px}.skip-link:focus{top:8px}
@@ -28,122 +28,23 @@
     @media print{html,body{height:auto;overflow:visible}.projection-header,.slide-rail,.projection-footer{display:none}.projection-shell{display:block;height:auto}.slide,.slide[hidden]{display:block!important;min-height:190mm;break-after:page}.teacher-reveal{position:static;transform:none;opacity:1;box-shadow:none;margin-top:10mm}}
   </style>
   <link rel="stylesheet" href="../../backlink.css">
-</head>
+<link rel="stylesheet" href="../../media/%E6%8E%A2%E7%A9%B6/inquiry.css"><style>.slide-body{min-height:0;overflow:auto}.slide-body>h2{font-size:clamp(1.7rem,3vw,2.6rem);margin:.1em 0 .35em}.slide-body .inquiry-figure{margin:8px 0}.slide-body .big-lead{font-size:clamp(1.1rem,1.8vw,1.5rem)}.slide-body .inquiry-pair img{max-height:42vh}.projection-shell main .slide-body>p{max-width:64em}.slide-body [data-sim-slot]{min-width:0}</style><link rel="stylesheet" href="../../media/%E5%85%AC%E7%89%88UI/embed.css"><script src="../../media/%E5%85%AC%E7%89%88UI/lucide.min.js" defer></script><script src="../../media/%E5%85%AC%E7%89%88UI/embed.js" defer></script></head>
 <body>
   <a class="skip-link" href="#projection-main">跳到目前投影片</a>
   <header class="projection-header">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><p>干涉與繞射 · 第 2 節</p><h1>光的雙狹縫干涉</h1></div></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span><div><p>第3節課50分鐘｜光的干涉單循環案例</p><h1>光的雙狹縫干涉</h1></div></div>
     <div class="teacher-tools"><a class="tool-button" href="student.html" target="_blank" rel="noopener">開啟學生網頁</a><button class="tool-button" id="timer-toggle" type="button">開始計時</button><output id="timer-output">00:00</output><button class="tool-button" id="fullscreen-toggle" type="button">全螢幕</button></div>
   </header>
   <div class="projection-shell">
     <aside class="slide-rail" aria-label="教學流程">
-      <p class="rail-label">50 分鐘同步引導</p>
-      <ol id="slide-list">
-        <li><button data-go="0"><b>01</b><span>開始上課<small>0–2</small></span></button></li>
-        <li><button data-go="1"><b>02</b><span>真實器材<small>2–3</small></span></button></li>
-        <li><button data-go="2"><b>03</b><span>位置與安全<small>3–4</small></span></button></li>
-        <li><button data-go="3"><b>04</b><span>Q1 預測<small>4–10</small></span></button></li>
-        <li><button data-go="4"><b>05</b><span>真實條紋<small>10–14</small></span></button></li>
-        <li><button data-go="5"><b>06</b><span>Q2 觀察<small>14–22</small></span></button></li>
-        <li><button data-go="6"><b>07</b><span>Q3 比較<small>22–26</small></span></button></li>
-        <li><button data-go="7"><b>08</b><span>惠更斯原理<small>26–31</small></span></button></li>
-        <li><button data-go="8"><b>09</b><span>兩個次波源<small>31–34</small></span></button></li>
-        <li><button data-go="9"><b>10</b><span>波前與亮暗<small>34–39</small></span></button></li>
-        <li><button data-go="10"><b>11</b><span>Q4 判讀<small>39–43</small></span></button></li>
-        <li><button data-go="11"><b>12</b><span>Q5 比較<small>43–46</small></span></button></li>
-        <li><button data-go="12"><b>13</b><span>Q6 解釋<small>46–49</small></span></button></li>
-        <li><button data-go="13"><b>14</b><span>完成與下載<small>49–50</small></span></button></li>
-      </ol>
+      <p class="rail-label">50分鐘同步引導</p>
+      <ol id="slide-list"><li><button type="button" data-go="0"><b>01</b><span>0–1 · 總圖</span></button></li><li><button type="button" data-go="1"><b>02</b><span>1–3 · Q1</span></button></li><li><button type="button" data-go="2"><b>03</b><span>3–6 · Q2</span></button></li><li><button type="button" data-go="3"><b>04</b><span>6–10 · Q3</span></button></li><li><button type="button" data-go="4"><b>05</b><span>10–13 · Q4a</span></button></li><li><button type="button" data-go="5"><b>06</b><span>13–18 · Q4b</span></button></li><li><button type="button" data-go="6"><b>07</b><span>18–22 · Q4b</span></button></li><li><button type="button" data-go="7"><b>08</b><span>22–30 · Q5</span></button></li><li><button type="button" data-go="8"><b>09</b><span>30–39 · Q6</span></button></li><li><button type="button" data-go="9"><b>10</b><span>39–44 · 總結</span></button></li><li><button type="button" data-go="10"><b>11</b><span>44–50 · 詳解</span></button></li></ol>
       <p class="rail-tip">方向鍵換頁<br><kbd>Space</kbd> 顯示教師提示</p>
     </aside>
-    <main id="projection-main" tabindex="-1">
-      <section class="slide is-active" data-slide="0" data-student="開啟學生網頁與四頁學習單，填寫基本資料。" data-say="今天研究的是屏幕上真實出現的明暗條紋；模擬用來解釋，不能取代實驗觀察。">
-        <div class="slide-head"><p>00–02 分鐘 · 課程入口</p><span>學生網頁：開始上課</span></div>
-        <div class="slide-body hero-layout"><div><p class="overline">本節核心現象</p><h2>兩條狹縫，為什麼形成許多條亮紋與暗紋？</h2><p class="big-lead">先留下屏幕圖樣的預測，再看真實實驗條紋，最後用惠更斯原理與波的干涉解釋。</p></div><div class="opening-board"><article><b>01</b><span>預測屏幕</span><p>兩條狹縫後會出現什麼？</p></article><article><b>02</b><span>觀察證據</span><p>把中央、對稱與亮暗變化記下來。</p></article><article><b>03</b><span>建立解釋</span><p>兩個次波源如何形成亮暗紋？</p></article></div></div>
-        <div class="teacher-reveal"><strong>開場提醒</strong><p>先不要播放模擬或展示照片。請學生只填基本資料，並準備學習單第一頁。</p></div>
-      </section>
-
-      <section class="slide" data-slide="1" data-student="先辨認實際會使用的光凳、固定座、光學元件與屏幕；不要觸碰雷射。" data-say="先看真實器材：長光凳用來固定相對位置，固定座用來調整光源、狹縫與屏幕的高度和方向。" hidden>
-        <div class="slide-head"><p>02–03 分鐘 · 傳統實驗架設</p><span>學生網頁：安全提醒</span></div>
-        <div class="slide-body apparatus-photo-grid"><figure class="apparatus-photo"><img src="../../media/第2節/真實實驗照片/光凳實際架設_Cantons-de-lEst_CC-BY-SA-4.0.jpg" alt="實驗室光凳與固定支架的真實架設照片"><figcaption><b>實際光凳架設例。</b> 長軌道讓光學元件保持在同一直線並可調整間距。Cantons-de-l'Est，CC BY-SA 4.0。</figcaption></figure><figure class="apparatus-photo secondary"><img src="../../media/第2節/真實實驗照片/光凳器材組_Waifer-X_Cuesta-College_CC-BY-2.0.jpg" alt="光凳、固定座、屏幕與光學元件的真實器材照片"><figcaption><b>光凳器材組。</b> 可辨認軌道、固定座、光學元件與屏幕。Waifer X／Cuesta College，CC BY 2.0。</figcaption></figure></div>
-        <div class="teacher-reveal"><strong>投影辨認</strong><p>請學生先指出光凳、固定座與屏幕；照片用來建立實物印象，下一頁再用位置示意圖釐清排列順序。</p></div>
-      </section>
-
-      <section class="slide" data-slide="2" data-student="看器材位置與安全規則：只辨認排列順序，不把圖當成光路。" data-say="低功率紅光雷射筆、雙狹縫片與白色屏幕由左至右排列並大致同高；這張圖只表示位置，不表示光線路徑。" hidden>
-        <div class="slide-head"><p>03–04 分鐘 · 空間位置與安全</p><span>學生網頁：安全提醒</span></div>
-        <div class="slide-body setup-slide-stack"><figure class="setup-schematic"><img src="../../media/第2節/雙狹縫實驗架設_空間位置示意.svg" alt="低功率紅光雷射筆、雙狹縫片與白色屏幕沿同一直線排列的空間位置示意"><figcaption><b>器材位置示意，非光路圖。</b> 由左至右依序放置雷射筆、雙狹縫片與白色屏幕；屏幕在狹縫後方約 1.5 m。圖中器材與狹縫皆經放大，不是等比例圖。</figcaption></figure><div class="setup-essentials"><div><b>架設順序</b><p>先固定雷射筆，再使光束同時照到兩條狹縫，最後微調白色屏幕的位置與方向，使條紋清楚。</p></div><p class="safety">雷射安全：不直視光束、不指向他人、不照射鏡面；調整狹縫時先遮住光束。</p></div></div>
-        <div class="teacher-reveal"><strong>尺度說明</strong><p>狹縫的毫米尺度和屏距的公尺尺度相差很大；示意圖只表示裝置順序，不能把狹縫畫面當成等比例實驗圖。</p></div>
-      </section>
-
-      <section class="slide" data-slide="3" data-student="完成學習單與網頁 Q1：勾選、畫完整屏幕、寫一個理由，再按下保留 Q1。" data-say="請畫面向屏幕看到的整個圖樣，不是畫兩條狹縫，也不要先猜老師想要的答案。" hidden>
-        <div class="slide-head"><p>04–10 分鐘 · 活動一</p><span>學生網頁：Q1 預測</span></div>
-        <div class="slide-body split-layout"><div class="screen-sketch"><div class="blank"></div><p>深色可代表暗；留白或淡色可代表亮。</p></div><div class="question-board"><p class="overline">Q1</p><h3>你預測屏幕上會看到什麼圖樣？</h3><p>主要兩條亮紋、整片差不多、多條明暗相間，或其他圖樣？</p><div class="write-time">安靜作答 4 分鐘</div></div></div>
-        <div class="teacher-reveal"><strong>必要時才追問</strong><p>「你畫的是狹縫本身，還是光落在 1.5 m 外屏幕上的結果？」不要提示會有幾條亮紋。</p></div>
-      </section>
-
-      <section class="slide" data-slide="4" data-student="只看照片，先用眼睛找中央、左右排列與亮暗變化。" data-say="這是實驗實拍，不是模擬。先說你看見什麼，再討論為什麼。" hidden>
-        <div class="slide-head"><p>10–14 分鐘 · 實驗證據</p><span>學生網頁：活動二</span></div>
-        <div class="slide-body photo-layout"><figure class="photo-frame red-crop"><img src="../../media/第2節/真實實驗照片/雙狹縫干涉_紅光實拍_Bryan-Tong-Minh_PD.jpg" alt="只呈現紅光雷射通過雙狹縫後規律排列的干涉條紋"><figcaption><b>紅光雙狹縫真實條紋。</b> 本圖來自只做雙狹縫的獨立實驗照片，沒有再把單狹縫結果放在同一畫面；投影時取條紋所在的水平區域。照片：Bryan Tong Minh，<a href="https://commons.wikimedia.org/wiki/File:Subwavelength_slits.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>，作者釋出至公有領域。</figcaption></figure><div class="evidence-list"><span class="evidence-tag">先描述，不急著解釋</span><article><b>中央</b><p>中央附近有明顯亮紋。</p></article><article><b>左右排列</b><p>亮紋與暗紋向兩側交替出現，整體近似左右對稱。</p></article><article><b>外側變化</b><p>離中央較遠時，整體亮度逐漸降低；詳細原因留到繞射。</p></article></div></div>
-        <div class="teacher-reveal"><strong>證據與模型</strong><p>照片可支持「屏幕確實有多條明暗紋」；它本身還沒有直接顯示兩列光波如何在空間中重疊。</p></div>
-      </section>
-
-      <section class="slide" data-slide="5" data-student="完成 Q2：選資料來源、畫觀察結果、寫出兩個圖樣特徵。" data-say="模擬先只看屏幕。請把它當作放大重建，和剛才的實驗照片互相對照。" hidden>
-        <div class="slide-head"><p>14–22 分鐘 · 活動二</p><span>學生網頁：Q2 觀察</span></div>
-        <div class="slide-body sim-layout"><div class="sim-card"><canvas id="teacher-double-slit" width="1200" height="620" aria-label="雙狹縫理想屏幕亮度分布"></canvas><div class="sim-controls"><button id="sim-play">播放</button><button id="sim-pause">暫停</button><button id="sim-labels">顯示 B、D</button></div></div><div class="script-panel"><p class="overline">觀察順序</p><ol><li>找中央最明顯的亮紋。</li><li>向左右追蹤亮、暗、亮、暗的交替。</li><li>比較左右兩側是否對稱。</li><li>記錄實驗照片與理想模型的差別。</li></ol><p class="ask">問：你能用「中央、左右、亮暗」三個詞說出兩個特徵嗎？</p></div></div>
-        <div class="teacher-reveal"><strong>可接受紀錄</strong><p>中央有明顯亮紋；兩側出現近似對稱、明暗相間的條紋；外側整體逐漸變暗。</p></div>
-      </section>
-
-      <section class="slide" data-slide="6" data-student="完成 Q3：勾選比較結果，寫出保留或修正的一點。" data-say="不要只寫『我答錯了』；請指出照片或屏幕畫面的哪一個特徵讓你保留或改變想法。" hidden>
-        <div class="slide-head"><p>22–26 分鐘 · 比較預測與觀察</p><span>學生網頁：Q3</span></div>
-        <div class="slide-body comparison-layout"><div class="concept-pair"><article><span>原先預測</span><strong>我原本認為屏幕會……</strong><p>回到 Q1 的圖與理由，不要重畫。</p></article><article><span>實際觀察</span><strong>我現在看見屏幕有……</strong><p>用中央、對稱、明暗交替等可見特徵描述。</p></article></div><div class="question-board"><p class="overline">Q3</p><h3>哪一點相同？哪一點需要修正？</h3><p>回答重點是「比較」，不是重新背答案。</p></div></div>
-        <div class="teacher-reveal"><strong>追問句</strong><p>「如果只保留一個最能改變你想法的畫面特徵，你會選哪一個？為什麼？」</p></div>
-      </section>
-
-      <section class="slide" data-slide="7" data-student="看點波源與平面波兩個例子，指出原波面、次波與新波面。" data-say="惠更斯原理不是說波面真的裂成許多小圓圈；小圓是用來找下一個波面的位置。" hidden>
-        <div class="slide-head"><p>26–31 分鐘 · 活動三前</p><span>學生網頁：惠更斯原理</span></div>
-        <div class="slide-body sim-layout"><div class="canvas-card"><canvas id="teacher-huygens-intro" width="1100" height="420" aria-label="惠更斯原理點波源與平面波示意"></canvas></div><div class="script-panel"><p class="overline">三層讀圖</p><ol><li>先找此刻的原波面。</li><li>把波面上每一點視為次波源。</li><li>所有次波的共同包絡面形成下一個波面。</li></ol><p class="ask">問：平面波向前傳一小段時間後，新的波面仍是什麼形狀？</p></div></div>
-        <div class="teacher-reveal"><strong>預期回答</strong><p>仍是平面波面。次波只是建立新波面的模型，不是肉眼能在空間中逐一看見的小圓。</p></div>
-      </section>
-
-      <section class="slide" data-slide="8" data-student="把惠更斯原理套到雙狹縫：辨認兩個狹縫所代表的兩個次波源。" data-say="兩條狹縫不是兩盞各自閃爍的燈；它們同時受到同一束雷射照射，因此振動步調固定。" hidden>
-        <div class="slide-head"><p>31–34 分鐘 · 兩個相干次波源</p><span>學生網頁：活動三</span></div>
-        <div class="slide-body hero-layout"><div><p class="overline">同一束單色雷射</p><h2>兩條狹縫成為步調固定的兩個次波源</h2><p class="big-lead">入射光先照到兩條靠得很近的狹縫。兩狹縫向後方傳出的光波具有相同頻率，彼此的振動步調保持固定，所以能在屏幕上形成穩定的亮暗分布。</p></div><div class="opening-board"><article><b>同一來源</b><span>不是兩支獨立雷射</span><p>才能維持固定的振動關係。</p></article><article><b>狹縫很窄</b><span>光向後方展開</span><p>兩列光波才能在廣大區域重疊。</p></article><article><b>屏幕夠遠</b><span>條紋容易分辨</span><p>常見教室尺度約 1～2 m。</p></article></div></div>
-        <div class="teacher-reveal"><strong>用語校準</strong><p>可說「步調固定」後再引入「相干」；不要讓名詞先於學生已經理解的物理情形。</p></div>
-      </section>
-
-      <section class="slide" data-slide="9" data-student="看波前模型中的 B 與 D，注意所有波前、標記與屏幕亮暗都使用同一組示意尺度。" data-say="B 接收到步調相同的兩列波；D 接收到步調相反的兩列波。模型圓弧不是光線。" hidden>
-        <div class="slide-head"><p>34–39 分鐘 · 波前模型</p><span>學生網頁：B 亮、D 暗</span></div>
-        <div class="slide-body sim-layout"><div class="canvas-card"><canvas id="teacher-huygens" width="900" height="620" aria-label="與屏幕亮暗使用同一尺度計算的雙狹縫波前模型"></canvas></div><div class="script-panel"><p class="overline">先 B，再 D</p><ol><li>B：兩列光波振動步調相同。</li><li>D：一列波峰落在另一列相鄰波峰的正中間。</li><li>屏幕：B 對準亮紋，D 對準暗紋。</li></ol><p class="ask">問：圓弧代表波峰，還是代表光沿著弧線前進的路徑？</p></div></div>
-        <div class="teacher-reveal"><strong>模型界線</strong><p>圓弧表示同一時刻的波峰位置；它不是肉眼看見的光路。狹縫與波長在圖上皆經放大，但相對幾何一致。</p></div>
-      </section>
-
-      <section class="slide" data-slide="10" data-student="完成 Q4 表格與一句完整說明。" data-say="請把振動關係、干涉結果與屏幕亮度依序連起來。暗紋不是沒有光到達。" hidden>
-        <div class="slide-head"><p>39–43 分鐘 · Q4</p><span>學生網頁：判讀 B、D</span></div>
-        <div class="slide-body comparison-layout"><div class="concept-pair"><article><span>B 點</span><strong>同相 → 建設性干涉 → 較亮</strong><p>兩列光波的振動步調相同，屏幕接收到較大的光強。</p></article><article><span>D 點</span><strong>反相 → 破壞性干涉 → 很暗</strong><p>兩列光都到達，但振動步調相反，屏幕接收到的光強很小。</p></article></div><div class="answer-frame"><b>一句完整說明</b><p>兩列光波在屏幕不同位置的振動關係不同。</p><p>同相處建設性干涉形成亮紋。</p><p>反相處破壞性干涉形成暗紋。</p></div></div>
-        <div class="teacher-reveal"><strong>能量界線</strong><p>亮暗分布表示光的能量在屏幕上重新分布；暗紋不是能量憑空消失，也不是兩列光都沒有到達。</p></div>
-      </section>
-
-      <section class="slide" data-slide="11" data-student="完成 Q5 比較表與共同點。" data-say="水波和光都能干涉，但我們直接看見的物理量不同。" hidden>
-        <div class="slide-head"><p>43–46 分鐘 · Q5</p><span>學生網頁：水波與光</span></div>
-        <div class="slide-body"><div class="compare-table"><b class="head">比較面向</b><b class="head">水波干涉</b><b class="head">光的雙狹縫干涉</b><b>可直接觀察</b><span>水面上振幅最大與振幅為零的位置分布</span><span>屏幕上的亮度分布</span><b>共同規則</b><span>兩列波重疊，可增強或減弱</span><span>兩列光波重疊，可形成亮紋或暗紋</span><b>要小心</b><span>某一時刻可看到水面位移</span><span>屏幕記錄一段時間累積的光強</span></div><div class="question-board" style="margin-top:18px"><p class="overline">最重要的共同點</p><h3>兩列波重疊時，振動關係決定干涉結果。</h3></div></div>
-        <div class="teacher-reveal"><strong>避免錯誤類比</strong><p>不要把水面高低直接畫到光的屏幕上；光的屏幕顯示亮度，不是某一瞬間「光波面的高度」。</p></div>
-      </section>
-
-      <section class="slide" data-slide="12" data-student="完成 Q6：依提示寫 4～5 句話，不需要使用公式。" data-say="先說兩條狹縫變成什麼，再說兩列光如何重疊，最後分別說亮紋、暗紋與屏幕證據。" hidden>
-        <div class="slide-head"><p>46–49 分鐘 · Q6</p><span>學生網頁：完整解釋</span></div>
-        <div class="slide-body"><div class="answer-frame"><b>依序組成完整物理解釋</b><p>① 同一束雷射光通過兩條狹縫後，兩條狹縫成為振動步調固定的次波源。</p><p>② 兩列光波在狹縫後方的空間重疊。</p><p>③ 同相位置發生建設性干涉，屏幕形成亮紋。</p><p>④ 反相位置發生破壞性干涉，屏幕形成暗紋。</p><p>⑤ 真正觀察到的證據是屏幕上多條明暗相間、近似左右對稱的條紋。</p></div><p class="safety" style="margin-top:14px">不需要寫代數相加減，也不要把模型圓弧說成肉眼直接看到的光路。</p></div>
-        <div class="teacher-reveal"><strong>Q6 參考回答</strong><p>同一束雷射光通過兩條狹縫後，兩條狹縫成為頻率相同且相位關係固定的兩個相干次波源。兩列光波在後方空間重疊，同相處發生建設性干涉而形成亮紋，反相處發生破壞性干涉而形成暗紋。屏幕上明暗相間且近似左右對稱的條紋，是光發生干涉的可觀察證據。</p></div>
-      </section>
-
-      <section class="slide" data-slide="13" data-student="檢查 Q1–Q6，完成網頁並下載學習紀錄。" data-say="最後確認你的說明是在解釋物理現象，而不是只列出名詞。" hidden>
-        <div class="slide-head"><p>49–50 分鐘 · 完成本節</p><span>學生網頁：下載紀錄</span></div>
-        <div class="slide-body finish-layout"><div><p class="overline">離開前確認</p><h2>一張屏幕，留下光具有波動性的證據</h2><p class="big-lead">真實實驗顯示明暗條紋；模型說明兩個次波源如何透過建設性與破壞性干涉形成這些條紋。</p></div><div class="finish-checks"><p>Q1 預測已保留</p><p>Q2 觀察有圖樣與兩個特徵</p><p>Q3 有寫保留或修正</p><p>Q4 的 B、D 三欄完整</p><p>Q5、Q6 已完成</p><p>已下載本節紀錄</p></div></div>
-        <div class="teacher-reveal"><strong>收尾</strong><p>下一節將處理狹縫本身造成的繞射，進一步解釋真實條紋為何在外側逐漸變暗。</p></div>
-      </section>
-    </main>
+    <main id="projection-main" tabindex="-1"><section class="slide is-active" data-slide="0" data-student="總圖：一個核心問題，完成同一輪查證" data-say="討論及資料查核不另算新一輪。" tabindex="-1"><div class="slide-head"><p>0–1 · 總圖</p><span>探究流程新版</span></div><div class="slide-body"><h2>一個核心問題，完成同一輪查證</h2><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E6%A1%88%E4%BE%8B2_%E6%8E%A2%E7%A9%B6%E6%B5%81%E7%A8%8B.svg" alt="亮暗位置的原因是本輪唯一核心問題。"><figcaption>亮暗位置的原因是本輪唯一核心問題。</figcaption></figure></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>討論及資料查核不另算新一輪。</p></div></section><section class="slide" data-slide="1" data-student="Q1：先預測屏幕圖樣" data-say="不先展示結果；初步預測不需要答對。" tabindex="-1" hidden><div class="slide-head"><p>1–3 · Q1</p><span>探究流程新版</span></div><div class="slide-body"><h2>先預測屏幕圖樣</h2><p class="big-lead">同一束單色光照射兩條靠近的狹縫，屏幕會留下什麼？先保留圖與理由。</p></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>不先展示結果；初步預測不需要答對。</p></div></section><section class="slide" data-slide="2" data-student="Q2：用真實屏幕觀察形成問題" data-say="要求中央、左右排列等兩項特徵，區分照片與理想模擬。" tabindex="-1" hidden><div class="slide-head"><p>3–6 · Q2</p><span>探究流程新版</span></div><div class="slide-body"><h2>用真實屏幕觀察形成問題</h2><figure class="inquiry-figure"><img src="../../media/%E7%AC%AC2%E7%AF%80/%E7%9C%9F%E5%AF%A6%E5%AF%A6%E9%A9%97%E7%85%A7%E7%89%87/%E9%9B%99%E7%8B%B9%E7%B8%AB%E5%B9%B2%E6%B6%89_%E7%B4%85%E5%85%89%E5%AF%A6%E6%8B%8D_%E8%A3%81%E5%88%87_Patrick_Edwin_Moran_CC-BY-SA-3.0.jpg" alt="雙狹縫實拍"><figcaption>Patrick Edwin Moran，CC BY-SA 3.0。</figcaption></figure></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>要求中央、左右排列等兩項特徵，區分照片與理想模擬。</p></div></section><section class="slide" data-slide="3" data-student="Q3：為何有些位置較亮、有些很暗？" data-say="不把遮一條狹縫當成本課唯一可用證據。" tabindex="-1" hidden><div class="slide-head"><p>6–10 · Q3</p><span>探究流程新版</span></div><div class="slide-body"><h2>為何有些位置較亮、有些很暗？</h2><p class="big-lead">用水波干涉經驗提出初步解釋，保留原想法以便檢查。</p></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>不把遮一條狹縫當成本課唯一可用證據。</p></div></section><section class="slide" data-slide="4" data-student="Q4a：規劃比較與資料紀錄" data-say="有觀察計畫，才開模型；這是有計畫探索。" tabindex="-1" hidden><div class="slide-head"><p>10–13 · Q4a</p><span>探究流程新版</span></div><div class="slide-body"><h2>規劃比較與資料紀錄</h2><p class="big-lead">要比較什麼？需記錄什麼？為何這樣觀察？固定裝置條件，比較B、D與不同暫停時刻。</p></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>有觀察計畫，才開模型；這是有計畫探索。</p></div></section><section class="slide" data-slide="5" data-student="Q4b：由屏幕切換到兩個次波源" data-say="兩波都能到達D。弧線表示波面，不是光沿弧線走。" tabindex="-1" hidden><div class="slide-head"><p>13–18 · Q4b</p><span>探究流程新版</span></div><div class="slide-body"><h2>由屏幕切換到兩個次波源</h2><div class="canvas-card"><canvas id="teacher-double-slit" width="1200" height="620" aria-label="雙狹縫屏幕與波前模型"></canvas><div class="sim-controls"><button type="button" id="sim-play">播放</button><button type="button" id="sim-pause">暫停</button><button type="button" id="sim-labels">顯示B、D</button></div></div></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>兩波都能到達D。弧線表示<strong>波面</strong>，不是光沿弧線走。</p></div></section><section class="slide" data-slide="6" data-student="Q4b：惠更斯原理：次波共同形成新波面" data-say="只引入所需模型，不以新術語取代學生的解釋。" tabindex="-1" hidden><div class="slide-head"><p>18–22 · Q4b</p><span>探究流程新版</span></div><div class="slide-body"><h2>惠更斯原理：次波共同形成新波面</h2><canvas id="teacher-huygens-intro" width="1100" height="420" aria-label="惠更斯原理"></canvas></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>只引入所需模型，不以新術語取代學生的解釋。</p></div></section><section class="slide" data-slide="7" data-student="Q5：兩種完全干涉：先預測，再核對" data-say="不處理中間情形；完整週期振幅連到光強。" tabindex="-1" hidden><div class="slide-head"><p>22–30 · Q5</p><span>探究流程新版</span></div><div class="slide-body"><h2>兩種完全干涉：先預測，再核對</h2><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E5%85%89%E6%B3%A2%E5%85%A9%E9%A1%9E%E5%AE%8C%E5%85%A8%E5%B9%B2%E6%B6%89.svg" alt="P兩列振動相同，Q兩列振動相反；學生頁可揭示合成曲線。"><figcaption>P兩列振動相同，Q兩列振動相反；學生頁可揭示合成曲線。</figcaption></figure></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>不處理中間情形；<strong>完整週期</strong><strong>振幅</strong>連到<strong>光強</strong>。</p></div></section><section class="slide" data-slide="8" data-student="Q6：回到整體模型：中央、交替、對稱" data-say="若只會解釋一點，回Q4兩路或Q5兩類振動，再補整體分布。" tabindex="-1" hidden><div class="slide-head"><p>30–39 · Q6</p><span>探究流程新版</span></div><div class="slide-body"><h2>回到整體模型：中央、交替、對稱</h2><canvas id="teacher-huygens" width="900" height="620" aria-label="整體雙點波源模型"></canvas></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>若只會解釋一點，回Q4兩路或Q5兩類振動，再補整體分布。</p></div></section><section class="slide" data-slide="9" data-student="總結：閱讀完整模型與概念講解" data-say="不再要求重複填寫結論；以動態模型統整概念，並區分瞬間量與振幅。" tabindex="-1" hidden><div class="slide-head"><p>39–44 · 總結</p><span>探究流程新版</span></div><div class="slide-body"><h2>完整模型與概念總結</h2><p>開啟學生頁最後的動態模擬，統整同時同處的疊加、完全建設性與<strong>完全破壞性干涉</strong>，並以<strong>完整週期</strong>判斷<strong>振幅</strong>。</p><p>亮暗由<strong>完整週期</strong>的<strong>合成電場</strong><strong>振幅</strong>決定；<strong>波程差</strong>0亮、半<strong>波長</strong>暗、一波長再亮。</p></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>不再要求重複填寫結論；以動態模型統整概念，並區分瞬間量與<strong>振幅</strong>。</p></div></section><section class="slide" data-slide="10" data-student="詳解：逐欄對照參考答案" data-say="錯誤判斷應回看具體證據；詳解用於最後的對照與訂正。" tabindex="-1" hidden><div class="slide-head"><p>44–50 · 詳解</p><span>探究流程新版</span></div><div class="slide-body"><h2>逐欄答案與詳解</h2><p>完成推論後，開啟學生頁的答案與詳解。每一欄都有參考答案及物理理由；比較原紀錄，回看尚未理解的證據。</p><p>下載JSON保留作答、畫圖及回返紀錄；CSV快速查看回答，HTML可列印。</p></div><div class="teacher-reveal"><strong>依學生困難介入</strong><p>錯誤判斷應回看具體證據；詳解用於最後的對照與訂正。</p></div></section></main>
   </div>
   <footer class="projection-footer"><div><span>學生現在做什麼</span><p id="student-action"></p></div><div><span>教師可直接說</span><p id="teacher-line"></p></div><nav><button id="prev-slide">上一頁</button><button id="reveal-toggle">顯示教師提示</button><button id="next-slide">下一頁</button></nav></footer>
-  <script src="../../media/第2節/simulations.js"></script>
+  <script src="../../media/%E6%8E%A2%E7%A9%B6/lesson-2-simulations.js"></script>
   <script>
     (function(){"use strict";
       const slides=[...document.querySelectorAll(".slide")],items=[...document.querySelectorAll("#slide-list li")],student=document.getElementById("student-action"),teacher=document.getElementById("teacher-line"),prev=document.getElementById("prev-slide"),next=document.getElementById("next-slide"),reveal=document.getElementById("reveal-toggle");let current=0;

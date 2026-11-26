@@ -70,6 +70,8 @@
     return event;
   }
 
+  document.addEventListener("inquiry-return", e => logEvent("inquiry_return",e.detail));
+  document.addEventListener("inquiry-checkpoint", e => logEvent("inquiry_checkpoint",e.detail));
   function valueOf(qid) {
     return state.responses[qid] == null ? "" : String(state.responses[qid]);
   }
@@ -132,7 +134,21 @@
   function restoreFormValues() {
     $$("[data-qid]").forEach((element) => {
       const qid = element.dataset.qid;
-      if (Object.prototype.hasOwnProperty.call(state.responses, qid)) element.value = state.responses[qid];
+      if (Object.prototype.hasOwnProperty.call(state.responses, qid)) {
+        let saved = state.responses[qid];
+        if (/^W_Q5A_[AB]1_[0-3]$/.test(qid) && element.tagName === "SELECT") {
+          const numeric = Number(String(saved).replace(/＋/g,"+").replace(/−/g,"-"));
+          if (String(saved).trim() && Number.isFinite(numeric)) saved = numeric > 0 ? "最高" : numeric < 0 ? "最低" : "0";
+          state.responses[qid] = saved;
+        }
+        if(element.tagName === "SELECT" && ![...element.options].some(o=>o.value===String(saved))) {
+          state.legacyResponses ||= {};state.legacyResponses[qid] ??= saved;
+          const number=Number(String(saved).replace(/＋/g,"+").replace(/−/g,"-"));
+          saved=qid==="W_Q2_A_SUM"&&number===1.8?"＋1.8":qid==="W_Q2_B_SUM"&&String(saved).trim()&&number===0?"0":"";
+          state.responses[qid]=saved;
+        }
+        element.value = saved;
+      }
       if (element.type === "range" && !Object.prototype.hasOwnProperty.call(state.responses, qid)) state.responses[qid] = element.value;
       updateRangeOutput(qid, element.value);
     });
@@ -175,10 +191,16 @@
       this.ctx = canvas.getContext("2d");
       this.qid = canvas.dataset.drawingQid;
       this.isWaterAB = canvas.classList.contains("water-ab-pad");
+      this.isLines = canvas.classList.contains("inquiry-lines-pad");
+      this.penColor = this.isLines ? "#2b74a5" : "#16302d";
+      if (this.isLines) { this.lineBackground = new Image(); this.lineBackground.src = "../../media/探究/圖6_全部腹線節線作答圖.png"; this.lineBackground.onload = () => { if (state.drawings[this.qid]) this.restore(state.drawings[this.qid]); else this.drawBase(); }; }
       this.drawing = false;
       this.last = null;
+      this.strokes = state.drawingStrokes?.[this.qid] || [];
+      this.canvas.inquiryStrokes = this.strokes;
       this.locked = false;
       this.hasStudentStroke = Boolean(state.drawings[this.qid]);
+      this.canvas.dataset.attempted = String(this.hasStudentStroke);
       this.canvas.tabIndex = 0;
       this.bind();
       this.drawBase();
@@ -189,6 +211,7 @@
       const ctx = this.ctx;
       const W = this.canvas.width;
       const H = this.canvas.height;
+      if (this.isLines) { ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H); if(this.lineBackground.complete)ctx.drawImage(this.lineBackground,0,0,W,H); return; }
       ctx.fillStyle = "#fbfcfa";
       ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = "rgba(118,145,138,.16)";
@@ -205,8 +228,8 @@
         ctx.fillText("A 點作圖區", 18, 26);
         ctx.fillText("B 點作圖區", W / 2 + 18, 26);
         ctx.font = "700 12px system-ui";
-        ctx.fillText("畫分波 1、分波 2 與合成位移", 18, 48);
-        ctx.fillText("畫分波 1、分波 2 與合成位移", W / 2 + 18, 48);
+        ctx.fillText("畫波1、波2與合成位移", 18, 48);
+        ctx.fillText("畫波1、波2與合成位移", W / 2 + 18, 48);
         for (const start of [0, W / 2]) {
           ctx.beginPath(); ctx.moveTo(start + 18, H / 2); ctx.lineTo(start + W / 2 - 18, H / 2); ctx.stroke();
           ctx.fillText("平衡位置", start + 18, H / 2 - 9);
@@ -225,48 +248,70 @@
     }
 
     bind() {
-      const point = (event) => {
-        const rect = this.canvas.getBoundingClientRect();
-        return {
-          x: (event.clientX - rect.left) * this.canvas.width / rect.width,
-          y: (event.clientY - rect.top) * this.canvas.height / rect.height
-        };
-      };
+      const point = event => window.InquiryCanvasGeometry.point(this.canvas,event);
       this.canvas.addEventListener("pointerdown", (event) => {
         if (this.locked) return;
+        const start=point(event);if(!start)return;
         event.preventDefault();
         this.canvas.setPointerCapture(event.pointerId);
         this.drawing = true;
-        this.last = point(event);
+        this.last = start;
+        this.currentStroke = {color:this.penColor, points:[this.last]};
+        this.strokes.push(this.currentStroke);
       });
       this.canvas.addEventListener("pointermove", (event) => {
         if (!this.drawing || this.locked) return;
-        const next = point(event);
+        const next = point(event);if(!next)return;
         this.ctx.beginPath();
         this.ctx.moveTo(this.last.x, this.last.y);
         this.ctx.lineTo(next.x, next.y);
-        this.ctx.strokeStyle = "#16302d";
+        this.ctx.strokeStyle = this.penColor;
         this.ctx.lineWidth = 5;
         this.ctx.lineCap = "round";
         this.ctx.lineJoin = "round";
         this.ctx.stroke();
         this.last = next;
+        this.currentStroke?.points.push(next);
         this.hasStudentStroke = true;
+        this.canvas.dataset.attempted = "true";
       });
       const finish = () => {
         if (!this.drawing) return;
         this.drawing = false;
+        if (!this.hasStudentStroke) return;
         state.drawings[this.qid] = this.canvas.toDataURL("image/png");
+        state.drawingStrokes ||= {}; state.drawingStrokes[this.qid] = this.strokes;
+        document.dispatchEvent(new CustomEvent("inquiry-drawing-changed", {detail:{qid:this.qid}}));
         logEvent("drawing_saved", { qid: this.qid, embeddedPng: true });
       };
       this.canvas.addEventListener("pointerup", finish);
       this.canvas.addEventListener("pointercancel", finish);
     }
 
+    undo() {
+      if(this.locked || !this.strokes.length)return;
+      this.strokes.pop();this.drawBase();
+      for(const stroke of this.strokes){
+        if(!stroke.points.length)continue;
+        this.ctx.beginPath();this.ctx.moveTo(stroke.points[0].x,stroke.points[0].y);
+        for(const p of stroke.points.slice(1))this.ctx.lineTo(p.x,p.y);
+        this.ctx.strokeStyle=stroke.color||"#183b38";this.ctx.lineWidth=5;this.ctx.lineCap="round";this.ctx.lineJoin="round";this.ctx.stroke();
+      }
+      this.hasStudentStroke=this.strokes.some(s=>s.points.length>1);this.canvas.dataset.attempted=String(this.hasStudentStroke);
+      state.drawingStrokes ||= {};state.drawingStrokes[this.qid]=this.strokes;
+      if(this.hasStudentStroke)state.drawings[this.qid]=this.canvas.toDataURL("image/png");else delete state.drawings[this.qid];
+      logEvent("drawing_undo",{qid:this.qid});scheduleSave();
+      document.dispatchEvent(new CustomEvent("inquiry-drawing-changed",{detail:{qid:this.qid}}));
+    }
+
     clear() {
       if (this.locked) return;
       this.hasStudentStroke = false;
+      this.canvas.dataset.attempted = "false";
       delete state.drawings[this.qid];
+      this.strokes.length = 0;
+      if(state.drawingStrokes)delete state.drawingStrokes[this.qid];
+      document.dispatchEvent(new CustomEvent("inquiry-drawing-changed", {detail:{qid:this.qid}}));
       this.drawBase();
       logEvent("drawing_cleared", { qid: this.qid });
     }
@@ -281,6 +326,19 @@
   const drawingPads = {};
   $$(".drawing-pad").forEach((canvas) => { drawingPads[canvas.id] = new DrawingPad(canvas); });
   $$(".clear-drawing").forEach((button) => button.addEventListener("click", () => drawingPads[button.dataset.canvasTarget]?.clear()));
+  $$("[data-line-pen]").forEach((button) => button.addEventListener("click", () => {
+    const target = button.dataset.canvasTarget;
+    const pad = drawingPads[target];
+    if (!pad) return;
+    pad.penColor = button.dataset.linePen;
+    $$('[data-line-pen][data-canvas-target="'+target+'"]').forEach(other => {
+      const active = other === button;
+      other.classList.toggle("is-active", active);
+      other.setAttribute("aria-pressed", String(active));
+    });
+  }));
+  $$('[data-undo-canvas]').forEach(button=>button.addEventListener("click",()=>drawingPads[button.dataset.undoCanvas]?.undo()));
+
 
   let ropeUpdate = null;
   let waterUpdate = null;
@@ -293,11 +351,13 @@
     onUpdate: (update) => { waterUpdate = update; updateWaterUI(update); }
   });
   ropeSim.restore(state.simulations.rope);
-  waterSim.restore(state.simulations.water);
+  waterSim.restore({...state.simulations.water,viewMode:"3d"});
   if (!state.reveals.water) waterSim.pause();
 
   function updateRopeUI(update) {
     $("#rope-moment-label").textContent = update.moment;
+    const focus = $("#rope-observation-focus");
+    if (focus) focus.textContent = update.progress < 0.34 ? "兩個脈衝的位置與傳播方向" : update.progress > 0.66 ? "通過後各脈衝的傳播方向" : Math.abs(update.progress - 0.5) < 0.015 ? "完全重疊時的中央位移" : "同時同處的位移相加";
     $$("[data-rope-case]").forEach((button) => {
       const active = button.dataset.ropeCase === update.caseName;
       button.classList.toggle("is-active", active);
@@ -310,9 +370,15 @@
 
   function updateWaterUI(update) {
     if (update.probe) {
-      $("#probe-coordinate").textContent = `(${update.probe.x.toFixed(3)}, ${update.probe.y.toFixed(3)})`;
+      const physicalX=(update.probe.x-.5)/(.22/6), physicalY=(.79-update.probe.y)/(.22/6);
+      const isA=Math.abs(physicalX-5/3)<1e-6&&Math.abs(physicalY-Math.sqrt(128/9))<1e-6;
+      const isB=Math.abs(physicalX-11/12)<1e-6&&Math.abs(physicalY-Math.sqrt(2975)/12)<1e-6;
+      $("#probe-point-name").textContent=isA?"A1":isB?"B1":"自由觀察";
+      $("#probe-wave1").textContent = Math.abs(update.probe.wave1)<1e-8 ? "0" : update.probe.wave1.toFixed(3);
+      $("#probe-wave2").textContent = Math.abs(update.probe.wave2)<1e-8 ? "0" : update.probe.wave2.toFixed(3);
+      $("#probe-coordinate").textContent = `(${((update.probe.x-.5)/(0.22/6)).toFixed(2)}, ${((.79-update.probe.y)/(0.22/6)).toFixed(2)})`;
       $("#probe-amplitude").textContent = update.probe.envelope.toFixed(3);
-      $("#probe-current").textContent = update.probe.field.toFixed(3);
+      $("#probe-current").textContent = Math.abs(update.probe.field)<1e-9 ? "0.000" : update.probe.field.toFixed(3);
     } else {
       $("#probe-coordinate").textContent = "尚未選點";
       $("#probe-amplitude").textContent = "—";
@@ -328,7 +394,7 @@
       button.setAttribute("aria-selected", String(active));
     });
     $("#water-view-hint").textContent = update.viewMode === "3d"
-      ? "拖曳可旋轉 3D 水面、滾輪可縮放；切換俯視圖可精確選點。"
+      ? "按播放觀察水面起伏，按暫停保留此刻畫面；拖曳可旋轉視角。"
       : "俯視圖顯示瞬時垂直位移；請點選位置並看右側一週期變化。";
     renderMarkerList(update.markers);
   }
@@ -360,7 +426,7 @@
 
   $("#water-play").addEventListener("click", () => waterSim.play());
   $("#water-pause").addEventListener("click", () => waterSim.pause());
-  $("#water-step").addEventListener("click", () => waterSim.step());
+  $("#water-step")?.addEventListener("click", () => waterSim.step());
   $$("[data-water-view]").forEach((button) => button.addEventListener("click", () => waterSim.setViewMode(button.dataset.waterView)));
   $("#mark-large").addEventListener("click", () => {
     const marker = waterSim.addMarker("large");
@@ -374,26 +440,52 @@
     scheduleSave();
     showToast(`已記下 ${marker.id}：接近不動位置。`);
   });
+  $$("[data-water-preset]").forEach(button => button.addEventListener("click", () => {
+    const key=button.dataset.waterPreset; const physical=key==="A1" ? [5/3, Math.sqrt(128/9)] : [11/12, Math.sqrt(2975)/12];
+    waterSim.probe={x:.5+physical[0]*(.22/6), y:.79-physical[1]*(.22/6)};
+    waterSim.pause(); waterSim.phase=0; waterSim.setViewMode("map"); waterSim.draw(); waterSim.drawProbe(); waterSim.emitUpdate();
+    $("#probe-point-name").textContent=key;
+    logEvent("specified_point_selected",{point:key,physical}); scheduleSave();
+  }));
+  $$("[data-water-time]").forEach(button => button.addEventListener("click",()=>{
+    if(!waterSim.probe) return showToast("先選A1或B1。",true);
+    waterSim.pause(); waterSim.phase=Number(button.dataset.waterTime)*Math.PI*2;
+    waterSim.draw();waterSim.drawProbe();waterSim.emitUpdate();logEvent("specified_time_selected",{fraction:Number(button.dataset.waterTime)});scheduleSave();
+  }));
   function validatePrediction(kind) {
-    const errors = [];
+    const issues = [];
+    const add = (message, selector) => issues.push({message, selector});
     if (kind === "rope") {
-      if (!drawingPads["draw-rope-q1"].hasStudentStroke && !valueOf("L1_Q01_ROPE_DRAW_ALT").trim()) errors.push("請畫出完全重疊時的合成波，或用文字描述");
-      if (!valueOf("L1_Q01_ROPE_AFTER").trim()) errors.push("請選擇通過後的預測");
-      if (valueOf("L1_Q01_ROPE_REASON").trim().length < 6) errors.push("請寫出預測理由");
+      if (!drawingPads["draw-rope-q1"]?.hasStudentStroke && !valueOf("L1_Q01_ROPE_DRAW_ALT").trim()) add("Q1 案例A：請畫圖，或填寫替代文字。", '[data-qid="L1_Q01_ROPE_DRAW_ALT"]');
+      if (!drawingPads["draw-rope-b-q1"]?.hasStudentStroke && !valueOf("W_Q1_B").trim()) add("Q1 案例B：請畫圖，或填寫替代文字。", '[data-qid="W_Q1_B"]');
+      if (!valueOf("L1_Q01_ROPE_AFTER").trim()) add("Q1 通過後方向：請選擇一個預測。", '[data-qid="L1_Q01_ROPE_AFTER"]');
+      if (!valueOf("L1_Q01_ROPE_REASON").trim()) add("Q1 預測理由：請填寫自己的想法（沒有最低字數）。", '[data-qid="L1_Q01_ROPE_REASON"]');
     } else {
-      if (!drawingPads["draw-water-q4"].hasStudentStroke && !valueOf("L1_Q04_WATER_DRAW_ALT").trim()) errors.push("請畫出 A、B 點的疊加圖，或用文字描述");
-      if (!valueOf("L1_Q04_WATER_A").trim() || !valueOf("L1_Q04_WATER_B").trim()) errors.push("請判斷 A、B 兩點的干涉性質");
-      if (valueOf("L1_Q04_WATER_REASON").trim().length < 6) errors.push("請寫出 A、B 點的判斷理由");
+      for (const qid of ["W_Q4_LARGE", "W_Q4_ZERO"]) if (!valueOf(qid).trim()) issues.push(window.InquiryValidation.issue(qid));
     }
-    return errors;
+    return issues;
   }
+  function updatePredictionChecklist() {
+    const root = $("#q1-progress-check"); if (!root) return;
+    const parts = [
+      ["案例A：畫圖或替代文字", '[data-qid="L1_Q01_ROPE_DRAW_ALT"]', Boolean(drawingPads["draw-rope-q1"]?.hasStudentStroke || $('[data-qid="L1_Q01_ROPE_DRAW_ALT"]').value.trim())],
+      ["案例B：畫圖或替代文字", '[data-qid="W_Q1_B"]', Boolean(drawingPads["draw-rope-b-q1"]?.hasStudentStroke || $('[data-qid="W_Q1_B"]').value.trim())],
+      ["通過後方向：選項", '[data-qid="L1_Q01_ROPE_AFTER"]', Boolean($('[data-qid="L1_Q01_ROPE_AFTER"]').value.trim())],
+      ["預測理由", '[data-qid="L1_Q01_ROPE_REASON"]', Boolean($('[data-qid="L1_Q01_ROPE_REASON"]').value.trim())]
+    ];
+    root.replaceChildren(); const title = document.createElement("p"); title.textContent = `Q1記錄：已完成${parts.filter(p=>p[2]).length}/4項`; root.append(title);
+    for (const [index, [name, selector, done]] of parts.entries()) { const item=document.createElement("button");item.type="button";item.className="q1-check-item";item.classList.toggle("is-done",done);item.textContent=(done?"✓ ":"○ ")+["案例A","案例B","傳播方向","預測理由"][index];item.title=(done?"已完成：":"尚未完成：")+name;item.setAttribute("aria-label",item.title);item.addEventListener("click",()=>window.InquiryValidation.focus(selector));root.append(item); }
+  }
+
 
   function lockPredictionUI(kind) {
     $$("[data-prediction='" + kind + "']").forEach((element) => { element.disabled = true; });
     const canvasId = kind === "rope" ? "draw-rope-q1" : "draw-water-q4";
-    drawingPads[canvasId].setLocked(true);
+    drawingPads[canvasId]?.setLocked(true);
+    if(kind==="rope")drawingPads["draw-rope-b-q1"]?.setLocked(true);
     const clearButton = $("[data-canvas-target='" + canvasId + "']");
     if (clearButton) clearButton.disabled = true;
+    if (kind === "rope") $('[data-canvas-target="draw-rope-b-q1"]').disabled = true;
     const lockButton = kind === "rope" ? $("#lock-rope-prediction") : $("#lock-water-prediction");
     lockButton.disabled = true;
     lockButton.textContent = "預測已保留";
@@ -404,20 +496,20 @@
     const errors = validatePrediction(kind);
     const validation = kind === "rope" ? $("#rope-prediction-validation") : $("#water-prediction-validation");
     if (errors.length) {
-      validation.textContent = errors.join("；") + "。";
-      logEvent("prediction_check_failed", { kind, errors });
+      window.InquiryValidation.show(validation, errors);
+      logEvent("prediction_check_failed", { kind, errors: errors.map(e=>e.message) });
       return;
     }
-    validation.textContent = "";
+    window.InquiryValidation.clear(validation);
     state.reveals[kind] = true;
     lockPredictionUI(kind);
     const reveal = kind === "rope" ? $("#rope-reveal") : $("#water-reveal");
     reveal.hidden = false;
-    if (kind === "water") waterSim.play();
-    logEvent("prediction_saved_and_simulation_opened", { kind });
+    if (kind === "water" && focus) waterSim.play();
+    if(focus) logEvent("prediction_saved_and_simulation_opened", { kind });
     saveState();
-    if (focus) reveal.scrollIntoView({ behavior: "smooth", block: "start" });
-    showToast(kind === "rope" ? "Q1 已保留，繩波模擬已開啟。" : "Q4 已保留，3D 水波模擬已開啟。");
+    if (focus) setTimeout(()=>{window.CoursePager?.reveal(reveal);reveal.scrollIntoView({behavior:"auto",block:"start"});},180);
+    showToast(kind === "rope" ? "Q1 已保留，請先選擇比較計畫。" : "Q4 已保留，3D 水波模擬已開啟。");
   }
 
   $("#lock-rope-prediction").addEventListener("click", () => revealActivity("rope"));
@@ -427,29 +519,23 @@
     syncInputs();
     const rule = COURSE.validation[stageNumber] || {};
     const errors = [];
-    (rule.required || []).forEach((qid) => {
-      const value = valueOf(qid).trim();
-      if (!value) errors.push(`「${COURSE.questions[qid]?.label || qid}」尚未完成`);
-      const min = rule.minLength?.[qid];
-      if (value && min && value.length < min) errors.push(`「${COURSE.questions[qid]?.label || qid}」請再寫清楚一些`);
-    });
+    for (const qid of rule.required || []) {
+      const element = $(`[data-qid="${qid}"]`);
+      // Hidden workflow tokens are managed by buttons, not student written responses.
+      if (element?.type === "hidden") continue;
+      if (!valueOf(qid).trim()) errors.push(window.InquiryValidation.issue(qid));
+    }
     if (rule.drawingOrText) {
       const [drawingQid, altQid] = rule.drawingOrText;
-      const pad = Object.values(drawingPads).find((item) => item.qid === drawingQid);
-      if (!pad?.hasStudentStroke && !valueOf(altQid).trim()) errors.push("畫圖或替代文字尚未完成");
+      const pad = Object.values(drawingPads).find(item => item.qid === drawingQid);
+      if (!pad?.hasStudentStroke && !valueOf(altQid).trim()) errors.push(window.InquiryValidation.issue(altQid, `${COURSE.questions[altQid]?.worksheet || "本題"}：請完成作圖，或填寫替代文字。`));
     }
-    if (rule.reveal && !state.reveals[rule.reveal]) errors.push("請先保留預測並完成模擬操作");
-    if (rule.simulation === "rope") {
-      if (!ropeSim.seen.constructive) errors.push("請查看案例 A 的完全重疊");
-      if (!ropeSim.seen.destructive) errors.push("請查看案例 B 的完全重疊");
-      if (!ropeSim.seen.after) errors.push("請查看脈衝通過後");
-    }
-    if (rule.simulation === "water") {
-      if (!waterSim.markers.some((marker) => marker.type === "large")) errors.push("請記下一個振幅最大的位置");
-      if (!waterSim.markers.some((marker) => marker.type === "nearZero")) errors.push("請記下一個接近不動的位置");
-    }
+    if (stageNumber === 1 && !drawingPads["draw-rope-b-q1"]?.hasStudentStroke && !valueOf("W_Q1_B").trim()) errors.push(window.InquiryValidation.issue("W_Q1_B", "Q1 案例B：請完成作圖，或填寫替代文字。"));
+    errors.push(...(window.InquiryInference?.stageIssues(stageNumber) || []));
+    // Initial predictions remain open; inference checkpoints require evidence review.
     return errors;
   }
+
 
   function updateNavigation() {
     $$(".stage-link").forEach((button) => {
@@ -486,7 +572,7 @@
   }
 
   function recordSubmission(stageNumber) {
-    const qids = Object.keys(COURSE.questions).filter((qid) => COURSE.questions[qid].stage === stageNumber);
+    const qids = Object.keys(COURSE.questions).filter((qid) => COURSE.questions[qid].stage === stageNumber && !COURSE.questions[qid].retired);
     state.activitySubmissions.push({
       stage: stageNumber,
       title: COURSE.stages[stageNumber].title,
@@ -500,11 +586,11 @@
     const errors = validateStage(stageNumber);
     const validation = $("#validation-" + stageNumber);
     if (errors.length) {
-      validation.textContent = errors.join("；") + "。";
-      logEvent("activity_check_failed", { stage: stageNumber, errors });
+      window.InquiryValidation.show(validation, errors);
+      logEvent("activity_check_failed", { stage: stageNumber, errors: errors.map(e=>e.message) });
       return;
     }
-    validation.textContent = "";
+    window.InquiryValidation.clear(validation);
     if (!state.completedStages.includes(stageNumber)) state.completedStages.push(stageNumber);
     recordSubmission(stageNumber);
     logEvent("activity_completed", { stage: stageNumber, title: COURSE.stages[stageNumber].title });
@@ -516,17 +602,18 @@
     } else {
       state.completedAt = nowIso();
       $("#completion-panel").hidden = false;
+      setTimeout(()=>window.CoursePager?.reveal($("#completion-panel")),180);
       updateExportAudit();
       saveState();
       updateNavigation();
-      showToast("第 1 節已完成，請下載繳交檔案。");
+      showToast("繩波與水波的兩輪探究已完成，請下載繳交檔案。");
     }
   }
 
   $("#start-course").addEventListener("click", () => {
     const errors = validateStage(0);
     if (errors.length) {
-      $("#validation-0").textContent = "請先填寫學生代碼。";
+      window.InquiryValidation.show($("#validation-0"), [window.InquiryValidation.issue("META_STUDENT_CODE", "請先填寫學生代碼。")]);
       return;
     }
     $("#validation-0").textContent = "";
@@ -568,7 +655,7 @@
     snapshotSimulations();
     return {
       exportFormat: "physics-lesson-logfile",
-      exportVersion: "3.0.0",
+      exportVersion: "4.0.0",
       exportedAt: nowIso(),
       course: {
         schemaVersion: COURSE.schemaVersion,
@@ -576,7 +663,7 @@
         resourceVersion: COURSE.resourceVersion,
         title: COURSE.title,
         durationMinutes: COURSE.durationMinutes,
-        activities: COURSE.stages
+        activities: COURSE.stages, inquiryFramework: COURSE.inquiryFramework
       },
       learner: {
         class: valueOf("META_CLASS"),
@@ -592,12 +679,16 @@
         completedActivities: clone(state.completedStages),
         predictionsSaved: clone(state.reveals)
       },
-      answers: Object.fromEntries(Object.entries(COURSE.questions).map(([qid, meta]) => [qid, {
+      answers: Object.fromEntries(Object.entries(COURSE.questions).filter(([qid,meta])=>!meta.retired||valueOf(qid).trim()).map(([qid, meta]) => [qid, {
         label: meta.label,
         worksheet: meta.worksheet,
+        ...(meta.retired ? {retired:true} : {}),
+        displayValue: displayResponse(qid, state.responses[qid] ?? ""),
         value: meta.type === "drawing" ? (state.drawings[qid] ? "[PNG drawing stored in drawings]" : "") : (state.responses[qid] ?? "")
       }])),
       drawings: clone(state.drawings),
+      drawingStrokes: clone(state.drawingStrokes||{}),
+      legacyResponses: clone(state.legacyResponses||{}),
       savedFrames: {
         rope: clone(ropeSim.captures),
         water: clone(waterSim.captures)
@@ -632,6 +723,12 @@
     logEvent("file_downloaded", { format: "json" });
   }
 
+  function displayResponse(qid, raw) {
+    const select=document.querySelector('select[data-qid="'+qid+'"]');
+    const option=select&&Array.from(select.options).find(o=>o.value===String(raw));
+    return option?option.textContent.trim():raw;
+  }
+
   function csvEscape(value) {
     const text = typeof value === "string" ? value : JSON.stringify(value ?? "");
     return `"${text.replace(/"/g, '""')}"`;
@@ -640,8 +737,9 @@
   function downloadCsv() {
     const rows = [["record_type", "timestamp", "activity", "id", "label", "value_or_details"]];
     Object.entries(COURSE.questions).forEach(([qid, meta]) => {
-      const value = meta.type === "drawing" ? (state.drawings[qid] ? "[PNG drawing in JSON logfile]" : "") : (state.responses[qid] ?? "");
-      rows.push(["answer", state.updatedAt, COURSE.stages[meta.stage].title, qid, meta.label, value]);
+      if(meta.retired&&!valueOf(qid).trim())return;
+      const value = meta.type === "drawing" ? (state.drawings[qid] ? "[PNG drawing in JSON logfile]" : "") : displayResponse(qid, state.responses[qid] ?? "");
+      rows.push(["answer", state.updatedAt, COURSE.stages[meta.stage].title, qid, (meta.retired?"[舊版紀錄] ":"")+meta.label, value]);
     });
     state.actionLog.forEach((event) => rows.push(["action", event.timestamp, event.activity, event.eventId, event.type, event.details]));
     const csv = "\ufeff" + rows.map((row) => row.map(csvEscape).join(",")).join("\r\n");
@@ -654,11 +752,11 @@
   }
 
   function downloadReport() {
-    const answers = Object.entries(COURSE.questions).filter(([qid]) => !qid.startsWith("META_")).map(([qid, meta]) => {
+    const answers = Object.entries(COURSE.questions).filter(([qid,meta]) => !qid.startsWith("META_")&&(!meta.retired||valueOf(qid).trim())).map(([qid, meta]) => {
       const content = meta.type === "drawing"
         ? reportImage(state.drawings[qid], meta.label)
-        : `<p>${escapeHtml(state.responses[qid] || "未作答").replace(/\n/g, "<br>")}</p>`;
-      return `<section><h2>${escapeHtml(meta.worksheet)}｜${escapeHtml(meta.label)}</h2>${content}</section>`;
+        : `<p>${escapeHtml(displayResponse(qid,state.responses[qid] || "未作答")).replace(/\n/g, "<br>")}</p>`;
+      return `<section><h2>${meta.retired?"[舊版紀錄] ":""}${escapeHtml(meta.worksheet)}｜${escapeHtml(meta.label)}</h2>${content}</section>`;
     }).join("");
     const frames = [...ropeSim.captures, ...waterSim.captures].map((item) => `<figure>${reportImage(item.imagePngDataUrl, `${item.id} 保存畫面`)}<figcaption>${escapeHtml(item.id)}｜${escapeHtml(item.caseLabel || item.view || item.source)}｜${escapeHtml(item.capturedAt)}</figcaption></figure>`).join("");
     const html = `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>${escapeHtml(filenameBase())}</title><style>@page{size:A4;margin:16mm}body{font-family:"Noto Sans TC","PingFang TC",sans-serif;color:#17322e;line-height:1.55;max-width:900px;margin:auto}header{border-bottom:4px solid #17675e;margin-bottom:24px}h1{font-size:24px;margin-bottom:4px}h2{font-size:16px;color:#0e4f4a;margin:24px 0 8px}section{break-inside:avoid;border-bottom:1px solid #cddbd6;padding-bottom:12px}img{max-width:100%;border:1px solid #cddbd6;border-radius:8px}figure{break-inside:avoid;margin:18px 0}figcaption{font-size:11px;color:#5b726b}.meta{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px}.note{padding:10px;background:#edf4f1}</style></head><body><header><p>干涉與繞射 · 第1節</p><h1>波的疊加與水波干涉｜個人作答報告</h1><div class="meta"><span>班級：${escapeHtml(valueOf("META_CLASS"))}</span><span>座號：${escapeHtml(valueOf("META_SEAT"))}</span><span>學生代碼：${escapeHtml(valueOf("META_STUDENT_CODE"))}</span><span>姓名：${escapeHtml(valueOf("META_NAME"))}</span><span>開始：${escapeHtml(state.startedAt || "—")}</span><span>完成：${escapeHtml(state.completedAt || "尚未完成")}</span></div></header><p class="note">本報告由離線教材在目前裝置產生；完整操作紀錄請以 JSON logfile 為準。</p>${answers}<h2>保存的模擬畫面</h2>${frames || "<p>尚未保存畫面。</p>"}</body></html>`;
@@ -667,7 +765,7 @@
   }
 
   function updateExportAudit() {
-    $("#export-audit").textContent = `資料摘要：Q1–Q8 已完成 · 繩波畫面 ${ropeSim.captures.length} 筆 · 水波標記 ${waterSim.markers.length} 筆 · 操作紀錄 ${state.actionLog.length} 筆。`;
+    $("#export-audit").textContent = `資料摘要：Q1–Q7 已完成 · 繩波畫面 ${ropeSim.captures.length} 筆 · 水波標記 ${waterSim.markers.length} 筆 · 操作紀錄 ${state.actionLog.length} 筆。`;
   }
 
   $("#download-progress").addEventListener("click", downloadJson);
@@ -675,6 +773,7 @@
   $("#download-csv").addEventListener("click", downloadCsv);
   $("#download-report").addEventListener("click", downloadReport);
 
+  window.addEventListener("beforeunload", saveState);
   restoreFormValues();
   bindFormPersistence();
   if (state.reveals.rope) revealActivity("rope", false);
@@ -689,6 +788,8 @@
     updateExportAudit();
   }
   updateNavigation();
+  updatePredictionChecklist();
+  for (const type of ["input", "change", "pointerup", "click"]) document.addEventListener(type, ()=>requestAnimationFrame(updatePredictionChecklist));
   updateRopeUI(ropeUpdate);
   updateWaterUI(waterUpdate);
   if (state.startedAt) {

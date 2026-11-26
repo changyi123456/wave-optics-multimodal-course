@@ -2,30 +2,105 @@
   "use strict";
 
   const COURSE = {
-    schemaVersion: "3.0.0",
+    schemaVersion: "4.0.0",
     resourceId: "interference-diffraction-lesson-3",
-    resourceVersion: "2026.09.01-v3.0",
+    resourceVersion: "2026.11.26-inquiry-v4.0",
     title: "第3節｜光的繞射與生活應用",
     subject: "高中物理",
     durationMinutes: 50,
     stages: [
       { id: 0, phase: "setup", title: "開始上課", minutes: "約 3 分" },
-      { id: 1, phase: "diffraction", title: "活動一：單狹縫繞射", minutes: "3–20 分" },
-      { id: 2, phase: "thin-film", title: "活動二：薄膜干涉", minutes: "20–36 分" },
-      { id: 3, phase: "world", title: "活動三：生活應用與統整", minutes: "36–50 分" }
+      { id: 1, phase: "diffraction", title: "活動一：單狹縫繞射", minutes: "3–25 分" },
+      { id: 2, phase: "thin-film", title: "活動二：薄膜干涉", minutes: "25–38 分" },
+      { id: 3, phase: "world", title: "活動三：生活應用與統整", minutes: "38–50 分" }
     ],
     questions: {
-      META_CLASS: { label: "班級", stage: 0, worksheet: "基本資料" },
-      META_SEAT: { label: "座號", stage: 0, worksheet: "基本資料" },
-      META_STUDENT_CODE: { label: "學生代碼", stage: 0, worksheet: "基本資料" },
-      META_NAME: { label: "姓名（可留白）", stage: 0, worksheet: "基本資料" },
-      L3_Q01_DIFFRACTION_FEATURES: { label: "Q1 單狹縫中央與兩側亮紋特徵", stage: 1, worksheet: "Q1" },
-      L3_Q03_INTERFERENCE: { label: "Q3 波重疊時發生的現象", stage: 2, worksheet: "Q3" },
-      L3_Q03_SURFACES: { label: "Q3 兩束反射光的表面來源", stage: 2, worksheet: "Q3" },
-      L3_Q03_RESULT: { label: "Q3 兩束反射光重疊後的結果", stage: 2, worksheet: "Q3" },
-      L3_Q05_WAVE_EVIDENCE: { label: "Q5 干涉與繞射支持光波動性的共同特徵", stage: 3, worksheet: "Q5" },
-      L3_Q05_REFLECTION: { label: "Q5 三節課學習反思", stage: 3, worksheet: "Q5" }
-    }
+  "META_CLASS": {
+    "label": "班級",
+    "stage": 0,
+    "worksheet": "基本資料"
+  },
+  "META_SEAT": {
+    "label": "座號",
+    "stage": 0,
+    "worksheet": "基本資料"
+  },
+  "META_STUDENT_CODE": {
+    "label": "學生代碼 必填",
+    "stage": 0,
+    "worksheet": "基本資料"
+  },
+  "META_NAME": {
+    "label": "姓名（可留白）",
+    "stage": 0,
+    "worksheet": "基本資料"
+  },
+  "D_Q1_NOTICE": {
+    "label": "遮住下方整理文字，先描述中央及兩側亮紋各一項特徵",
+    "stage": 1,
+    "worksheet": "Q1"
+  },
+  "D_Q1_QUESTION": {
+    "label": "由觀察訂定問題：一條窄縫為何形成超出幾何直線投影、且有明暗變化的圖樣？你要追問哪一點？",
+    "stage": 1,
+    "worksheet": "Q1"
+  },
+  "D_Q2_PLAN": {
+    "label": "比較單狹縫與雙狹縫代表圖樣時，要看哪些特徵？要固定什麼比較方式？",
+    "stage": 1,
+    "worksheet": "Q2a"
+  },
+  "D_Q2_COMPARE": {
+    "label": "我的觀察",
+    "stage": 1,
+    "worksheet": "Q2b"
+  },
+  "D_Q3_MODEL": {
+    "label": "從連續次波源分布與疊加，說明不同方向可增強或減弱；引用Q2一項具體圖樣特徵",
+    "stage": 1,
+    "worksheet": "Q3"
+  },
+  "D_Q3_LIMIT": {
+    "label": "我對Q1問題的結論；目前固定圖樣尚不能驗證的條件或趨勢",
+    "stage": 1,
+    "worksheet": "Q3"
+  },
+  "D_Q4_INTERFERENCE": {
+    "label": "從前兩節課我已經知道：兩列波在同一位置重疊時，會發生什麼現象？",
+    "stage": 2,
+    "worksheet": "Q4"
+  },
+  "D_Q4_SURFACES": {
+    "label": "從示意圖可知，白光照到薄膜後，會形成來自哪兩個表面的反射光？",
+    "stage": 2,
+    "worksheet": "Q4"
+  },
+  "D_Q4_RESULT": {
+    "label": "因此，肥皂膜上的色彩可理解為不同波長受到哪些不同影響的結果？",
+    "stage": 2,
+    "worksheet": "Q4"
+  },
+  "D_Q4_LIMIT": {
+    "label": "單看肥皂膜照片，能否確定膜厚與材料？哪些是直接觀察、哪些要靠兩束反射光模型推論？",
+    "stage": 2,
+    "worksheet": "Q4"
+  },
+  "D_Q5_WAVE_EVIDENCE": {
+    "label": "① 干涉與繞射都顯示＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿，因此能支持光具有波動性。",
+    "stage": 3,
+    "worksheet": "Q5"
+  },
+  "D_Q5_REFLECTION": {
+    "label": "② 三節課中，哪一個觀察或模擬最改變你的想法？原本我以為＿＿＿＿；現在我知道＿＿＿＿。",
+    "stage": 3,
+    "worksheet": "Q5"
+  },
+  "D_Q5_PEER": {
+    "label": "同學的一項質疑（獨學時，自己提出一項反問）；我回到哪張照片／模型，保留或修訂什麼？",
+    "stage": 3,
+    "worksheet": "Q5"
+  }
+}
   };
   const STORAGE_KEY = `${COURSE.resourceId}:${COURSE.schemaVersion}`;
   const LESSON_ID = COURSE.resourceId;
@@ -102,6 +177,7 @@
     return event;
   }
 
+  document.addEventListener("inquiry-return",e=>{logEvent("inquiry_return",e.detail);saveState();});
   function saveState(immediate = false) {
     clearTimeout(saveTimer);
     const save = () => {
@@ -254,8 +330,8 @@
     });
 
     $("#complete-diffraction").addEventListener("click", () => {
-      if (!requireAnswers(["L3_Q01_DIFFRACTION_FEATURES"], "#validation-1", "請先完成 Q1；有寫出你的觀察即可。")) {
-        logEvent("activity_check_failed", { stage: 1, missingFields: ["L3_Q01_DIFFRACTION_FEATURES"] });
+      if (!requireAnswers(["D_Q1_NOTICE", "D_Q1_QUESTION", "D_Q2_PLAN", "D_Q2_COMPARE", "D_Q3_MODEL", "D_Q3_LIMIT"], "#validation-1", "請完成Q1–Q3的觀察、規劃、比較與結論。")) {
+        logEvent("activity_check_failed", { stage: 1, missingFields: ["D_Q1_NOTICE", "D_Q1_QUESTION", "D_Q2_PLAN", "D_Q2_COMPARE", "D_Q3_MODEL", "D_Q3_LIMIT"] });
         saveState(true);
         return;
       }
@@ -266,8 +342,8 @@
     });
 
     $("#complete-film").addEventListener("click", () => {
-      const qids = ["L3_Q03_INTERFERENCE", "L3_Q03_SURFACES", "L3_Q03_RESULT"];
-      if (!requireAnswers(qids, "#validation-2", "請先完成 Q3 的三個引導句；有回答即可。")) {
+      const qids = ["D_Q4_INTERFERENCE", "D_Q4_SURFACES", "D_Q4_RESULT", "D_Q4_LIMIT"];
+      if (!requireAnswers(qids, "#validation-2", "請完成Q4的薄膜模型推論與資料限制。")) {
         logEvent("activity_check_failed", { stage: 2, missingFields: qids.filter((qid) => !answerValue(qid)) });
         saveState(true);
         return;
@@ -279,7 +355,7 @@
     });
 
     $("#complete-course").addEventListener("click", () => {
-      const required = ["L3_Q05_WAVE_EVIDENCE", "L3_Q05_REFLECTION"];
+      const required = ["D_Q5_WAVE_EVIDENCE", "D_Q5_REFLECTION", "D_Q5_PEER"];
       if (!requireAnswers(required, "#validation-3", "請先完成 Q5 的物理統整與三節課反思。")) {
         logEvent("activity_check_failed", { stage: 3, missingFields: required.filter((qid) => !answerValue(qid)) });
         saveState(true);
@@ -315,7 +391,7 @@
     state.updatedAt = nowIso();
     return {
       exportFormat: "physics-lesson-logfile",
-      exportVersion: "3.0.0",
+      exportVersion: "4.0.0",
       exportedAt: nowIso(),
       course: {
         schemaVersion: COURSE.schemaVersion,

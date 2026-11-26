@@ -1,24 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e4f4a">
   <meta name="description" content="高中物理第1節：從繩波脈衝相遇，定性理解建設性干涉、破壞性干涉與雙點波源的水波干涉。">
-  <title>第1節｜波的疊加與水波干涉</title>
-  <link rel="stylesheet" href="../../media/第1節/styles.css?v=20260831-1">
+  <title>第1–2節課｜繩波與水波干涉</title>
+  <link rel="stylesheet" href="../../media/%E7%AC%AC1%E7%AF%80/styles.css?v=20261126-4">
   <link rel="stylesheet" href="../../backlink.css">
-</head>
-<body>
+<link rel="stylesheet" href="../../media/%E6%8E%A2%E7%A9%B6/inquiry.css?v=20261127-rope-lab-1"><link rel="stylesheet" href="../../media/%E5%85%AC%E7%89%88UI/embed.css"><script src="../../media/%E5%85%AC%E7%89%88UI/lucide.min.js" defer></script><script src="../../media/%E5%85%AC%E7%89%88UI/embed.js" defer></script><link rel="stylesheet" href="../../media/%E5%85%AC%E7%89%88UI/pager.css?v=20261126-full-flow-1"><script src="../../media/%E5%85%AC%E7%89%88UI/pager.js?v=20261127-rope-lab-1" defer></script><script src="../../media/%E6%8E%A2%E7%A9%B6/validation.js"></script><script defer src="../../media/%E6%8E%A2%E7%A9%B6/page-completion.js?v=20261127-rope-lab-1"></script><script defer src="../../media/%E6%8E%A2%E7%A9%B6/water-observation.js?v=20261127-rope-lab-1"></script><script defer src="../../media/%E6%8E%A2%E7%A9%B6/water-points.js?v=20261127-rope-lab-1"></script><script defer src="../../media/%E6%8E%A2%E7%A9%B6/inference-feedback.js?v=20261127-rope-lab-1"></script><script defer src="../../media/%E6%8E%A2%E7%A9%B6/auto-checkpoints.js?v=20261127-rope-lab-1"></script><script defer src="../../media/%E6%8E%A2%E7%A9%B6/answer-review.js?v=20261127-rope-lab-1"></script></head>
+<body data-inquiry-version="2026.11.26-v4.3">
   <a class="skip-link" href="#lesson-main">跳到課程內容</a>
 
   <header class="app-header">
     <div class="brand-block">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M4 25c6-15 12 15 20 0s14 15 20 0"/><path d="M4 34h40"/></svg>
+        <svg viewbox="0 0 48 48"><path d="M4 25c6-15 12 15 20 0s14 15 20 0"></path><path d="M4 34h40"></path></svg>
       </div>
       <div>
-        <p class="eyebrow">干涉與繞射 · 第 1 節／共 3 節</p>
+        <p class="eyebrow">第1節繩波50分鐘＋第2節水波50分鐘｜多循環案例</p>
         <h1>波的疊加與水波干涉</h1>
       </div>
     </div>
@@ -26,7 +26,7 @@
       <div class="save-state" id="save-state" aria-live="polite"><span></span>尚未開始</div>
       <button class="btn btn-quiet btn-sm" id="download-progress" type="button">下載目前紀錄</button>
       <button class="icon-btn" id="toggle-menu" type="button" aria-label="開啟課程目錄" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg viewbox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
       </button>
     </div>
   </header>
@@ -34,31 +34,31 @@
   <div class="progress-strip" aria-label="本節課進度">
     <div class="progress-fill" id="progress-fill"></div>
     <ol id="progress-dots">
-      <li data-progress="0"><span>開始</span></li>
-      <li data-progress="1"><span>繩波相遇</span></li>
-      <li data-progress="2"><span>水波干涉</span></li>
-      <li data-progress="3"><span>整理繳交</span></li>
+      <li data-progress="0"><span>準備</span></li>
+      <li data-progress="1"><span>第一輪</span></li>
+      <li data-progress="2"><span>第二輪</span></li>
+      <li data-progress="3"><span>答案詳解</span></li>
     </ol>
   </div>
 
   <div class="app-shell">
     <aside class="lesson-nav" id="lesson-nav" aria-label="課程活動">
       <div class="nav-intro">
-        <span class="lesson-chip">50 分鐘</span>
-        <p>一個物理現象完成後，才進入下一個。每個活動內只鎖住還沒完成的預測。</p>
+        <span class="lesson-chip">2堂，共100分鐘</span>
+        <p>第一輪建立疊加規則；第二輪用來解釋水波干涉。討論與省思貫穿全程，可依困難回看指定證據。</p>
       </div>
       <nav>
         <button class="stage-link is-active" type="button" data-target-stage="0">
-          <span class="stage-number">00</span><span><b>開始上課</b><small>約 2 分鐘</small></span><span class="lock-icon" aria-hidden="true"></span>
+          <span class="stage-number">00</span><span><b>開始上課</b><small>課前準備</small></span><span class="lock-icon" aria-hidden="true"></span>
         </button>
         <button class="stage-link" type="button" data-target-stage="1" disabled>
-          <span class="stage-number">01</span><span><b>繩波脈衝相遇</b><small>0–22 分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
+          <span class="stage-number">01</span><span><b>第一輪：波的疊加</b><small>第1堂0–50分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
         </button>
         <button class="stage-link" type="button" data-target-stage="2" disabled>
-          <span class="stage-number">02</span><span><b>雙點波源水波</b><small>22–47 分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
+          <span class="stage-number">02</span><span><b>第二輪：水波干涉</b><small>第2堂0–45分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
         </button>
         <button class="stage-link" type="button" data-target-stage="3" disabled>
-          <span class="stage-number">03</span><span><b>整理與繳交</b><small>47–50 分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
+          <span class="stage-number">03</span><span><b>答案與詳解</b><small>第2堂45–50分</small></span><span class="lock-icon" aria-hidden="true">鎖</span>
         </button>
       </nav>
       <div class="nav-footer">
@@ -71,17 +71,17 @@
       <section class="lesson-stage is-visible" id="stage-0" data-stage="0" aria-labelledby="stage-0-title">
         <div class="stage-hero intro-hero">
           <div>
-            <p class="stage-kicker">開始上課 · 約 2 分鐘</p>
+            <p class="stage-kicker">課前準備 · 多循環探究</p>
             <h2 id="stage-0-title">兩個波相遇後，波去了哪裡？</h2>
             <p class="lead">先從看得清楚的繩波開始，再把同一個波的疊加規則用到水面。你會比較重疊前、重疊時與通過後的變化。</p>
           </div>
           <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span><i></i><i></i></div>
         </div>
 
-        <div class="goal-band" aria-label="本節學習重點">
+        <div class="inquiry-route" aria-label="探究主階段"><span>觀察現象與察覺問題</span><span>形成問題與假說</span><span>規劃與執行探究</span><span>依據證據提出結論</span><span>表達、討論與省思</span></div><article class="panel inquiry-summary"><h3>自主學習怎麼進行？</h3><ol><li>讀本輪問題與任務，再寫自己的預測或初步解釋。</li><li>先規劃比較與紀錄，才操作提供的模擬；區分真實影像與模型。</li><li>完成選擇或作圖後會自動核對；有困難時，依黃色提示回看觀察證據。</li><li>引用測點、時刻、數值或圖像關係形成結論；保留原想法，修訂要寫理由。</li><li>推論需以觀察證據核對；若不符，依提示回看，再修正判斷，最後查看各欄位詳解。</li></ol><p>側欄可返回已開啟活動，原答案會保留。參考時間可依進度調整；需要複習時可<a href="../textbook/index.html" target="_blank" rel="noopener">開啟原教科書</a>。</p></article><div class="goal-band" aria-label="本節學習重點">
           <div><span>01</span><p>畫出兩個脈衝完全重疊時的合成波形。</p></div>
-          <div><span>02</span><p>分辨建設性干涉與破壞性干涉。</p></div>
-          <div><span>03</span><p>解釋水面上為什麼同時出現振幅最大與接近不動的線。</p></div>
+          <div><span>02</span><p>分辨<strong>建設性干涉</strong>與<strong>破壞性干涉</strong>。</p></div>
+          <div><span>03</span><p>解釋水面上為什麼同時出現<strong>振幅</strong>最大與接近不動的線。</p></div>
         </div>
 
         <div class="two-column start-grid">
@@ -98,7 +98,7 @@
               <label>姓名（可留白）<input type="text" data-qid="META_NAME" autocomplete="off" maxlength="30"></label>
             </div>
             <button class="btn btn-primary btn-block" id="start-course" type="button">開始活動一</button>
-            <p class="validation" id="validation-0" role="alert"></p>
+            <div class="validation" id="validation-0" role="alert"></div>
           </article>
 
           <article class="panel lesson-contract">
@@ -110,43 +110,37 @@
               <li><b>回答時寫出物理關係</b><span>不要只寫「因為畫面是這樣」。</span></li>
               <li><b>可以修正想法</b><span>重點是說明你看到什麼，以及為什麼改變。</span></li>
             </ol>
-            <div class="notice"><b>模擬的限制</b>　本課使用理想線性介質；真實水槽還會受到反射、阻尼、水深與波幅衰減影響。</div>
+            <div class="notice"><b>模擬的限制</b>　本課使用理想線性介質；真實水槽還會受到反射、阻尼、水深與振幅衰減影響。</div>
           </article>
         </div>
-      </section>
+      <details class="inquiry-summary inquiry-graph"><summary>查看探究流程與回返概念</summary><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E6%8E%A2%E7%A9%B6%E6%B5%81%E7%A8%8B%E6%9E%B6%E6%A7%8B.svg" alt="Pedaste等（2015）五個主階段與七個次階段的臺灣教案用語改編。不是108課綱逐字階段名稱；討論可貫穿全程，探索與實驗依問題選用。"><figcaption>Pedaste等（2015）五個主階段與七個次階段的臺灣教案用語改編。不是108課綱逐字階段名稱；討論可貫穿全程，探索與實驗依問題選用。</figcaption></figure></details></section>
 
-      <section class="lesson-stage" id="stage-1" data-stage="1" aria-labelledby="stage-1-title" hidden>
-        <div class="stage-header">
-          <div><p class="stage-kicker">活動一 · 0–22 分鐘</p><h2 id="stage-1-title">兩個繩波脈衝相遇</h2></div>
-          <span class="phase-badge observe">繩波</span>
-        </div>
-
-        <article class="activity-block prediction-block">
-          <div class="step-heading"><span>先想一想</span><div><h3>完全重疊時，繩子的形狀會怎樣？</h3><p>先完成 Q1。送出後答案會保留，模擬才會出現。</p></div></div>
+      <section class="lesson-stage" id="stage-1" data-stage="1" aria-labelledby="stage-1-title" hidden><div class="stage-header"><div><p class="stage-kicker">第一輪 · 第1堂50分鐘</p><h2 id="stage-1-title">兩列繩波如何疊加？</h2></div><span class="phase-badge observe">第一輪</span></div><p class="inquiry-phase">0–10分｜觀察現象與察覺問題 → 形成問題與假說</p><article class="activity-block prediction-block">
+          <div class="step-heading"><span>先想一想</span><div><h3>Q1　兩列脈衝相遇時，合成位移與通過後的傳播會怎樣？</h3><p>先完成 Q1。送出後答案會保留，模擬才會出現。</p></div></div>
           <div class="teacher-prompt">
             <div class="prompt-icon" aria-hidden="true">問</div>
-            <div><p class="section-label">老師可能會追問</p><p>「你畫的是完全重疊那一刻，還是通過後？兩個向上的脈衝重疊時，中央的振幅會變大還是變小？」</p></div>
+            <div><p class="section-label">老師可能會追問</p><p>「你畫的是完全重疊那一刻，還是通過後？兩個向上的脈衝重疊時，中央的<strong>位移</strong>會變大還是變小？」</p></div>
           </div>
 
           <div class="scenario-response">
             <article class="panel prediction-scene" aria-label="兩個向上脈衝相遇前">
-              <svg viewBox="0 0 900 230" role="img" aria-labelledby="rope-predict-title rope-predict-desc">
-                <title id="rope-predict-title">兩個等大、向上的脈衝相向移動</title>
+              <svg viewbox="0 0 900 230" role="img" aria-labelledby="rope-predict-title rope-predict-desc">
+                <title id="rope-predict-title">兩個向上的脈衝相向移動</title>
                 <desc id="rope-predict-desc">左側向上的脈衝 A 向右，右側向上的脈衝 B 向左，尚未重疊。</desc>
-                <defs><marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor"/></marker></defs>
-                <path class="rope-axis" d="M40 145H860"/>
-                <path class="wave-a" d="M40 145H170 C205 145 215 58 260 58 C305 58 315 145 350 145 H430"/>
-                <path class="wave-b same-direction" d="M470 145H550 C585 145 595 58 640 58 C685 58 695 145 730 145 H860"/>
-                <path class="motion-a" d="M205 32H330" marker-end="url(#arrowhead)"/>
-                <path class="motion-b" d="M695 32H570" marker-end="url(#arrowhead)"/>
+                <defs><marker id="arrowhead" markerwidth="8" markerheight="8" refx="7" refy="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="currentColor"></path></marker></defs>
+                <path class="rope-axis" d="M40 145H860"></path>
+                <path class="wave-a" d="M40 145H170 C205 145 215 58 260 58 C305 58 315 145 350 145 H430"></path>
+                <path class="wave-b same-direction" d="M470 145H550 C585 145 595 75 640 75 C685 75 695 145 730 145 H860"></path>
+                <path class="motion-a" d="M205 32H330" marker-end="url(#arrowhead)"></path>
+                <path class="motion-b" d="M695 32H570" marker-end="url(#arrowhead)"></path>
                 <text x="255" y="29">A 向右</text><text x="605" y="29">B 向左</text>
               </svg>
-              <p class="figure-note">兩個脈衝大小、形狀相同，且位移方向都向上。</p>
+              <p class="figure-note">案例A中央相對<strong>位移</strong>為＋1、＋0.8；兩列脈衝都向上。另比較案例B：＋1與−1。</p>
             </article>
 
             <div class="response-block compact-response">
               <div class="question-title"><span>學習單 Q1</span><h3>畫出完全重疊時的合成波</h3></div>
-              <div class="draw-toolbar"><p>水平線代表平衡位置。</p><button class="btn btn-quiet btn-sm clear-drawing" type="button" data-canvas-target="draw-rope-q1">清除重畫</button></div>
+              <div class="draw-toolbar"><p>水平線代表<strong>平衡位置</strong>。</p><button class="btn btn-quiet btn-sm clear-drawing" type="button" data-canvas-target="draw-rope-q1">清除重畫</button></div>
               <canvas class="drawing-pad" id="draw-rope-q1" data-drawing-qid="L1_Q01_ROPE_DRAW" data-prediction="rope" width="900" height="280" aria-label="Q1 完全重疊時的合成波繪圖區"></canvas>
               <label class="fallback-field">若無法畫圖，可改用文字描述
                 <textarea data-qid="L1_Q01_ROPE_DRAW_ALT" data-prediction="rope" rows="2" maxlength="400"></textarea>
@@ -157,31 +151,37 @@
           <div class="response-grid">
             <label class="response-card"><span>Q1</span>兩個脈衝通過彼此後，你預測會怎樣？
               <select data-qid="L1_Q01_ROPE_AFTER" data-prediction="rope">
-                <option value="">請選擇</option><option>各自以原方向繼續前進</option><option>反彈</option><option>黏在一起</option><option>消失</option><option>其他</option>
+                <option value="">請選擇</option><option value="各自以原方向繼續前進">各自以原方向繼續前進</option><option value="反彈">反彈</option><option value="黏在一起">黏在一起</option><option value="消失">消失</option><option value="其他">其他</option>
               </select>
             </label>
-            <label class="response-card"><span>Q1</span>我這樣預測，因為：
-              <textarea data-qid="L1_Q01_ROPE_REASON" data-prediction="rope" rows="4" maxlength="700" placeholder="請同時說明完全重疊時與通過後。"></textarea>
+            </div>
+          <div class="response-block"><h3>Q1案例B：完全重疊及通過後</h3><p>一列＋1向右、另一列−1向左。可作圖並加箭頭，或在下方描述。</p><svg viewbox="0 0 900 270" role="img" aria-label="案例B相遇前：左側向上1向右，右側向下1向左"><path d="M40 130H860" stroke="#8fa69f" fill="none"></path><path d="M40 130H170C205 130 215 55 260 55S315 130 350 130H430" stroke="#286c9b" stroke-width="4" fill="none"></path><path d="M470 130H550C585 130 595 205 640 205S695 130 730 130H860" stroke="#b76940" stroke-width="4" fill="none"></path><g font-family="system-ui" font-size="23" fill="#183b38"><text x="220" y="32">＋1 →</text><text x="600" y="244">← −1</text></g></svg><canvas class="drawing-pad" id="draw-rope-b-q1" data-drawing-qid="W_Q1_B_DRAW" data-prediction="rope" width="900" height="280" aria-label="Q1案例B預測合成繩形及通過後箭頭"></canvas><button class="btn btn-quiet clear-drawing" type="button" data-canvas-target="draw-rope-b-q1">清除案例B重畫</button></div><div class="inquiry-fields"><label><span>案例B：＋1與−1完全重疊時，我預測的繩形；通過後的方向</span><textarea data-qid="W_Q1_B" rows="3" data-prediction="rope"></textarea></label></div><section class="q1-submit-check" data-pg-atomic=""><label class="response-card q1-reason-field"><span>Q1 預測理由（必填；沒有最低字數）</span>我為什麼這樣判斷？案例A、B可一起說明。<textarea data-qid="L1_Q01_ROPE_REASON" data-prediction="rope" rows="3" maxlength="700" placeholder="寫下你對重疊時的繩形、通過後方向的想法；不確定也可以說明。"></textarea>
             </label>
-          </div>
-          <div class="stage-actions"><p class="validation" id="rope-prediction-validation" role="alert"></p><button class="btn btn-primary" id="lock-rope-prediction" type="button">保留 Q1，開啟繩波模擬</button></div>
-        </article>
-
-        <div id="rope-reveal" class="revealed-activity" hidden>
-          <article class="lab-panel">
+          <div class="q1-progress-check" id="q1-progress-check" aria-live="polite"></div><div class="stage-actions"><div class="validation" id="rope-prediction-validation" role="alert"></div><button class="btn btn-primary" id="lock-rope-prediction" type="button">保留 Q1，開啟繩波模擬</button></div>
+        </section></article><div id="rope-reveal" class="revealed-activity" hidden><div id="rope-lab-evidence"><article class="question-card question-set panel q2-plan-card" id="w-q2-plan" data-pg-atomic data-pg-break-before="">
+<p class="inquiry-phase">10–30分｜規劃與執行探究：有計畫的觀察與探索</p><div class="question-head question-title"><span>Q2a</span><div><h3>先選比較重點與紀錄方式</h3></div></div>
+<p class="q2-plan-intro">比較兩個案例相遇前的波形，再選擇觀察重點與紀錄方式。</p>
+<div class="q2-plan-layout q2-plan-expanded"><div class="q2-plan-figures">
+<figure class="inquiry-figure"><h4>案例 A｜兩列脈衝位移同向</h4><img src="../../media/%E6%8E%A2%E7%A9%B6/Q2a_rope_A_static.png" alt="案例A相遇前：綠色脈衝相對位移為＋1，紅色脈衝為＋0.8，兩列脈衝彼此接近。"><figcaption>案例A：＋1與＋0.8，位移方向相同。</figcaption></figure>
+<figure class="inquiry-figure"><h4>案例 B｜兩列脈衝位移等大反向</h4><img src="../../media/%E6%8E%A2%E7%A9%B6/Q2a_rope_B_static.png" alt="案例B相遇前：綠色脈衝相對位移為＋1，紅色脈衝為−1，兩列脈衝彼此接近。"><figcaption>案例B：＋1與−1，位移方向相反。</figcaption></figure>
+</div><div class="inquiry-fields q2-plan-selects">
+<label><span>1. 比較重點：你想先比較什麼？</span><select data-qid="W_Q2_FOCUS"><option value="">請選擇比較重點</option><option value="完全重疊時的合成位移">完全重疊時的合成位移</option><option value="通過後兩列脈衝的方向">通過後兩列脈衝的方向</option><option value="合成位移與通過後方向">合成位移與通過後方向</option></select></label>
+<label><span>2. 紀錄方式：你準備留下什麼資料？</span><select data-qid="W_Q2_RECORD"><option value="">請選擇紀錄方式</option><option value="三時刻波形、中央位移與方向">三時刻波形、中央位移與方向</option><option value="先記位移，再用原顏色追蹤">先記位移，再用原顏色追蹤</option><option value="保存三時刻畫面，再填紀錄表">保存三時刻畫面，再填紀錄表</option></select></label>
+<input type="hidden" data-qid="W_Q2_PLAN" value="">
+</div></div><p class="field-help">圖為本教材繩波模型的靜態定格。綠線、紅虛線分別代表兩列脈衝，藍線為合成波形。</p></article><article class="lab-panel rope-lab rope-lab-large">
             <div class="lab-heading">
               <div><p class="section-label">操作 Q2</p><h3>繩波脈衝重疊觀察器</h3></div>
               <div class="model-tag">比較相遇前、完全重疊與通過後</div>
             </div>
             <div class="case-tabs" role="tablist" aria-label="繩波案例">
-              <button class="case-tab is-active" type="button" role="tab" aria-selected="true" data-rope-case="constructive">案例 A　同向位移</button>
-              <button class="case-tab" type="button" role="tab" aria-selected="false" data-rope-case="destructive">案例 B　反向等大位移</button>
+              <button class="case-tab is-active" type="button" role="tab" aria-selected="true" data-rope-case="constructive">案例 A　位移同向</button>
+              <button class="case-tab" type="button" role="tab" aria-selected="false" data-rope-case="destructive">案例 B　位移等大反向</button>
             </div>
-            <div class="canvas-frame">
-              <canvas id="rope-sim" width="1000" height="560" aria-label="兩個繩波脈衝相遇與重疊動畫"></canvas>
+            <div class="rope-lab-workspace"><div class="canvas-frame">
               <div class="canvas-legend" aria-hidden="true"><span class="legend-a">脈衝 A</span><span class="legend-b">脈衝 B</span><span class="legend-sum">重疊結果</span></div>
-            </div>
-            <div class="sim-controls">
+            <canvas id="rope-sim" width="2000" height="1120" aria-label="兩個繩波脈衝相遇與重疊動畫"></canvas>
+              </div>
+            <aside class="rope-lab-settings" aria-label="繩波模擬操作"><div class="sim-controls">
               <button class="btn btn-primary" id="rope-play" type="button">播放相遇</button>
               <button class="btn btn-quiet" id="rope-pause" type="button">暫停</button>
               <div class="moment-group" role="group" aria-label="代表時刻">
@@ -191,208 +191,78 @@
             </div>
             <div class="probe-readout qualitative-readout" aria-live="polite">
               <div><span>目前時刻</span><strong id="rope-moment-label">相遇前</strong></div>
-              <div><span>觀察重點</span><strong>中央振幅變大或變小</strong></div>
+              <div><span>觀察重點</span><strong id="rope-observation-focus">完全重疊時的中央位移</strong></div>
             </div>
-            <details class="model-note"><summary>這個模擬代表什麼？</summary><p>它呈現一維理想橫波，畫面上下代表繩上各位置的橫向位移。忽略阻尼、反射、色散與繩端效應。</p></details>
-          </article>
+            <details class="model-note"><summary>這個模擬代表什麼？</summary><p>它呈現一維理想橫波，畫面上下代表繩上各位置的橫向<strong>位移</strong>。忽略阻尼、反射、色散與繩端效應。</p></details>
+          </aside></div></article>
 
           <div class="observation-status" id="rope-observation-status" aria-live="polite">
             <span data-check="constructive">看過案例 A 完全重疊</span><span data-check="destructive">看過案例 B 完全重疊</span><span data-check="after">看過通過後</span>
           </div>
 
-          <div class="question-set">
-            <div class="question-title"><span>學習單 Q2</span><h3>觀看完模擬，依序查看兩個案例的相遇前、完全重疊、通過後，並直接畫在表格中。</h3></div>
-            <p class="field-help">紙本表格用來畫三個時刻；網頁先確認你已看過各時刻，再記下中央合成位移變大或變小。</p>
-            <div class="response-grid">
-              <label class="response-card"><span>案例 A　同向位移</span>中央合成位移
-                <select data-qid="L1_Q02_ROPE_SAME"><option value="">請選擇</option><option>變大</option><option>變小</option></select>
-              </label>
-              <label class="response-card"><span>案例 B　反向位移</span>中央合成位移
-                <select data-qid="L1_Q02_ROPE_OPPOSITE"><option value="">請選擇</option><option>變大</option><option>變小</option></select>
-              </label>
-            </div>
-          </div>
+          </div><article class="question-card question-set panel" id="w-q2"><p class="inquiry-phase">規劃與執行探究｜有計畫的觀察與探索</p><div class="question-head question-title"><span>Q2b</span><div><h3>有計畫地比較兩個案例的三個時刻</h3></div></div><p>固定脈衝形狀、介質及傳播速度，只改變兩列脈衝的<strong>位移</strong>組合。先看「相遇前」，再看「完全重疊」及「通過後」。以同一顏色追蹤同一列波。</p><div class="inquiry-table-wrap"><table class="inquiry-table"><thead><tr><th scope="col">案例／完全重疊時兩列波的中央位移</th><th scope="col">合成位移（帶正負號）</th><th scope="col">通過後的兩列波方向</th></tr></thead><tbody><tr><td>A：＋1、＋0.8</td><td><select data-qid="W_Q2_A_SUM" aria-label="A合成位移"><option value="">請選擇</option><option value="＋1.8">＋1.8</option><option value="0">0</option><option value="＋2">＋2</option><option value="−1.8">−1.8</option></select></td><td><select data-qid="W_Q2_A_AFTER" aria-label="A通過後方向"><option value="">請選擇</option><option value="各沿原方向繼續前進">各沿原方向繼續前進</option><option value="相遇後反彈">相遇後反彈</option><option value="黏在一起">黏在一起</option><option value="兩列波永久消失">兩列波永久消失</option></select></td></tr><tr><td>B：＋1、−1</td><td><select data-qid="W_Q2_B_SUM" aria-label="B合成位移"><option value="">請選擇</option><option value="＋1.8">＋1.8</option><option value="0">0</option><option value="＋2">＋2</option><option value="−1.8">−1.8</option></select></td><td><select data-qid="W_Q2_B_AFTER" aria-label="B通過後方向"><option value="">請選擇</option><option value="各沿原方向繼續前進">各沿原方向繼續前進</option><option value="相遇後反彈">相遇後反彈</option><option value="黏在一起">黏在一起</option><option value="兩列波永久消失">兩列波永久消失</option></select></td></tr></tbody></table></div><details class="inquiry-return"><summary>容易產生的學習困難</summary><p class="inquiry-difficulty"><strong>學習困難：</strong>把波的疊加誤認為碰撞後反彈，或認為兩列波抵銷後就永久消失。</p><p>回到案例B的「通過後」，沿原本顏色追蹤兩列脈衝。能指出各自傳播方向後，再修訂解釋。</p><button type="button" data-inquiry-return="#rope-lab-evidence">回到這項證據</button></details><div class="inquiry-summary inquiry-no-print"><button class="btn btn-light" type="button" data-check-inquiry="w-q2" data-inference-check="rope-observation" data-attempt-qids="W_Q2_A_SUM,W_Q2_A_AFTER,W_Q2_B_SUM,W_Q2_B_AFTER">檢查我的判斷</button><p class="inquiry-status" data-check-status aria-live="polite"></p><div data-check-feedback hidden></div></div></article><p class="inquiry-phase">30–50分｜分析資料與形成解釋 → 依據證據提出結論</p><article class="question-card question-set panel q3-concept" id="w-q3">
+<div class="q3-intro" data-pg-atomic><p class="inquiry-phase">分析資料與形成解釋 → 依據證據提出結論</p><div class="question-head question-title"><span>Q3</span><div><h3>從疊加規則認識建設性與破壞性干涉</h3></div></div><p>取向上為正、向下為負。兩列波相遇時，<strong>同一位置、同一時刻的合成位移，等於兩列波各自在該處位移的代數和</strong>。</p><p class="concept-equation"><strong>合成位移</strong> y ＝ y₁ ＋ y₂</p><p class="field-help">下列數值為模型的相對<strong>位移</strong>。</p></div>
+<div class="q3-case-grid">
+<section class="q3-case" data-pg-atomic><h4>案例A｜建設性干涉</h4><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/Q3_constructive_overlap.png" alt="案例A完全重疊：兩列脈衝向上，中央位移＋1及＋0.8相加，合成位移為＋1.8。"><figcaption>上圖：兩列脈衝各自的位移；下圖：合成波形。</figcaption></figure><p>兩列波在同時同處的<strong>位移</strong>方向相同，<strong>合成位移</strong>增大，形成<strong>建設性干涉</strong>。</p><p class="concept-equation">中央：＋1 ＋（＋0.8）＝ ＋1.8</p></section>
+<section class="q3-case" data-pg-atomic><h4>案例B｜完全破壞性干涉</h4><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/Q3_destructive_overlap.png" alt="案例B完全重疊：兩列同形脈衝位移等大反向，中央＋1與−1相加為0，合成繩形平直。"><figcaption>等大反向且完全重疊時，合成位移為0。</figcaption></figure><p>兩列波在同時同處的<strong>位移</strong>方向相反，會互相抵銷，形成<strong>破壞性干涉</strong>。案例B的位移等大反向，因此完全重疊時為<strong>完全破壞性干涉</strong>。</p><p class="concept-equation">中央：＋1 ＋（−1）＝ 0</p></section></div>
+<section class="q3-passing" data-pg-atomic><div><h4>一度平直，波並沒有永久消失</h4><p>在本活動的理想線性模型中，兩列脈衝通過後仍各沿原方向傳播，波形不變；不會因相遇而反彈，也不會因一度抵銷而永久消失。</p><div class="connection-callout"><b>帶入第二輪</b><p>水波也遵守同時同處的<strong>位移</strong>相加。要判斷某位置的<strong>振幅</strong>，還要追蹤該位置一個<strong>完整週期</strong>，不能只看某一瞬間是否平直。</p></div></div><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/Q3_after_passing.png" alt="案例B通過後：兩列脈衝出現在彼此另一側，各沿原方向繼續傳播。"><figcaption>案例B通過後：沿原顏色追蹤兩列脈衝。</figcaption></figure></section>
+<div hidden aria-hidden="true"><input type="hidden" data-qid="W_Q3_RULE"><input type="hidden" data-qid="W_Q3_AFTER"><input type="hidden" data-qid="W_Q3_REVISE"></div>
+</article><div class="stage-actions"><div class="validation" id="validation-1" role="alert"></div><button class="btn btn-primary complete-stage" type="button" data-complete-stage="1">完成概念整理，進入第二輪</button></div></div></section>
 
-          <div class="concept-ledger three">
-            <article><p class="concept-index">1</p><h3>建設性干涉</h3><p>位移同向時，重疊當下的合成位移絕對值增大，稱為建設性干涉。</p></article>
-            <article><p class="concept-index">2</p><h3>破壞性干涉</h3><p>位移反向時，重疊當下的合成位移絕對值減小，稱為破壞性干涉。</p></article>
-            <article><p class="concept-index">3</p><h3>通過後仍傳播</h3><p>脈衝通過後仍各自傳播；反向脈衝短暫抵銷，不表示波或能量消失。</p></article>
-          </div>
-          <div class="connection-callout"><b>接到下一個活動</b><p>脈衝題比較的是重疊當下的合成位移；下一個活動改看持續週期波在一段時間內形成的穩定振幅分布。</p></div>
-
-          <div class="question-set">
-            <div class="question-title"><span>學習單 Q3</span><h3>請用剛才波的疊加模擬，解釋兩種脈衝完全重疊時的合成位移關係；不要把短暫抵銷說成波或能量消失。</h3></div>
-            <div class="guided-response">
-              <label><b>我認為位移同向時，重疊當下的合成位移絕對值＿＿＿＿，稱為建設性干涉；位移反向時，合成位移絕對值＿＿＿＿，稱為破壞性干涉。</b><textarea data-qid="L1_Q03_ROPE_ENERGY_COMPARE" rows="2" maxlength="600"></textarea></label>
-              <label><b>因為我在模擬中看到：</b><textarea data-qid="L1_Q03_ROPE_ENERGY_SEEN" rows="2" maxlength="600"></textarea></label>
-            </div>
-          </div>
-          <div class="stage-actions"><p class="validation" id="validation-1" role="alert"></p><button class="btn btn-primary complete-stage" type="button" data-complete-stage="1">完成活動一，進入水波</button></div>
-        </div>
-      </section>
-
-      <section class="lesson-stage" id="stage-2" data-stage="2" aria-labelledby="stage-2-title" hidden>
-        <div class="stage-header">
-          <div><p class="stage-kicker">活動二 · 22–47 分鐘</p><h2 id="stage-2-title">兩個同相點波源的水波</h2></div>
-          <span class="phase-badge observe">水波</span>
-        </div>
-
-        <article class="activity-block prediction-block">
-          <div class="step-heading"><span>先想一想</span><div><h3>A、B 兩點會出現哪一種干涉？</h3><p>S₁、S₂ 等振幅、同頻且同相。圓線表示同一瞬間的波峰位置。</p></div></div>
-          <div class="teacher-prompt"><div class="prompt-icon" aria-hidden="true">問</div><div><p class="section-label">老師可能會追問</p><p>「A、B 點各自同時收到哪兩列波？它們的位移方向相同還是相反？」</p></div></div>
-
-          <article class="panel water-question-figure">
-            <svg viewBox="0 0 900 460" role="img" aria-labelledby="water-ab-title water-ab-desc">
-              <title id="water-ab-title">兩個同相點波源與 A、B 兩點</title>
-              <desc id="water-ab-desc">兩個同相點波源 S1、S2 產生多組圓形波峰。A 位於兩組波峰線的交點；B 位於一組波峰線上，同時落在另一組相鄰波峰線的中間。</desc>
-              <rect width="900" height="460" rx="18" fill="#e2f3f0"/>
-              <g fill="none" stroke="#3f8e87" stroke-width="3">
-                <circle cx="300" cy="350" r="55"/><circle cx="300" cy="350" r="110"/><circle cx="300" cy="350" r="165"/><circle cx="300" cy="350" r="220"/><circle cx="300" cy="350" r="275"/>
-                <circle cx="600" cy="350" r="55"/><circle cx="600" cy="350" r="110"/><circle cx="600" cy="350" r="165"/><circle cx="600" cy="350" r="220"/><circle cx="600" cy="350" r="275"/>
-              </g>
-              <circle cx="300" cy="350" r="11" fill="#df6b4f"/><circle cx="600" cy="350" r="11" fill="#df6b4f"/>
-              <g fill="none" stroke="#fff" stroke-width="5"><circle cx="450" cy="189" r="18"/><circle cx="545" cy="224" r="18"/></g>
-              <circle cx="450" cy="189" r="10" fill="#183b38"/><circle cx="545" cy="224" r="10" fill="#183b38"/>
-              <g fill="#183b38" font-family="system-ui" font-weight="800"><text x="278" y="385">S₁</text><text x="585" y="385">S₂</text><text x="466" y="183">A</text><text x="561" y="218">B</text></g>
-            </svg>
-            <p class="figure-note">題圖和紙本採同一物理設定；請在下方 A、B 兩個作圖區分別畫出位移疊加。</p>
-          </article>
-
-          <div class="response-block">
-            <div class="question-title"><span>學習單 Q4</span><h3>在題圖右側畫出 A、B 點的兩列波位移與合成位移，並判斷各屬於哪一種干涉。</h3></div>
-            <div class="draw-toolbar"><p>左半是 A 點作圖區，右半是 B 點作圖區；各區水平線代表平衡位置。</p><button class="btn btn-quiet btn-sm clear-drawing" type="button" data-canvas-target="draw-water-q4">清除重畫</button></div>
-            <canvas class="drawing-pad water-ab-pad" id="draw-water-q4" data-drawing-qid="L1_Q04_WATER_DRAW" data-prediction="water" width="900" height="300" aria-label="Q4 A、B 點疊加圖繪圖區"></canvas>
-            <label class="fallback-field">若無法畫圖，可改用文字描述
-              <textarea data-qid="L1_Q04_WATER_DRAW_ALT" data-prediction="water" rows="2" maxlength="500"></textarea>
-            </label>
-          </div>
-          <div class="response-grid three">
-            <label class="response-card"><span>Q4</span>A 點
-              <select data-qid="L1_Q04_WATER_A" data-prediction="water"><option value="">請選擇</option><option>建設性干涉</option><option>破壞性干涉</option></select>
-            </label>
-            <label class="response-card"><span>Q4</span>B 點
-              <select data-qid="L1_Q04_WATER_B" data-prediction="water"><option value="">請選擇</option><option>建設性干涉</option><option>破壞性干涉</option></select>
-            </label>
-            <label class="response-card"><span>Q4</span>我判斷的理由：
-              <textarea data-qid="L1_Q04_WATER_REASON" data-prediction="water" rows="3" maxlength="700"></textarea>
-            </label>
-          </div>
-          <div class="stage-actions"><p class="validation" id="water-prediction-validation" role="alert"></p><button class="btn btn-primary" id="lock-water-prediction" type="button">保留 Q4，開啟 3D 水波模擬</button></div>
-        </article>
-
-        <div id="water-reveal" class="revealed-activity" hidden>
-          <article class="lab-panel water-lab">
-            <div class="lab-heading"><div><p class="section-label">操作 Q5、Q6</p><h3>雙點波源水面觀察器</h3></div><div class="model-tag">3D 與俯視圖使用同一個位移場</div></div>
+      <section class="lesson-stage" id="stage-2" data-stage="2" aria-labelledby="stage-2-title" hidden><div class="stage-header"><div><p class="stage-kicker">第二輪 · 第2堂0–45分鐘</p><h2 id="stage-2-title">兩點波源如何形成水波干涉？</h2></div><span class="phase-badge observe">第二輪</span></div><article class="question-card question-set panel" id="w-q4"><p class="inquiry-phase">0–7分｜觀察現象與察覺問題 → 形成或訂定問題</p><div class="question-head question-title"><span>Q4</span><div><h3>兩個點波源的振動情形相同時，為何有些位置起伏大、有些位置沒有起伏？</h3></div></div>
+<div class="inquiry-pair water-observation-pair" data-pg-atomic><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E6%B0%B4%E6%B3%A2%E6%A7%BD%E9%9B%99%E9%BB%9E%E6%B3%A2%E6%BA%90_%E5%AF%A6%E6%8B%8D_Psgs123xyz_CC0.jpg" alt="真實水波槽雙點波源影像"><figcaption>圖3a　真實水波槽照片：Psgs123xyz，CC0 1.0。照片明暗不能直接當作水面位移或振幅。</figcaption></figure><figure class="inquiry-figure"><div class="water-observation-host" id="water-observation-preview" data-water-observation data-no-swipe role="img" aria-label="雙點波源造成的動態水面起伏，電腦模擬"><img hidden class="water-observation-fallback" src="../../media/%E6%8E%A2%E7%A9%B6/%E6%B0%B4%E6%B3%A2%E6%A7%BD%E9%9B%99%E9%BB%9E%E6%B3%A2%E6%BA%90_%E5%AF%A6%E6%8B%8D_Psgs123xyz_CC0.jpg" alt="水波槽照片備援畫面"></div><figcaption>圖3b　動態水面模擬（非實驗錄影）。先觀察起伏與紋路；光影只輔助看出水面形狀。</figcaption></figure></div>
+<section class="water-prediction-task" data-pg-atomic><h4>看著動態水面，先提出初步解釋</h4><div class="water-prediction-layout"><figure class="inquiry-figure"><div class="water-observation-host" id="water-prediction-preview" data-water-observation data-no-swipe role="img" aria-label="雙點波源造成的動態水面起伏，電腦模擬"><img hidden class="water-observation-fallback" src="../../media/%E6%8E%A2%E7%A9%B6/%E6%B0%B4%E6%B3%A2%E6%A7%BD%E9%9B%99%E9%BB%9E%E6%B3%A2%E6%BA%90_%E5%AF%A6%E6%8B%8D_Psgs123xyz_CC0.jpg" alt="水波槽照片備援畫面"></div><figcaption>雙點波源的水面持續振動，先觀察整體現象。</figcaption></figure><div class="inquiry-fields"><label><span>用第一輪規則初步解釋「起伏大」的可能原因</span><textarea data-qid="W_Q4_LARGE" rows="2" data-prediction="water"></textarea></label><label><span>初步解釋「沒有起伏」的可能原因</span><textarea data-qid="W_Q4_ZERO" rows="2" data-prediction="water"></textarea></label></div></div>
+<p class="field-help">觀察條件：兩個固定點波源頻率相同，且同時到達最高點與最低點。先保留初步解釋，接著以圖4、圖5的A1、B1資料比較指定時刻與<strong>完整週期</strong>。</p><div class="stage-actions"><div class="validation" id="water-prediction-validation" role="alert"></div><button class="btn btn-primary" id="lock-water-prediction" type="button">保留Q4，進入觀察與查證</button></div></section>
+<div hidden aria-hidden="true"><input type="hidden" data-qid="W_Q4_OBSERVE"></div></article><div id="water-reveal" class="revealed-activity" hidden><article class="lab-panel water-lab water-lab-streamlined" id="w-simulation" data-pg-atomic="">
+            <div class="lab-heading"><div><p class="section-label">操作 Q5、Q6</p><h3>雙點波源水面觀察器</h3></div><div class="model-tag">拖曳可旋轉視角</div></div>
             <div class="water-layout">
-              <div>
-                <div class="view-tabs" role="tablist" aria-label="水波視圖">
-                  <button class="view-tab is-active" type="button" role="tab" aria-selected="true" data-water-view="3d">3D 水面</button>
-                  <button class="view-tab" type="button" role="tab" aria-selected="false" data-water-view="map">俯視圖</button>
-                </div>
+              <div data-pg-atomic>
                 <div class="canvas-frame water-frame">
-                  <div id="water-3d-host" class="water-3d-host" role="img" aria-label="兩個同相點波源造成的可旋轉 3D 水面動畫"></div>
-                  <canvas id="water-sim" width="900" height="560" aria-label="兩個同相點波源造成的俯視水波圖"></canvas>
+                  <div id="water-3d-host" class="water-3d-host" role="img" aria-label="兩個振動情形相同點波源造成的可旋轉 3D 水面動畫"></div>
+                  <canvas id="water-sim" width="900" height="560" aria-label="兩個振動情形相同點波源造成的俯視水波圖"></canvas>
                   <div class="water-legend"><span class="crest">波峰（正位移）</span><span class="zero">平衡位置</span><span class="trough">波谷（負位移）</span></div>
-                  <div class="view-hint" id="water-view-hint">拖曳可旋轉 3D 水面、滾輪可縮放；切換俯視圖可精確選點。</div>
+                  <div class="view-hint" id="water-view-hint">拖曳可旋轉水面；先播放觀察，再暫停比較。</div>
                 </div>
-                <div class="sim-controls"><button class="btn btn-primary" id="water-play" type="button">播放</button><button class="btn btn-quiet" id="water-pause" type="button">暫停</button><button class="btn btn-quiet" id="water-step" type="button">前進 1/12 週期</button></div>
-              </div>
-              <aside class="probe-panel" aria-label="點位變化紀錄">
+                <div></div></div>
+              <aside class="probe-panel" aria-label="點位變化紀錄" hidden="hidden">
                 <p class="section-label">點位探針</p><h4>點水面，追蹤同一位置</h4>
                 <canvas id="probe-chart" width="480" height="220" aria-label="選定位置一個週期內的位移變化圖"></canvas>
-                <dl><div><dt>座標</dt><dd id="probe-coordinate">尚未選點</dd></div><div><dt>相對振幅</dt><dd id="probe-amplitude">—</dd></div><div><dt>目前位移</dt><dd id="probe-current">—</dd></div></dl>
-                <p class="field-help">曲線保留較大的顯示比例，方便比較一週期內的變化；先找一個振幅最大的位置，再找一個接近不動的位置。</p>
-                <div class="mark-buttons"><button type="button" id="mark-large">記下為振幅最大位置</button><button type="button" id="mark-near-zero">記下為接近不動位置</button></div>
-                <div class="marker-list" id="marker-list"><p>尚未記下位置。</p></div>
+                <div class="probe-components"><span>波1位移<b id="probe-wave1">—</b></span><span>波2位移<b id="probe-wave2">—</b></span><span>選點<b id="probe-point-name">自由觀察</b></span></div><dl><div><dt>座標</dt><dd id="probe-coordinate">尚未選點</dd></div><div><dt>相對振幅</dt><dd id="probe-amplitude">—</dd></div><div><dt>目前位移</dt><dd id="probe-current">—</dd></div></dl>
+                <p class="field-help">指定作答只選A1與B1，讀同一點、同一時刻的兩列<strong>位移</strong>與<strong>合成位移</strong>。自由點選只供觀察，不判斷其他中間情形。</p>
+                <div class="mark-buttons"><button type="button" id="mark-large" hidden="hidden">記下為振幅最大位置</button><button type="button" id="mark-near-zero" hidden="hidden">記下為接近不動位置</button></div>
+                <div class="marker-list" id="marker-list" hidden="hidden"><p>尚未記下位置。</p></div>
               </aside>
             </div>
-            <details class="model-note"><summary>3D 光影與模擬限制</summary><p>3D 會把波峰抬高、波谷壓低並加上固定方向的明暗塑形；俯視圖顏色表示瞬時垂直位移。不要只用某一格顏色判斷振幅，應看同一點一週期內的最大變化。</p></details>
-          </article>
+            <div class="water-lab-footer"><div class="sim-controls"><button class="btn btn-primary" id="water-play" type="button">播放</button><button class="btn btn-quiet" id="water-pause" type="button">暫停</button></div>
+              <details class="model-note"><summary>3D 光影與模擬限制</summary><p>3D 會把<strong>波峰</strong>抬高、<strong>波谷</strong>壓低並加上固定方向的明暗塑形；俯視圖顏色表示瞬時垂直<strong>位移</strong>。不要只用某一格顏色判斷<strong>振幅</strong>，應看同一點一週期內的最大變化。</p></details>
+          </div></article><div class="observation-status" id="water-observation-status" hidden><span data-check="large"></span><span data-check="nearZero"></span></div><article class="question-card question-set panel" id="w-q5a"><section class="water-points-evidence" data-pg-atomic><p class="inquiry-phase">7–15分｜有計畫的觀察與探索</p><div class="question-head question-title"><span>Q5a</span><div><h3>追蹤 A1、B1 在一個週期中的變化</h3></div></div>
+<div class="water-evidence-layout"><canvas id="water-points-animation" data-water-points width="1000" height="690" aria-label="動態雙點波源模型，只標示固定觀察點A1與B1"></canvas><aside class="water-evidence-tools"><div class="water-points-controls"><button type="button" class="btn btn-primary" id="water-points-play">播放</button><button type="button" class="btn btn-light" id="water-points-pause">暫停</button><span>四個指定時刻會短暫定格，方便觀察。</span></div><p class="field-help">藍色：向上<strong>位移</strong>；棕色：向下位移；白色：位移為0。橘點為波源。這是位移模型，不是水槽照片的明暗。</p></aside></div></section>
+<section class="water-points-record" data-pg-atomic data-pg-break-before><div class="water-record-layout"><div class="water-record-data"><h4>記錄同一位置在四個時刻的合成位移</h4><p class="field-help">「最高／最低」指該點在整個週期中的最高／最低位置；若此刻位於<strong>平衡位置</strong>，請選「0」。T 為一個週期。</p><div class="inquiry-table-wrap"><table class="inquiry-table"><thead><tr><th scope="col">位置</th><th scope="col">0</th><th scope="col">T/4</th><th scope="col">T/2</th><th scope="col">3T/4</th></tr></thead><tbody><tr><th scope="row">A1</th><td><select data-qid="W_Q5A_A1_0" aria-label="A1 0合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td><td><select data-qid="W_Q5A_A1_1" aria-label="A1 T/4合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td><td><select data-qid="W_Q5A_A1_2" aria-label="A1 T/2合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td><td><select data-qid="W_Q5A_A1_3" aria-label="A1 3T/4合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td></tr><tr><th scope="row">B1</th><td><select data-qid="W_Q5A_B1_0" aria-label="B1 0合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td><td><select data-qid="W_Q5A_B1_1" aria-label="B1 T/4合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td><td><select data-qid="W_Q5A_B1_2" aria-label="B1 T/2合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td><td><select data-qid="W_Q5A_B1_3" aria-label="B1 3T/4合成位移"><option value="">請選擇</option><option value="0">0</option><option value="最高">最高</option><option value="最低">最低</option></select></td></tr></tbody></table></div></div><div class="water-record-inference"><div class="inquiry-fields"><label><span>哪個點是建設性干涉？</span><select data-qid="W_Q5A_CONSTRUCTIVE"><option value="">請選擇</option><option value="A1">A1</option><option value="B1">B1</option><option value="A1與B1都是">A1與B1都是</option></select></label><label><span>哪個點是破壞性干涉？</span><select data-qid="W_Q5A_DESTRUCTIVE"><option value="">請選擇</option><option value="A1">A1</option><option value="B1">B1</option><option value="A1與B1都是">A1與B1都是</option></select></label><label><span>你的證據是什麼？</span><select data-qid="W_Q5A_COMPARE" aria-label="W_Q5A_COMPARE"><option value="">請選擇</option><option value="A1振幅為2；B1整個週期的合成位移皆為0">A1振幅為2；B1整個週期的合成位移皆為0</option><option value="兩點在0時刻都為0，因此一直不動">兩點在0時刻都為0，因此一直不動</option><option value="A1只有最高點才是建設性干涉">A1只有最高點才是建設性干涉</option><option value="B1沒有任何波通過，所以不動">B1沒有任何波通過，所以不動</option></select><small class="selected-choice-text" data-choice-text="W_Q5A_COMPARE"></small></label></div><div class="inquiry-summary inquiry-no-print"><button class="btn btn-light" type="button" data-check-inquiry="w-q5a" data-inference-check="water-points" data-attempt-qids="W_Q5A_A1_0,W_Q5A_A1_1,W_Q5A_A1_2,W_Q5A_A1_3,W_Q5A_B1_0,W_Q5A_B1_1,W_Q5A_B1_2,W_Q5A_B1_3">檢查我的判斷</button><p class="inquiry-status" data-check-status aria-live="polite"></p><div data-check-feedback hidden></div></div></div></div></section></article><article class="question-card question-set panel" id="w-q5b"><section class="water-conclusion" data-pg-atomic data-pg-break-before><p class="inquiry-phase">15–25分｜依據證據形成解釋與結論</p><div class="question-head question-title"><span>Q5b</span><div><h3>結論：用完整週期分辨兩種干涉</h3></div></div><div class="water-conclusion-layout"><div class="water-conclusion-main"><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E5%9C%965_%E5%85%A9%E9%A1%9E%E4%BD%8D%E7%BD%AE%E5%85%A9%E5%88%97%E6%B3%A2%E8%88%87%E5%90%88%E6%88%90.png" alt="圖5　A1、B1完整週期。藍實線為波1、棕虛線為波2、深色短虛線為合成；A1兩列波重疊。"><figcaption>圖5　A1、B1完整週期。藍實線為波1、棕虛線為波2、深色短虛線為合成；A1兩列波重疊。</figcaption></figure>
+<div class="water-conclusion-grid"><section><h4>A1：完全建設性干涉</h4><p>同時同處的兩列波<strong>位移</strong>相同，依<strong>疊加原理</strong>相加。T/4 時為 +1 +1 = +2，3T/4 時為 −1 −1 = −2；每列波<strong>振幅</strong>為1，<strong>合成振幅為2</strong>。</p></section><section><h4>B1：完全破壞性干涉</h4><p>兩列波的<strong>位移</strong>在整個週期中等大反向。例如 +1 +(−1) = 0；<strong>合成位移持續為0，合成振幅為0</strong>，水面維持在<strong>平衡位置</strong>。</p></section></div>
+</div><aside class="water-conclusion-notes"><p class="water-conclusion-key"><strong>位移不等於振幅：</strong>位移是某一時刻相對<strong>平衡位置</strong>的變化，可正、可負或為0；振幅是振動時偏離平衡位置的最大距離。A1通過平衡位置時，瞬間位移為0，振幅仍為2。</p><p class="field-help">以上為兩波源同頻率、同時到達最高與最低點，且每列波<strong>振幅</strong>相等的理想模型，忽略反射與衰減。局部抵銷不表示兩列波或全場能量消失；照片明暗也不能直接當成<strong>位移</strong>或振幅。</p>
+<details class="inquiry-return water-merged-difficulties"><summary>容易產生的學習困難</summary><div class="inquiry-difficulty"><p><strong>把「這一刻為0」當成「一直不動」。</strong>比較A1在0、T/4的<strong>位移</strong>，再讀上方<strong>完整週期</strong>曲線。</p><p><strong>只說「變大／變小」，沒有判斷依據。</strong>用同時同處的兩列<strong>位移</strong>相加，並以<strong>完整週期</strong>的<strong>合成振幅</strong>判斷。</p></div><div class="inquiry-return-links"><button type="button" data-inquiry-return="#w-q5a">回看A1、B1動態證據</button></div></details>
+</aside></div></section><input type="hidden" data-qid="W_Q5B_A1_0_0" value=""><input type="hidden" data-qid="W_Q5B_A1_0_1" value=""><input type="hidden" data-qid="W_Q5B_A1_0_2" value=""><input type="hidden" data-qid="W_Q5B_A1_1_0" value=""><input type="hidden" data-qid="W_Q5B_A1_1_1" value=""><input type="hidden" data-qid="W_Q5B_A1_1_2" value=""><input type="hidden" data-qid="W_Q5B_B1_0_0" value=""><input type="hidden" data-qid="W_Q5B_B1_0_1" value=""><input type="hidden" data-qid="W_Q5B_B1_0_2" value=""><input type="hidden" data-qid="W_Q5B_B1_1_0" value=""><input type="hidden" data-qid="W_Q5B_B1_1_1" value=""><input type="hidden" data-qid="W_Q5B_B1_1_2" value=""><input type="hidden" data-qid="W_Q5B_A" value=""><input type="hidden" data-qid="W_Q5B_B" value=""></article><article class="question-card question-set panel" id="w-q6"><section class="water-lines-intro" data-pg-atomic data-pg-break-before><p class="inquiry-phase">25–40分｜分析資料與形成解釋、建模</p><div class="question-head question-title"><span>Q6</span><div><h3>從真實水波的紋路，思考腹線與節線</h3></div></div><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E6%B0%B4%E6%B3%A2%E6%A7%BD%E9%9B%99%E9%BB%9E%E6%B3%A2%E6%BA%90_%E5%AF%A6%E6%8B%8D_Psgs123xyz_CC0.jpg" alt="真實雙點波源水波槽影像"><figcaption>真實水波槽影像：Psgs123xyz，CC0 1.0。照片明暗不能直接代表水面位移或振幅。</figcaption></figure><p><strong>如果把所有完全建設性干涉的位置，以及所有完全破壞性干涉的位置分別標出來，這些位置會呈現什麼特徵？</strong></p><p>追蹤同一位置一段時間，才能分辨持續起伏大或幾乎不動的位置。同類位置連成的線，分別稱為<strong>腹線</strong>與<strong>節線</strong>。下一頁用理想模型的測點作圖，看看它們的排列。</p></section>
+<section class="water-lines-drawing" data-pg-atomic data-pg-break-before><h4>用兩種顏色，畫出作圖框內的腹線與節線</h4><p class="field-help">同類的近、中、遠三點以平滑線連接，畫出大致走向即可；灰區不作圖。請補齊中央與兩側的線。</p><div class="water-drawing-workspace"><canvas class="drawing-pad inquiry-lines-pad" id="draw-water-lines" data-drawing-qid="W_Q6_DRAW" width="1100" height="721" aria-label="Q6 在33測點上畫出5腹線6節線"></canvas><aside class="water-drawing-tools"><div class="draw-toolbar water-line-tools" role="group" aria-label="選擇腹線或節線畫筆"><button type="button" class="btn btn-light line-pen is-active" data-canvas-target="draw-water-lines" data-line-pen="#2b74a5" aria-pressed="true">藍色：腹線 ○</button><button type="button" class="btn btn-light line-pen" data-canvas-target="draw-water-lines" data-line-pen="#bd5735" aria-pressed="false">棕色：節線 ×</button><button type="button" class="btn btn-light" data-undo-canvas="draw-water-lines">復原上一筆</button><button class="btn btn-quiet clear-drawing" type="button" data-canvas-target="draw-water-lines">清除重畫</button></div><div class="inference-drawing-check"><button type="button" class="btn btn-primary" data-inference-check="water-drawing">檢查腹線與節線</button><p class="inference-feedback" aria-live="polite"></p></div></aside></div></section>
+<section class="water-lines-reflection" data-pg-atomic data-pg-break-before><div class="inquiry-fields"><label><span>圖片上你畫出幾條節線、幾條腹線？</span><select data-qid="W_Q6_ALT" aria-label="W_Q6_ALT"><option value="">請選擇</option><option value="節線6條，腹線5條">節線6條，腹線5條</option><option value="節線5條，腹線6條">節線5條，腹線6條</option><option value="節線3條，腹線2條">節線3條，腹線2條</option><option value="節線與腹線各6條">節線與腹線各6條</option></select><small class="selected-choice-text" data-choice-text="W_Q6_ALT"></small></label><label><span>圖像上的腹線與節線畫出來的結果有什麼特性？</span><select data-qid="W_Q6_RULE" aria-label="W_Q6_RULE"><option value="">請選擇</option><option value="左右對稱，腹線與節線交錯排列，彼此不相交">左右對稱，腹線與節線交錯排列，彼此不相交</option><option value="腹線與節線都是以單一波源為圓心的同心圓">腹線與節線都是以單一波源為圓心的同心圓</option><option value="腹線與節線彼此相交形成格子">腹線與節線彼此相交形成格子</option><option value="線的位置會隨波峰一起往外移動">線的位置會隨波峰一起往外移動</option></select><small class="selected-choice-text" data-choice-text="W_Q6_RULE"></small></label></div><details class="inquiry-return"><summary>容易產生的學習困難</summary><p class="inquiry-difficulty"><strong>學習困難：</strong>把<strong>腹線</strong>、<strong>節線</strong>畫成圓形波紋，或只連接與波源距離相同的測點，沒有依同類的近、中、遠測點追蹤同一條線，因而漏畫或連錯線。</p><p>回到A1–A3及B1–B3：沿同一類近、中、遠測點連線，再找中央及左右對稱的組。沿同類三點的大致走向連線，合計5<strong>腹線</strong>6<strong>節線</strong>。</p><button type="button" data-inquiry-return="#w-q6">回到這項證據</button><p><strong>把節線解釋成兩列波或能量永久消失。</strong>節線只是<strong>合成位移</strong>持續為0；回看繩波案例B通過後，兩列波仍繼續傳播。</p><button type="button" data-inquiry-return="#rope-lab-evidence">回看繩波通過後</button></details><div class="inquiry-summary inquiry-no-print"><button class="btn btn-light" type="button" data-check-inquiry="w-q6" data-inference-check="water-lines" data-attempt-qids="" data-attempt-drawing="W_Q6_DRAW" data-attempt-alt="W_Q6_ALT">檢查我的判斷</button><p class="inquiry-status" data-check-status aria-live="polite"></p><div data-check-feedback hidden></div></div></section></article><article class="question-card question-set panel" id="w-q7a"><section class="water-final-summary" data-pg-atomic data-pg-break-before><p class="inquiry-phase">40–45分｜依據證據提出結論</p><div class="question-head question-title"><span>總結</span><div><h3>從疊加原理到水波干涉的完整圖像</h3></div></div><div class="water-final-layout"><div><canvas id="water-final-animation" data-water-points data-show-lines="true" width="1000" height="690" aria-label="動態水波與固定腹線、節線的完整模型"></canvas><div class="water-points-controls"><button type="button" class="btn btn-primary" data-points-action="play">播放</button><button type="button" class="btn btn-light" data-points-action="pause">暫停</button></div><p class="field-help">粗藍線：<strong>腹線</strong>；粗棕線：<strong>節線</strong>。線的位置固定，水面<strong>位移</strong>隨時間改變。背景藍／棕色代表向上／向下的瞬間位移。</p></div><div class="water-final-concepts"><p><strong>疊加原理：</strong>同時同處的<strong>合成位移</strong>，等於兩列波<strong>位移</strong>的代數和，y＝y₁＋y₂。</p><p><strong>完全建設性干涉：</strong>兩列波在同一位置的<strong>位移</strong>隨時間同步變化，<strong>合成振幅</strong>為兩<strong>振幅</strong>之和。本模型各為1，合成為2；這些位置連成<strong>腹線</strong>。</p><p><strong>完全破壞性干涉：</strong>兩列波在同一位置的<strong>位移</strong>始終等大反向，<strong>合成位移</strong>持續為0；這些位置連成<strong>節線</strong>。</p><p><strong>線形與排列：</strong>本模型中<strong>腹線</strong>與<strong>節線</strong>左右對稱、交錯排列且不相交。中央等距線為腹線；其餘線為雙曲線的一部分。作圖框內有5條腹線、6條節線。</p><p><strong>判斷依據：</strong>追蹤同點一個<strong>完整週期</strong>；瞬間<strong>位移</strong>為0不代表<strong>振幅</strong>為0。局部抵銷不表示波或全場能量消失。</p><p class="field-help">兩波源同頻率、同時到達最高與最低點，各列波<strong>振幅</strong>相等；忽略反射與衰減。此模型不表示照片明暗與<strong>位移</strong>一一對應。</p></div></div></section><input type="hidden" data-qid="W_Q7_OWN"><input type="hidden" data-qid="W_AI_OWN_LOCK"></article><div class="stage-actions"><div class="validation" id="validation-2" role="alert"></div><button class="btn btn-primary complete-stage" type="button" data-complete-stage="2">完成活動，查看各欄位詳解</button></div></div></section>
 
-          <div class="observation-status" id="water-observation-status" aria-live="polite"><span data-check="large">記下振幅最大位置</span><span data-check="nearZero">記下接近不動位置</span></div>
-
-          <div class="question-set">
-            <div class="question-title"><span>學習單 Q5</span><h3>完成上表後，描述振幅最大與接近不動的位置如何分布。</h3></div>
-            <label class="wide-answer"><b>我在俯視圖看到：</b><textarea data-qid="L1_Q05_WATER_SPATIAL" rows="3" maxlength="800" placeholder="可寫是否對稱、是否連成線，以及從哪裡向外延伸。"></textarea></label>
-          </div>
-          <div class="question-set">
-            <div class="question-title"><span>學習單 Q6</span><h3>模擬結果和 Q4 的預測有哪些相同或不同？</h3></div>
-            <div class="guided-response three-lines">
-              <label><b>原本預測：</b><textarea data-qid="L1_Q06_WATER_ORIGINAL" rows="2"></textarea></label>
-              <label><b>實際看到：</b><textarea data-qid="L1_Q06_WATER_SEEN" rows="2"></textarea></label>
-              <label><b>我需要修正的是：</b><textarea data-qid="L1_Q06_WATER_REVISE" rows="2"></textarea></label>
-            </div>
-          </div>
-
-          <div class="concept-ledger three water-concepts">
-            <article><p class="concept-index">1</p><h3>建設性干涉</h3><p>兩列波的位移同向，合成振幅增大；完全建設性干涉的位置有最大振幅。</p></article>
-            <article><p class="concept-index">2</p><h3>破壞性干涉</h3><p>兩列波的位移反向，合成振幅減小；完全破壞性干涉的位置振幅為零。</p></article>
-            <article><p class="concept-index">3</p><h3>固定分布</h3><p>相同干涉結果的位置會連成線，因此水面同時出現振幅最大的線與接近不動的線。</p></article>
-          </div>
-
-          <div class="question-set">
-            <div class="question-title"><span>學習單 Q7</span><h3>請用波的疊加，解釋水面上為什麼同時出現振幅較大的線與接近不動的線。</h3></div>
-            <div class="guided-response">
-              <label><b>我認為振幅較大的位置：</b><textarea data-qid="L1_Q07_WATER_LARGE" rows="2"></textarea></label>
-              <label><b>我在 3D 水面與俯視圖看到：</b><textarea data-qid="L1_Q07_WATER_LARGE_SEEN" rows="2"></textarea></label>
-              <label><b>我認為接近不動的位置：</b><textarea data-qid="L1_Q07_WATER_NEAR_ZERO" rows="2"></textarea></label>
-              <label><b>我在 3D 水面與俯視圖看到：</b><textarea data-qid="L1_Q07_WATER_NEAR_ZERO_SEEN" rows="2"></textarea></label>
-            </div>
-          </div>
-          <div class="stage-actions"><p class="validation" id="validation-2" role="alert"></p><button class="btn btn-primary complete-stage" type="button" data-complete-stage="2">完成活動二，整理本節內容</button></div>
-        </div>
-      </section>
-
-      <section class="lesson-stage" id="stage-3" data-stage="3" aria-labelledby="stage-3-title" hidden>
-        <div class="stage-header">
-          <div><p class="stage-kicker">整理與繳交 · 47–50 分鐘</p><h2 id="stage-3-title">把兩個現象連成同一套物理圖像</h2></div>
-          <span class="phase-badge explain">整理</span>
-        </div>
-        <div class="summary-strip">
-          <p><b>1</b> 位移同向相加稱建設性干涉；位移反向而振幅減小稱破壞性干涉。</p>
-          <p><b>2</b> 波的重疊是暫時的；在線性介質中，通過後仍各自傳播。</p>
-          <p><b>3</b> 同相雙點波源中，完全建設性干涉的位置會有最大振幅，完全破壞性位置振幅為零。</p>
-        </div>
-
-        <div class="question-set">
-          <div class="question-title"><span>學習單 Q8</span><h3>這一節課中，你的想法有何改變？</h3></div>
-          <div class="guided-response three-lines">
-            <label><b>原本認為：</b><textarea data-qid="L1_Q08_ORIGINAL" rows="2"></textarea></label>
-            <label><b>觀察到：</b><textarea data-qid="L1_Q08_OBSERVED" rows="2"></textarea></label>
-            <label><b>現在認為：</b><textarea data-qid="L1_Q08_NOW" rows="2"></textarea></label>
-          </div>
-        </div>
-
-        <div class="response-grid">
-          <div class="response-card">
-            <label><span>Q8</span>我對解釋水波干涉的信心
-              <input class="confidence-range" type="range" min="0" max="100" step="10" value="50" data-qid="L1_Q08_CONFIDENCE">
-            </label>
-            <output class="range-output" data-output-for="L1_Q08_CONFIDENCE">50%</output>
-          </div>
-          <label class="response-card"><span>Q8</span>我最需要老師協助的物理概念
-            <select data-qid="L1_Q08_HELP"><option value="">請選擇</option><option>完全重疊時的合成波</option><option>建設性／破壞性干涉</option><option>波為何能通過彼此</option></select>
-          </label>
-        </div>
-        <div class="stage-actions final-actions"><p class="validation" id="validation-3" role="alert"></p><button class="btn btn-primary complete-stage" type="button" data-complete-stage="3">完成第 1 節並整理下載檔</button></div>
-
-        <section class="completion-panel" id="completion-panel" hidden aria-labelledby="completion-title">
+      <section class="lesson-stage" id="stage-3" data-stage="3" aria-labelledby="stage-3-title" hidden><div class="stage-header"><div><p class="stage-kicker">第2堂45–50分鐘｜對照與訂正</p><h2 id="stage-3-title">答案與詳解</h2></div></div><article class="panel"><p>逐欄對照自己的紀錄與參考答案。預測題允許不同想法；比較觀察證據後，理解需要修正的原因。以下數值皆為理想模型的相對<strong>位移</strong>。</p></article><article class="panel answer-key-group"><h3>Q1｜參考答案與詳解</h3><section class="answer-key-item" data-answer-qid="L1_Q01_ROPE_DRAW" data-pg-atomic><h4>Q1 完全重疊時的合成波繪圖區</h4><p class="answer-user" data-answer-user="L1_Q01_ROPE_DRAW"></p><p>參考答案：案例A合成脈衝向上，最高相對<strong>位移</strong>＋1.8。</p><p>詳解：同時同處的分波<strong>位移</strong>＋1與＋0.8代數相加；脈衝形狀相同且完全重疊。</p></section><section class="answer-key-item" data-answer-qid="L1_Q01_ROPE_DRAW_ALT" data-pg-atomic><h4>若無法畫圖，可改用文字描述</h4><p class="answer-user" data-answer-user="L1_Q01_ROPE_DRAW_ALT"></p><p>參考答案：完全重疊時為一個向上的脈衝，中央<strong>位移</strong>＋1.8。</p><p>詳解：文字替代作圖應交代方向、大小與完全重疊的時刻。</p></section><section class="answer-key-item" data-answer-qid="L1_Q01_ROPE_AFTER" data-pg-atomic><h4>Q1｜通過後兩個脈衝的方向</h4><p class="answer-user" data-answer-user="L1_Q01_ROPE_AFTER"></p><p>參考答案：各自以原方向繼續前進。</p><p>詳解：理想線性模型中，脈衝相遇後不互相反彈，波形保持不變。</p></section><section class="answer-key-item" data-answer-qid="L1_Q01_ROPE_REASON" data-pg-atomic><h4>Q1 我這樣預測，因為：</h4><p class="answer-user" data-answer-user="L1_Q01_ROPE_REASON"></p><p>參考答案：兩列波重疊時<strong>位移</strong>相加，通過後仍各自傳播。</p><p>詳解：這是觀察後的參考解釋；預測不同也可，應比較相遇前、重疊及通過後三個時刻。</p></section><section class="answer-key-item" data-answer-qid="W_Q1_B_DRAW" data-pg-atomic><h4>Q1案例B預測合成繩形及通過後箭頭</h4><p class="answer-user" data-answer-user="W_Q1_B_DRAW"></p><p>參考答案：完全重疊時繩形平直；之後原向右的脈衝繼續向右，原向左的繼續向左。</p><p>詳解：兩列同形脈衝等大反向，＋1＋(−1)＝0；局部暫時抵銷不表示脈衝消失。</p></section><section class="answer-key-item" data-answer-qid="W_Q1_B" data-pg-atomic><h4>案例B：＋1與−1完全重疊時，我預測的繩形；通過後的方向</h4><p class="answer-user" data-answer-user="W_Q1_B"></p><p>參考答案：完全重疊時<strong>位移</strong>為0，通過後兩列脈衝沿原方向傳播。</p><p>詳解：用原本的顏色追蹤同一列脈衝，能排除反彈、黏合或永久消失。</p></section></article><article class="panel answer-key-group"><h3>Q2a｜參考答案與詳解</h3><section class="answer-key-item" data-answer-qid="W_Q2_FOCUS" data-pg-atomic><h4>比較重點</h4><p class="answer-user" data-answer-user="W_Q2_FOCUS"></p><p>參考答案：可比較完全重疊時的<strong>合成位移</strong>、通過後的方向，或兩者。</p><p>詳解：比較重點需對應核心問題，並指定相同的觀察時刻。</p></section><section class="answer-key-item" data-answer-qid="W_Q2_RECORD" data-pg-atomic><h4>紀錄方式</h4><p class="answer-user" data-answer-user="W_Q2_RECORD"></p><p>參考答案：保留相遇前、完全重疊、通過後的波形，記錄中央<strong>位移</strong>並追蹤方向。</p><p>詳解：三種紀錄選項皆可；需保留時刻、正負號與同一列波的辨識依據。</p></section></article><article class="panel answer-key-group"><h3>Q2b｜參考答案與詳解</h3><section class="answer-key-item" data-answer-qid="W_Q2_A_SUM" data-pg-atomic><h4>A合成位移</h4><p class="answer-user" data-answer-user="W_Q2_A_SUM"></p><p>參考答案：＋1.8。</p><p>詳解：＋1＋(＋0.8)＝＋1.8；兩列<strong>位移</strong>方向相同，產生<strong>建設性干涉</strong>。</p></section><section class="answer-key-item" data-answer-qid="W_Q2_A_AFTER" data-pg-atomic><h4>A通過後方向</h4><p class="answer-user" data-answer-user="W_Q2_A_AFTER"></p><p>參考答案：各沿原方向繼續前進。</p><p>詳解：重疊只改變當時的<strong>合成位移</strong>，不改變各脈衝之後的傳播方向。</p></section><section class="answer-key-item" data-answer-qid="W_Q2_B_SUM" data-pg-atomic><h4>B合成位移</h4><p class="answer-user" data-answer-user="W_Q2_B_SUM"></p><p>參考答案：0。</p><p>詳解：＋1＋(−1)＝0；完全重疊時為<strong>完全破壞性干涉</strong>。</p></section><section class="answer-key-item" data-answer-qid="W_Q2_B_AFTER" data-pg-atomic><h4>B通過後方向</h4><p class="answer-user" data-answer-user="W_Q2_B_AFTER"></p><p>參考答案：各沿原方向繼續前進。</p><p>詳解：通過後仍可辨識原本的兩列脈衝；不會因一度平直就永久消失。</p></section></article><article class="panel answer-key-group"><h3>Q4｜參考答案與詳解</h3><section class="answer-key-item" data-answer-qid="W_Q4_LARGE" data-pg-atomic><h4>用第一輪規則初步解釋「起伏大」的可能原因</h4><p class="answer-user" data-answer-user="W_Q4_LARGE"></p><p>參考答案：兩列波在該位置的振動情形相同，疊加後<strong>合成振幅</strong>增大。</p><p>詳解：起伏大是<strong>合成振幅</strong>較大，須追蹤同一位置的<strong>完整週期</strong>；不能只憑某一瞬間的<strong>位移</strong>判斷。</p></section><section class="answer-key-item" data-answer-qid="W_Q4_ZERO" data-pg-atomic><h4>初步解釋「沒有起伏」的可能原因</h4><p class="answer-user" data-answer-user="W_Q4_ZERO"></p><p>參考答案：兩列波在該位置的<strong>位移</strong>始終等大反向，<strong>合成位移</strong>持續為0。</p><p>詳解：本模型各列波<strong>振幅</strong>相等；需觀察同點一個週期，不能只看照片或某一瞬間為0。</p></section></article><article class="panel answer-key-group"><h3>Q5a｜參考答案與詳解</h3><section class="answer-key-item" data-answer-qid="W_Q5A_CONSTRUCTIVE" data-pg-atomic><h4>哪個點是建設性干涉？</h4><p class="answer-user" data-answer-user="W_Q5A_CONSTRUCTIVE"></p><p>參考答案：A1。</p><p>詳解：兩列<strong>位移</strong>隨時間同步變化，各列<strong>振幅</strong>1，<strong>合成振幅</strong>2。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_DESTRUCTIVE" data-pg-atomic><h4>哪個點是破壞性干涉？</h4><p class="answer-user" data-answer-user="W_Q5A_DESTRUCTIVE"></p><p>參考答案：B1。</p><p>詳解：兩列波的<strong>位移</strong>在整個週期等大反向，<strong>合成位移</strong>持續為0。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_COMPARE" data-pg-atomic><h4>你的證據是什麼？</h4><p class="answer-user" data-answer-user="W_Q5A_COMPARE"></p><p>參考答案：A1<strong>振幅</strong>為2；B1整個週期的<strong>合成位移</strong>皆為0。</p><p>詳解：四個時刻提供線索，<strong>完整週期</strong>曲線進一步確認；A1瞬間為0仍會振動。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_A1_0" data-pg-atomic><h4>A1 0合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_A1_0"></p><p>參考答案：0。</p><p>詳解：A1的兩列波<strong>位移</strong>相同，<strong>合成位移</strong>依序為0、＋2、0、−2。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_A1_1" data-pg-atomic><h4>A1 T/4合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_A1_1"></p><p>參考答案：最高。</p><p>詳解：A1的兩列波<strong>位移</strong>相同，<strong>合成位移</strong>依序為0、＋2、0、−2。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_A1_2" data-pg-atomic><h4>A1 T/2合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_A1_2"></p><p>參考答案：0。</p><p>詳解：A1的兩列波<strong>位移</strong>相同，<strong>合成位移</strong>依序為0、＋2、0、−2。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_A1_3" data-pg-atomic><h4>A1 3T/4合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_A1_3"></p><p>參考答案：最低。</p><p>詳解：A1的兩列波<strong>位移</strong>相同，<strong>合成位移</strong>依序為0、＋2、0、−2。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_B1_0" data-pg-atomic><h4>B1 0合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_B1_0"></p><p>參考答案：0。</p><p>詳解：B1的兩列波在同時同處等大反向，整個週期相加皆為0。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_B1_1" data-pg-atomic><h4>B1 T/4合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_B1_1"></p><p>參考答案：0。</p><p>詳解：B1的兩列波在同時同處等大反向，整個週期相加皆為0。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_B1_2" data-pg-atomic><h4>B1 T/2合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_B1_2"></p><p>參考答案：0。</p><p>詳解：B1的兩列波在同時同處等大反向，整個週期相加皆為0。</p></section><section class="answer-key-item" data-answer-qid="W_Q5A_B1_3" data-pg-atomic><h4>B1 3T/4合成位移</h4><p class="answer-user" data-answer-user="W_Q5A_B1_3"></p><p>參考答案：0。</p><p>詳解：B1的兩列波在同時同處等大反向，整個週期相加皆為0。</p></section></article><article class="panel answer-key-group"><h3>Q6｜參考答案與詳解</h3><section class="answer-key-item" data-answer-qid="W_Q6_DRAW" data-pg-atomic><h4>Q6 在33測點上畫出5腹線6節線</h4><p class="answer-user" data-answer-user="W_Q6_DRAW"></p><p>參考答案：作圖框內：藍色5條<strong>腹線</strong>，棕色6條<strong>節線</strong>。</p><p>詳解：連接同一類近、中、遠測點，呈現各條線的大致走向即可；中央為<strong>腹線</strong>，兩側交錯、左右對稱且不相交。</p></section><section class="answer-key-item" data-answer-qid="W_Q6_ALT" data-pg-atomic><h4>圖片上你畫出幾條節線、幾條腹線？</h4><p class="answer-user" data-answer-user="W_Q6_ALT"></p><p>參考答案：<strong>節線</strong>6條，<strong>腹線</strong>5條。</p><p>詳解：只計算上方作圖框；灰色波源連線參考區不列入。中央1條<strong>腹線</strong>加兩側各2條，共5條；<strong>節線</strong>左右各3條，共6條。</p></section><section class="answer-key-item" data-answer-qid="W_Q6_RULE" data-pg-atomic><h4>圖像上的腹線與節線畫出來的結果有什麼特性？</h4><p class="answer-user" data-answer-user="W_Q6_RULE"></p><p>參考答案：左右對稱，<strong>腹線</strong>與<strong>節線</strong>交錯排列，彼此不相交。</p><p>詳解：這些線是固定<strong>振幅</strong>特徵的位置集合，不是隨時間向外移動的圓形<strong>波峰</strong>；中央等距線為<strong>腹線</strong>。</p></section><figure class="inquiry-figure"><img src="../../media/%E6%8E%A2%E7%A9%B6/%E5%9C%966_%E5%85%A8%E9%83%A8%E8%85%B9%E7%B7%9A%E7%AF%80%E7%B7%9A%E6%95%99%E5%B8%AB%E7%AD%94%E6%A1%88.png" alt="腹線與節線參考作圖：5條腹線與6條節線"></figure></article><div class="stage-actions"><div class="validation" id="validation-3" role="alert"></div><button class="btn btn-primary complete-stage" type="button" data-complete-stage="3">完成對照，整理下載檔</button></div><section class="completion-panel" id="completion-panel" hidden aria-labelledby="completion-title">
           <div class="completion-mark" aria-hidden="true">✓</div><p class="section-label">第 1 節完成</p><h3 id="completion-title">回答、畫圖與操作紀錄已整理</h3>
           <p>JSON 是完整 logfile；CSV 適合老師快速查看回答，HTML 適合列印或另存 PDF。</p>
           <div class="export-buttons"><button class="btn btn-primary" id="download-json" type="button">下載完整 logfile（JSON）</button><button class="btn btn-quiet" id="download-csv" type="button">下載回答摘要（CSV）</button><button class="btn btn-quiet" id="download-report" type="button">下載可列印作答報告（HTML）</button></div>
           <div class="export-audit" id="export-audit"></div>
         </section>
       </section>
-    </main>
+    <div hidden aria-hidden="true"><input type="hidden" data-qid="W_AI_PLAN"><input type="hidden" data-qid="W_AI_MODE"><input type="hidden" data-qid="W_AI_SOURCE"><input type="hidden" data-qid="W_AI_DATE"><input type="hidden" data-qid="W_AI_VERSION"><input type="hidden" data-qid="W_AI_QUOTE"><input type="hidden" data-qid="W_AI_EVIDENCE"><input type="hidden" data-qid="W_AI_JUDGE"><input type="hidden" data-qid="W_AI_REASON"><input type="hidden" data-qid="W_AI_FINAL"><input type="hidden" data-qid="W_AI_REFLECT"></div></main>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><div class="noscript">此互動教材需要啟用 JavaScript。無法使用時，請改用資料夾內的紙本學習單與教師用備援畫面。</div></noscript>
-  <script src="../../media/第1節/vendor/three.r128.min.js?v=20260830-3"></script>
-  <script src="../../media/第1節/vendor/OrbitControls.r128.js?v=20260830-3"></script>
-  <script src="../../media/第1節/content.js?v=20260831-2"></script>
-  <script src="../../media/第1節/simulations.js?v=20260830-4"></script>
-  <script src="../../media/第1節/app.js?v=20260831-2"></script>
+  <script src="../../media/%E7%AC%AC1%E7%AF%80/vendor/three.r128.min.js?v=20261126-4"></script>
+  <script src="../../media/%E7%AC%AC1%E7%AF%80/vendor/OrbitControls.r128.js?v=20261126-4"></script>
+  <script src="../../media/%E7%AC%AC1%E7%AF%80/content.js?v=20261127-rope-lab-1"></script>
+  <script src="../../media/%E6%8E%A2%E7%A9%B6/lesson-1-simulations.js?v=20261127-rope-lab-1"></script>
+  <script src="../../media/%E6%8E%A2%E7%A9%B6/drawing-coordinates.js?v=20261127-rope-lab-1"></script>
+  <script src="../../media/%E7%AC%AC1%E7%AF%80/app.js?v=20261127-rope-lab-1"></script>
   <a class="portal-back" href="../../index.html">← 返回教材入口</a>
-</body>
+<script src="../../media/%E6%8E%A2%E7%A9%B6/inquiry.js?v=20261127-rope-lab-1"></script></body>
 </html>

@@ -45,7 +45,7 @@
     const width = canvas.width;
     const height = canvas.height;
     const sources = [{ x: 0.39, y: 0.79 }, { x: 0.61, y: 0.79 }];
-    const wavelength = 0.092;
+    const wavelength = 0.22 / 3;
     const low = [222, 105, 76];
     const middle = [237, 243, 239];
     const high = [18, 101, 108];
@@ -98,7 +98,7 @@
     ctx.fillStyle = "#183b38";
     ctx.textAlign = "left";
     ctx.font = "850 17px system-ui";
-    ctx.fillText("同相雙點波源：一週期內的相對振幅分布", 34, 43);
+    ctx.fillText("兩點波源振動情形相同：一週期內的相對振幅分布", 34, 43);
     ctx.restore();
   }
   drawAmplitudePattern();

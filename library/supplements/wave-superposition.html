@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="波的疊加.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../../media/%E5%85%AC%E7%89%88UI/tailwind-runtime.js"></script>
     <!-- 一頁式內建排版：單一視窗、不捲動。所有樣式內建，不依賴外掛公版。 -->
     <style>
         :root { color-scheme: dark; }
@@ -55,7 +55,7 @@
     #simulation-container, #simulation-area,
     main:has(canvas) { min-height: min(45vh, 420px); }
     </style>
-</head>
+<style>body{font-family:var(--body)!important}</style><style>h1,h2,h3{color:var(--ink)!important}button{background:var(--board)!important;color:var(--onboard)!important;border:1px solid var(--line)!important;border-radius:4px!important}button.btn-active,button.active,button[aria-pressed=true],button.bg-blue-600{background:var(--accent)!important;color:var(--board)!important}input[type=range]{accent-color:var(--action)}.portal-back{display:none!important}</style><style>.bg-slate-800,.bg-slate-900,.bg-gray-800{background:var(--board2)!important}.text-slate-400,.text-gray-400{color:var(--dim)!important}</style><link rel="stylesheet" href="../../media/%E5%85%AC%E7%89%88UI/embed.css"><script src="../../media/%E5%85%AC%E7%89%88UI/lucide.min.js" defer></script><script src="../../media/%E5%85%AC%E7%89%88UI/embed.js" defer></script></head>
 <body>
     <!-- 標題列（緊湊） -->
     <header class="flex justify-between items-center flex-none">
@@ -288,6 +288,5 @@
     </script>
 
     <!-- 返回首頁按鈕 -->
-    <a href="../../index.html" target="_top" title="返回教材入口" style="position:fixed;left:14px;bottom:14px;z-index:9999;display:flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(255,255,255,.95);color:#2563eb;border:1px solid #bfdbfe;border-radius:9999px;font-family:'Noto Sans TC',sans-serif;font-size:14px;font-weight:500;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)">&#8962; 返回教材入口</a>
-</body>
+    </body>
 </html>

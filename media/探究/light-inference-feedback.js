@@ -1,0 +1,51 @@
+/* Light inquiry uses observable choices and explicit evidence-return checkpoints. */
+(() => {
+ 'use strict';
+ if(window.COURSE_CONTENT?.resourceId!=='light-interference-lesson-2')return;
+ const $=s=>document.querySelector(s),field=q=>$('[data-qid="'+q+'"]'),value=q=>{const f=field(q);return f?.type==='radio'?document.querySelector('[data-qid="'+q+'"]:checked')?.value||'':f?.value||'';};
+ const expected=COURSE_CONTENT.inferenceExpected;
+ const displayValue=q=>{const f=field(q);return f?.tagName==='SELECT'?f.selectedOptions[0]?.textContent||'':value(q);};
+ const groups={
+  'light-screen':{qids:['L2_Q02_FEATURES'],target:'#l-q2',tip:'回看真實屏幕照片，從中央向兩側讀取條紋數量、亮暗變化與對稱性。'},
+  'light-plan':{qids:['L_Q4_PLAN'],target:'#l-q4',tip:'比較位置與暫停時刻時，先保持光源、狹縫與屏幕條件不變。'},
+  'light-path-observation':{qids:['L_Q4_B_PATH','L_Q4_D_PATH','L_Q4_B_TIME','L_Q4_D_TIME'],target:'#double-slit-sim',tip:'切換波前模擬，觀察來自兩狹縫的波是否都能到達中央亮紋與相鄰暗紋；比較兩個暫停時刻，分清移動的波面與固定的亮暗位置。'},
+  'light-drawing':{qids:[],drawing:true,target:'#double-slit-sim',tip:'回看兩個次波源的位置。由兩條狹縫分別連到中央亮紋，再分別連到相鄰暗紋，共四條直線；圓弧是波面。'},
+  'light-pq':{qids:['L_Q5_P_REL','L_Q5_Q_REL','L_Q5_P_CHECK','L_Q5_Q_CHECK'],target:'#l-q5',tip:'回看完整週期的兩列電場及合成曲線。振幅取最大偏離量；某一瞬間為0，不能直接判成暗紋。'},
+  'light-center':{qids:['L_Q6_CENTER_MODEL','L_Q6_CENTER_TYPE','L_Q6_CENTER_EVIDENCE'],target:'#huygens-canvas',tip:'比較兩條狹縫到中央亮紋的光路長度；再回Q5核對兩列波振動情形相同時的疊加，連結建設性干涉。'},
+  'light-alternate':{qids:['L_Q6_ALTERNATE_MODEL','L_Q6_ALTERNATE_TYPE','L_Q6_ALTERNATE_EVIDENCE'],target:'#double-slit-sim',tip:'比較亮紋與暗紋的位置，再回Q5觀察相互增強與等大反向相消，連結建設性干涉和破壞性干涉。'}
+ };
+ const pathCanvas=$('#draw-light-paths');let lo=310,hi=548;for(let i=0;i<45;i++){const mid=(lo+hi)/2,delta=Math.abs(Math.hypot(420,mid-220)-Math.hypot(420,mid-400));if(delta<32)lo=mid;else hi=mid;}const darkY=(lo+hi)/2;
+ const paths=[220,400].flatMap(y=>[310,darkY].map(end=>({a:{x:355,y},b:{x:775,y:end}})));
+ function drawingResult(){const strokes=pathCanvas.inquiryStrokes||[];if(!strokes.length)return{ok:false,reason:'請在底圖畫出由兩狹縫到中央亮紋與相鄰暗紋的四條光路。舊版作圖需重新描畫，才能檢查線段。'};const cover=paths.map(()=>new Set());let bad=0,total=0;
+  for(const stroke of strokes)for(let j=1;j<stroke.points.length;j++){const a=stroke.points[j-1],b=stroke.points[j],steps=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/3));for(let k=0;k<=steps;k++){const p={x:a.x+(b.x-a.x)*k/steps,y:a.y+(b.y-a.y)*k/steps};let best={distance:Infinity};paths.forEach((line,i)=>{const dx=line.b.x-line.a.x,dy=line.b.y-line.a.y,t=((p.x-line.a.x)*dx+(p.y-line.a.y)*dy)/(dx*dx+dy*dy),u=Math.max(0,Math.min(1,t)),distance=Math.hypot(p.x-line.a.x-u*dx,p.y-line.a.y-u*dy);if(distance<best.distance)best={distance,t,i};});total++;if(best.distance>22||best.t<-.05||best.t>1.05||(stroke.color&&stroke.color!=='#183b38'&&stroke.color!==(paths[best.i].b.y===310?'#2b74a5':'#bd5735'))){bad++;continue;}cover[best.i].add(Math.max(0,Math.min(19,Math.floor(best.t*20))));}}
+  const missing=cover.filter(s=>s.size<16).length,wrong=total?bad/total:1;return{ok:missing===0&&wrong<.12,missing,wrong,reason:missing?'有光路尚未從狹縫完整連到指定的亮紋或暗紋，請檢查兩個起點與兩個終點，以及亮紋用藍色、暗紋用棕色。':wrong>=.12?'部分線段偏離兩點間的直線，或畫筆顏色與目標位置不符。亮紋用藍色、暗紋用棕色，圓弧是波面。':'四條光路都由正確的狹縫連到中央亮紋與相鄰暗紋，與模型一致。'};
+ }
+ function result(id){const g=groups[id];if(g.drawing)return drawingResult();const missing=g.qids.filter(q=>!value(q)),wrong=g.qids.filter(q=>value(q)&&value(q)!==expected[q]);const reveal=id==='light-pq'&&!value('L_Q5_REVEALED');return{ok:!missing.length&&!wrong.length&&!reveal,missing,wrong,reveal};}
+ function returnTrail(target,source){
+  document.querySelector('.inference-backtrail')?.remove();
+  const page=target.closest('.pg-page');if(!page||!source)return;
+  const back=document.createElement('button');back.type='button';back.className='btn btn-light inference-backtrail';back.textContent='觀察後，回到剛剛的推論';
+  back.onclick=()=>{back.remove();const st=source.closest('[data-stage]');document.querySelector('[data-nav="'+st.dataset.stage+'"],[data-target-stage="'+st.dataset.stage+'"]')?.click();setTimeout(()=>{window.CoursePager?.reveal(source);const input=source.closest('[data-pg-atomic],.light-inference-card,.question-card')?.querySelector('select,textarea,input:not([type=hidden]),canvas')||source;input.setAttribute('tabindex','0');input.focus({preventScroll:true});},80);document.dispatchEvent(new CustomEvent('inquiry-checkpoint',{detail:{kind:'returned_to_inference'}}));};
+  const host=target.closest("[data-pg-atomic],.question-card,.sim-card,.lab-card,.panel")||page;
+  host.prepend(back);window.CoursePager?.reveal(target);
+ }
+ function go(id){const g=groups[id],target=$(g.target);const stage=target.closest('[data-stage]');if(stage)$('[data-nav="'+stage.dataset.stage+'"]')?.click();setTimeout(()=>{if(stage?.hidden)return;if(g.target==='#double-slit-sim')$('[data-sim-view="model"]')?.click();CoursePager?.reveal(target);target.tabIndex=-1;target.focus({preventScroll:true});returnTrail(target,$('[data-light-check="'+id+'"]'));},80);document.dispatchEvent(new CustomEvent('inquiry-return',{detail:{target:g.target,reason:g.tip,checkpoint:id}}));}
+ function render(button){const id=button.dataset.lightCheck,g=groups[id],r=result(id),root=button.closest('.inquiry-summary');let p=root.querySelector('.inference-feedback,[data-check-status]');if(!p){p=document.createElement('p');root.append(p);}p.classList.add('inference-feedback');p.replaceChildren();p.classList.toggle('is-error',!r.ok);p.classList.toggle('is-correct',r.ok);
+  if(r.ok)p.textContent=g.drawing?r.reason:'推論與觀察證據一致，可以繼續。';else if(r.reveal)p.textContent='先保留P、Q預測並顯示合成電場，再讀完整週期曲線。';else if(!g.drawing&&r.missing.length)p.textContent='先完成本組選擇，再核對證據。';else{p.append(document.createTextNode((g.drawing?r.reason+' ':'')+g.tip));const b=document.createElement('button');b.type='button';b.className='btn btn-light';b.textContent='返回觀察證據，再修正';b.onclick=()=>go(id);p.append(b);}document.dispatchEvent(new CustomEvent('inquiry-checkpoint',{detail:{kind:'inference_checked',checkpoint:id,correct:r.ok,wrong:r.wrong,missing:r.missing}}));CoursePager?.refresh();}
+ document.querySelectorAll('[data-light-check]').forEach(b=>b.onclick=()=>render(b));
+ function review(){document.querySelectorAll('[data-choice-text]').forEach(e=>e.textContent=displayValue(e.dataset.choiceText));document.querySelectorAll('[data-answer-user]').forEach(e=>{const q=e.dataset.answerUser;if(field(q))e.textContent='我的紀錄：'+(displayValue(q)||'未填寫（可能以作圖作答）');else e.textContent='作圖題：對照自己的屏幕圖樣或光路。';});}
+ document.addEventListener('change',e=>{review();const q=e.target.dataset.qid;for(const [id,g]of Object.entries(groups))if(g.qids.includes(q)&&g.qids.every(x=>value(x)))render($('[data-light-check="'+id+'"]'));});document.addEventListener('input',review);review();
+ function issue(id){const g=groups[id];return result(id).ok?null:{message:g.drawing?'請完成通往亮紋與暗紋的四條光路。':'本組推論尚未符合證據，請依提示回看後修正。',selector:g.drawing?'#draw-light-paths':'[data-qid="'+g.qids[0]+'"]',inference:true};}
+ function refreshFeedback(){for(const [id,g]of Object.entries(groups)){const anchor=$('[data-light-check="'+id+'"]');if(anchor&&(g.drawing?(pathCanvas.inquiryStrokes?.length>=4):g.qids.every(q=>value(q))))render(anchor);}}
+
+ window.InquiryInference={refreshFeedback,groups,result,drawingResult,paths,pageIssues(page){return Object.entries(groups).filter(([id,g])=>{const b=$('[data-light-check="'+id+'"]');return page.contains(b)&&!b.closest('[hidden]')&&(g.drawing||g.qids.every(q=>value(q)));}).map(([id])=>issue(id)).filter(Boolean);},stageIssues(n){return Object.keys(groups).filter(id=>Number($('[data-light-check="'+id+'"]')?.closest('[data-stage]')?.dataset.stage)===n).map(issue).filter(Boolean);}};
+ // Reuse the existing wavefront simulator for the final concept explanation.
+ const summary=$('#light-summary-sim'),sim=new Lesson2Simulations.DoubleSlitSimulation(summary);sim.setView('model');sim.setLabels(true);document.querySelectorAll('[data-light-summary]').forEach(b=>b.onclick=()=>sim.setPlaying(b.dataset.lightSummary==='play'));
+ document.addEventListener('inquiry-drawing-changed',event=>{
+  if(event.detail?.qid!=='L_Q4_PATH_DRAW')return;
+  const anchor=$('[data-light-check="light-drawing"]');if(!anchor)return;
+  if((pathCanvas.inquiryStrokes?.length||0)>=4)render(anchor);
+  else{const root=anchor.closest('.inquiry-summary');let p=root.querySelector('.inference-feedback');if(!p){p=document.createElement('p');p.className='inference-feedback';root.append(p);}p.textContent=pathCanvas.inquiryStrokes?.length?'已保留作圖。請完成通往亮紋與暗紋的四條光路。':'';p.classList.remove('is-correct','is-error');}
+  window.CoursePager?.refresh();
+ });
+})();

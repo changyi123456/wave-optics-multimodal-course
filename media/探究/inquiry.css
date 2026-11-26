@@ -1,0 +1,417 @@
+/* 沿用原站色彩、卡片、導覽與字型，只增補探究任務元件。 */
+.inquiry-route{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.inquiry-route span{padding:7px 11px;border:1px solid #bfd0ca;border-radius:99px;background:#e8f3ef;color:#183b38;font-size:.88rem;font-weight:700}.inquiry-phase{color:#246e68;font-size:.86rem;letter-spacing:.03em;margin-bottom:10px;font-weight:800}.inquiry-figure{margin:18px 0}.inquiry-figure img,.inquiry-figure svg{display:block;width:100%;height:auto;border-radius:12px}.inquiry-figure figcaption{font-size:.86rem;line-height:1.6;color:#526965;margin-top:8px}.inquiry-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.inquiry-pair img{width:100%;max-height:340px;object-fit:contain;background:#fff}.inquiry-table-wrap{overflow-x:auto;margin:16px 0}.inquiry-table{width:100%;border-collapse:collapse;min-width:480px;background:#fff}.inquiry-table th,.inquiry-table td{border:1px solid #bfd0ca;padding:10px;vertical-align:top;text-align:left}.inquiry-table th{background:#e8f3ef}.inquiry-table input,.inquiry-table textarea,.inquiry-table select{width:100%;min-width:70px;background:#fbfcfa;border:1px solid #9db6ad;border-radius:6px;padding:9px;font:inherit}.inquiry-return{background:#f5ead0;border-left:4px solid #d96f50;border-radius:10px;padding:14px;margin:14px 0}.inquiry-return summary{font-weight:800;cursor:pointer}.inquiry-return button{margin-top:8px;border:1px solid #246e68;border-radius:8px;padding:8px 12px;background:white;color:#183b38;cursor:pointer;font:inherit}.inquiry-fields{display:grid;gap:14px;margin:14px 0}.inquiry-fields label{display:grid;gap:7px;font-weight:700}.inquiry-fields textarea,.inquiry-fields input,.inquiry-fields select{width:100%;border:1px solid #9db6ad;border-radius:9px;background:#fbfcfa;padding:12px;font:inherit;color:#183b38;min-width:0}.inquiry-fields textarea{resize:vertical}.inquiry-controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.inquiry-controls button{border:1px solid #246e68;background:#e8f3ef;color:#183b38;border-radius:8px;padding:10px;font:inherit;cursor:pointer}.inquiry-fields [disabled]{background:#edf1ed}.inquiry-status{font-weight:700;color:#246e68;min-height:1.5em}.inquiry-prompt{white-space:pre-wrap;border-left:4px solid #246e68;padding:14px;background:#edf5f2}.inquiry-graph img{max-height:680px;object-fit:contain}.inquiry-link{color:#246e68;text-decoration:underline}.inquiry-print{display:none}.inquiry-point-model{width:100%;height:auto}.probe-components{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.probe-components b{display:block}.inquiry-summary{padding:18px;border:1px solid #bfd0ca;background:#fff;border-radius:12px;margin:14px 0}.inquiry-footer{color:#526965;font-size:.85rem}.slide .inquiry-figure img{max-height:51vh;object-fit:contain}.slide .inquiry-return{font-size:1rem}.slide .inquiry-route span{font-size:.8rem}
+@media(max-width:700px){.inquiry-pair{grid-template-columns:1fr}.inquiry-table{font-size:.9rem}.inquiry-fields{gap:12px}.inquiry-route span{font-size:.8rem}.inquiry-controls button{flex:1}.probe-components{font-size:.8rem}}
+@media print{.inquiry-print{display:block}.inquiry-return button,.inquiry-controls,.inquiry-no-print{display:none!important}.inquiry-table{min-width:0}textarea{min-height:42px} .inquiry-return{break-inside:avoid}}
+
+/* Presence-only validation and direct navigation to missing answers. */
+.q1-submit-check{margin:20px 0;padding:18px;border:1px solid #aecbc4;border-radius:12px;background:#f4f8f5;break-inside:avoid}.q1-submit-check textarea{width:100%;min-height:90px}.q1-progress-check{margin:14px 0}.q1-progress-check p{font-weight:700;margin:0 0 8px}.q1-check-item,.inquiry-validation-link{font:inherit;text-align:left;cursor:pointer}.q1-check-item{display:block;width:100%;background:transparent;border:0;color:#245b51;padding:8px 0;min-height:36px}.inquiry-validation-link{color:#a72e2e;border:0;background:transparent;text-decoration:underline;padding:6px 0;min-height:36px}.validation ul{margin:8px 0;padding-left:20px}.validation p{margin:0}.validation{flex:1;min-width:0}.inquiry-field-error{display:block;color:#a72e2e;font-size:13px;line-height:1.6;margin-top:6px}[data-inquiry-invalid]{outline:2px solid #bb4b40;outline-offset:2px}
+
+.validation.is-ready{color:#176c5b}.validation .inquiry-validation-link:focus-visible,.q1-check-item:focus-visible{outline:2px solid #196e65;outline-offset:3px}
+/* Guided planning and illustrated synthesis. */
+.q2-plan-intro{margin:10px 0 14px}.q2-plan-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}.q2-plan-figures .inquiry-figure{margin:0 0 12px}.q2-plan-figures figcaption{font-size:12px;margin-top:5px}.q2-plan-selects{margin:0;gap:15px}.q2-plan-selects label{font-size:15px}.q2-plan-selects select{font-size:14px;min-height:44px;padding:9px 8px}.q2-plan-selects .field-help{font-size:12px;line-height:1.6;margin:0}.inquiry-difficulty{color:#173d37;line-height:1.7;margin:12px 0!important}.inquiry-difficulty strong{font-weight:800}.concept-equation{padding:10px 14px;margin:12px 0;border-radius:9px;background:#e8f3ef;font-weight:800;color:#174f46;font-size:1.12rem}.q3-case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}.q3-case{border:1px solid #bfd0ca;border-radius:12px;padding:16px;background:#f8fbf9}.q3-case h4,.q3-passing h4{font-size:1.1rem;margin:0 0 10px}.q3-case .inquiry-figure{margin:8px 0}.q3-case figcaption{font-size:12px}.q3-case p{margin:10px 0;line-height:1.7}.q3-passing{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.q3-passing .inquiry-figure{margin:0}.q3-passing p{line-height:1.7}.water-observation-host{height:300px;min-width:0;border:1px solid #b5cbc5;border-radius:12px;position:relative;overflow:hidden;background:#e6f0ef;touch-action:none}.water-observation-host canvas{display:block;width:100%!important;height:100%!important}.water-observation-fallback{width:100%;height:100%;object-fit:contain}.water-observation-pair{align-items:start}.water-observation-pair>.inquiry-figure{margin:10px 0}.water-prediction-task h4{font-size:1.1rem;margin:10px 0}.water-prediction-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;align-items:start}.water-prediction-layout .inquiry-fields,.water-prediction-layout .inquiry-figure{margin:0}.water-prediction-layout .water-observation-host{height:270px}.water-prediction-layout textarea{min-height:80px}.water-prediction-task>.field-help{font-size:13px;line-height:1.7}.water-prediction-task .stage-actions{margin-top:14px}
+html.pg-lesson .water-lab-streamlined .water-layout{display:block}html.pg-lesson .water-lab-streamlined .water-frame{padding:10px}html.pg-lesson .water-lab-streamlined .water-3d-host{height:auto;aspect-ratio:3/2;min-height:0;max-height:min(46vh,430px)}html.pg-lesson .water-lab-streamlined .sim-controls{justify-content:center;padding:9px}html.pg-lesson .water-lab-streamlined .lab-heading{padding:12px 16px}html.pg-lesson .water-lab-streamlined .model-note{padding:8px 12px}
+@media(max-width:700px){.q2-plan-layout{grid-template-columns:1fr;gap:10px}.q2-plan-figures{display:grid;grid-template-columns:1fr 1fr;gap:10px}.q2-plan-figures .inquiry-figure{margin:0}.q2-plan-selects{gap:10px}.q2-plan-selects label{font-size:14px}.q2-plan-intro{font-size:14px;line-height:1.6}.q3-case-grid,.q3-passing{grid-template-columns:1fr}.water-observation-host{height:210px}.water-prediction-layout{grid-template-columns:1fr;gap:12px}.water-prediction-layout .water-observation-host{height:190px}.water-prediction-layout textarea{min-height:64px}}
+/* Guided evidence, conclusions, and color-coded line construction. */
+.water-points-evidence canvas,.water-final-summary canvas{display:block;width:100%;height:auto;max-height:47vh;object-fit:contain;background:#fff;border:1px solid var(--line,#c5d7d1);border-radius:12px;touch-action:auto}
+.water-points-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.water-points-controls span{font-size:14px;color:#46635d}.water-points-record h4{margin:0 0 12px}.water-points-record .inquiry-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.water-points-record .inquiry-fields>p,.water-points-record .inquiry-fields>label:last-child{grid-column:1/-1}
+.water-points-record .inquiry-table th,.water-points-record .inquiry-table td{padding:10px}.water-points-record .inquiry-table select{min-width:78px;padding:9px 6px}
+.water-conclusion .inquiry-figure{margin:10px 0}.water-conclusion .inquiry-figure img{height:200px;object-fit:contain;width:100%}.water-conclusion-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.water-conclusion h4{font-size:17px;margin:8px 0}.water-conclusion p{font-size:15px;line-height:1.65;margin:8px 0}.water-conclusion-key{padding:10px 12px;background:#edf5f1;border-radius:8px}.water-conclusion details{margin:12px 0 0}.water-merged-difficulties p{margin:8px 0;font-size:14px}.inquiry-return-links{display:flex;gap:10px;flex-wrap:wrap}
+.water-lines-intro .inquiry-figure img{height:min(34vh,300px);width:100%;object-fit:contain}.water-line-tools{gap:8px;justify-content:flex-start;flex-wrap:wrap}.water-line-tools .line-pen{border-width:2px}.line-pen[data-line-pen="#2b74a5"]{color:#24638d;border-color:#2b74a5}.line-pen[data-line-pen="#bd5735"]{color:#a74628;border-color:#bd5735}.line-pen.is-active{background:#e4f1ee;box-shadow:0 0 0 3px #edc864}.water-lines-drawing canvas{max-height:52vh;width:100%;height:auto;object-fit:contain}.water-lines-drawing h4{margin:4px 0 10px}.water-lines-drawing .draw-toolbar{margin:10px 0}
+.water-final-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}.water-final-concepts p{font-size:15px;line-height:1.65;margin:0 0 12px}.water-final-concepts .field-help{font-size:13px}.water-final-summary .field-help{font-size:13px}
+.selected-choice-text{display:block;margin-top:6px;color:#47665e;font-size:14px;line-height:1.6}.selected-choice-text:empty{display:none}.answer-key-item{border-top:1px solid #d8e2dd;padding:14px 0}.answer-key-item h4{margin:0 0 8px;font-size:17px}.answer-key-item p{font-size:15px;margin:7px 0;line-height:1.7}.answer-user{color:#46645e;background:#eff4f0;border-radius:7px;padding:8px 10px}.inference-feedback{margin:8px 0;line-height:1.65}.inference-feedback.is-error{color:#a33c35}.inference-feedback.is-correct{color:#176c5b}.inference-feedback button{display:block;margin-top:10px}.inference-drawing-check{margin-top:8px}.inference-drawing-check button{margin:0}
+@media(max-width:700px){.water-conclusion-grid,.water-final-layout{grid-template-columns:1fr}.water-conclusion .inquiry-figure img{height:125px}.water-conclusion p{font-size:14px;line-height:1.55}.water-conclusion h4{font-size:15px}.water-points-record .inquiry-table th,.water-points-record .inquiry-table td{padding:5px}.water-points-record .inquiry-table select{min-width:0;width:100%;padding:8px 2px;font-size:12px}.water-points-record .inquiry-fields{gap:8px}.water-lines-drawing canvas{max-height:none}.water-line-tools .btn{padding:8px;font-size:12px}.water-final-summary canvas{max-height:27vh}.water-final-concepts p{font-size:14px;line-height:1.55;margin:0 0 8px}.water-lines-intro .inquiry-figure img{height:215px}.water-points-controls span{font-size:12px}}
+.light-inference-card{border:1px solid #ccdcd5;border-radius:14px;padding:18px;margin:16px 0}.light-inference-card h4{margin:0 0 12px}.light-inference-card label{display:grid;gap:8px;margin:12px 0}.light-inference-card select,.inquiry-table select{max-width:100%;width:100%}.light-summary-sim{width:100%;height:auto;max-height:34vh;object-fit:contain}.light-path-drawing canvas{max-height:48vh;width:100%;height:auto;object-fit:contain}
+
+.inference-backtrail{display:block;margin:0 0 10px auto;border:2px solid #b18c2f!important;background:#fff5d5!important;color:#354535!important}
+
+/* Use the available activity area while retaining the fixed-height page-turning UI. */
+html.pg-lesson .app-shell{max-width:none;width:100%;grid-template-columns:180px minmax(0,1fr)}
+html.pg-lesson #lesson-main{padding:0 14px!important;min-width:0}
+html.pg-lesson .lesson-stage{width:100%!important;max-width:none!important;margin-inline:auto!important}
+html.pg-lesson .lesson-nav{padding:14px 10px;gap:12px}
+html.pg-lesson .lesson-nav .nav-intro,html.pg-lesson .lesson-nav .nav-footer{padding:8px 4px}
+html.pg-lesson .lesson-nav p{font-size:12px;line-height:1.55}
+html.pg-lesson .lesson-nav button{min-height:52px;padding:10px 8px}
+html.pg-lesson .inference-backtrail{float:right;margin:0 0 8px 12px;padding:8px 12px;font-size:13px;min-height:36px}
+html.pg-lesson .q2-plan-layout{grid-template-columns:1fr;gap:12px}
+html.pg-lesson .q2-plan-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html.pg-lesson .q2-plan-figures .inquiry-figure{margin:0}
+html.pg-lesson .q2-plan-figures img{max-height:min(31vh,290px);object-fit:contain}
+html.pg-lesson .q2-plan-selects{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+html.pg-lesson .q2-plan-selects .field-help{grid-column:1/-1}
+html.pg-lesson .water-evidence-layout{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center;clear:both}
+html.pg-lesson .water-points-evidence canvas{width:min(100%,calc((100dvh - 280px)*1000/690));height:auto;max-height:none;margin:auto}
+html.pg-lesson .water-evidence-tools .water-points-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+html.pg-lesson .water-evidence-tools .water-points-controls span{grid-column:1/-1;font-size:13px;line-height:1.6}
+html.pg-lesson .water-evidence-tools .field-help{font-size:13px;line-height:1.7}
+html.pg-lesson .water-conclusion-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,.8fr);gap:20px;align-items:start;clear:both}
+html.pg-lesson .water-conclusion-main .inquiry-figure img{height:auto;max-height:min(44vh,440px);object-fit:contain;width:100%}
+html.pg-lesson .water-conclusion-main .inquiry-figure{margin:6px 0 12px}
+html.pg-lesson .water-conclusion-notes .inquiry-return{padding:12px}
+html.pg-lesson .water-conclusion-notes .inquiry-return-links button{padding:8px;font-size:13px}
+html.pg-lesson .water-drawing-workspace{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:16px;align-items:start;clear:both}
+html.pg-lesson .water-lines-drawing canvas{width:min(100%,calc((100dvh - 270px)*1100/721));height:auto;max-height:none;margin:auto;object-fit:contain}
+html.pg-lesson .water-drawing-tools .draw-toolbar{display:grid;grid-template-columns:1fr;margin:0;gap:10px}
+html.pg-lesson .water-drawing-tools .btn{width:100%;font-size:14px;padding:12px 8px;min-height:44px}
+html.pg-lesson .water-drawing-tools .inference-drawing-check{margin-top:14px}
+html.pg-lesson .water-drawing-tools .inference-feedback{font-size:13px;line-height:1.6}
+@media(max-width:1100px){
+ html.pg-lesson .water-drawing-workspace{grid-template-columns:minmax(0,1fr)}
+ html.pg-lesson .water-drawing-tools .draw-toolbar{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ html.pg-lesson .water-drawing-tools .inference-drawing-check{margin-top:10px}
+ html.pg-lesson .water-drawing-tools .inference-drawing-check>.btn{width:auto}
+ html.pg-lesson .water-lines-drawing canvas{width:min(100%,calc((100dvh - 340px)*1100/721))}
+ html.pg-lesson .water-conclusion-layout{grid-template-columns:minmax(0,1.4fr) minmax(215px,1fr);gap:14px}
+}
+@media(max-width:700px){
+ html.pg-lesson #lesson-main{padding:0 8px!important}
+ html.pg-lesson .q2-plan-selects{grid-template-columns:1fr;gap:8px}
+ html.pg-lesson .q2-plan-figures{gap:8px}
+ html.pg-lesson .q2-plan-figures img{max-height:22vh}
+ html.pg-lesson .water-evidence-layout,html.pg-lesson .water-conclusion-layout{grid-template-columns:1fr;gap:10px}
+ html.pg-lesson .water-points-evidence canvas{width:100%}
+ html.pg-lesson .water-evidence-tools .water-points-controls{display:flex;flex-wrap:wrap;margin:0}
+ html.pg-lesson .water-evidence-tools .water-points-controls span{font-size:12px}
+ html.pg-lesson .water-evidence-tools .field-help{font-size:12px;margin:6px 0}
+ html.pg-lesson .water-conclusion-main .inquiry-figure img{max-height:none}
+ html.pg-lesson .water-conclusion p{font-size:14px;line-height:1.6}
+ html.pg-lesson .water-conclusion-grid{gap:12px}
+ html.pg-lesson .water-lines-drawing canvas{width:100%}
+ html.pg-lesson .water-drawing-tools .draw-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.pg-lesson .inference-backtrail{font-size:12px;padding:6px 8px}
+}
+
+/* Larger water view; compact observation records and adjacent drawing tools. */
+html.pg-lesson .water-lab-streamlined .lab-heading{padding:8px 14px;gap:10px}
+html.pg-lesson .water-lab-streamlined .lab-heading h3{margin:0;font-size:19px}
+html.pg-lesson .water-lab-streamlined .lab-heading .section-label{margin:0 0 3px}
+html.pg-lesson .water-lab-streamlined .water-frame{padding:5px}
+html.pg-lesson .water-lab-streamlined .water-3d-host{height:max(230px,calc(100dvh - 325px));max-height:none;min-height:0;aspect-ratio:auto}
+html.pg-lesson .water-lab-streamlined .water-legend{top:14px;left:16px;font-size:12px;padding:5px 8px;gap:8px}
+html.pg-lesson .water-lab-streamlined .view-hint{right:14px;bottom:14px;font-size:12px;padding:5px 8px}
+html.pg-lesson .water-lab-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;flex-wrap:wrap}
+html.pg-lesson .water-lab-footer .sim-controls{padding:0;border:0;gap:8px;order:2}
+html.pg-lesson .water-lab-footer .btn{padding:8px 18px;min-height:38px}
+html.pg-lesson .water-lab-footer .model-note{padding:0;border:0;flex:1;margin:0}
+html.pg-lesson .water-lab-footer .model-note[open]{flex-basis:100%;order:3}
+html.pg-lesson .water-record-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px;align-items:start}
+html.pg-lesson .water-record-data .inquiry-table{min-width:0;table-layout:fixed}
+html.pg-lesson .water-record-data .inquiry-table th:first-child{width:52px}
+html.pg-lesson .water-record-data .inquiry-table th,html.pg-lesson .water-record-data .inquiry-table td{padding:8px 5px}
+html.pg-lesson .water-record-data .inquiry-table select{min-width:0;padding:8px 4px}
+html.pg-lesson .water-record-inference .inquiry-fields{grid-template-columns:1fr;gap:12px;margin:0 0 12px}
+html.pg-lesson .water-record-inference .inquiry-summary{margin:0;padding:0;border:0;box-shadow:none}
+html.pg-lesson .water-record-inference .inquiry-summary p:empty{display:none;min-height:0;margin:0}
+html.pg-lesson .water-record-inference .selected-choice-text{font-size:13px;margin:3px 0 0}
+html.pg-lesson .water-record-inference label{gap:5px}
+html.pg-lesson .light-observation-simulator>p{font-size:14px;line-height:1.65;margin:0 0 10px}
+html.pg-lesson .light-observation-simulator .simulation-card{margin:0;box-shadow:none}
+html.pg-lesson .light-observation-simulator .sim-head{padding:9px 14px}
+html.pg-lesson .light-observation-simulator .sim-head h3{font-size:17px;margin:0}
+html.pg-lesson .light-observation-simulator .view-tabs{padding:5px 12px 0}
+html.pg-lesson .light-observation-simulator #double-slit-sim{display:block;width:min(100%,calc((100dvh - 390px)*1200/620));height:auto;margin:auto}
+html.pg-lesson .light-observation-simulator .sim-controls{padding:7px 12px}
+html.pg-lesson .light-observation-simulator .sim-reading div{padding:6px 12px}
+html.pg-lesson .light-observation-simulator .simulation-card details{padding:8px 12px}
+html.pg-lesson .light-observation-task .inquiry-table{min-width:0;table-layout:fixed}
+html.pg-lesson .light-observation-task .inquiry-table th:first-child{width:70px}
+html.pg-lesson .light-observation-task .inquiry-table select{min-width:0;font-size:14px}
+html.pg-lesson .light-observation-task>.inquiry-return{margin:10px 0 0}
+html.pg-lesson .light-path-response{padding:12px 14px;margin:0}
+html.pg-lesson .light-path-response>h3{margin:0 0 8px;font-size:18px}
+html.pg-lesson .light-path-response>p{margin:0 0 12px;font-size:14px;line-height:1.6}
+html.pg-lesson .light-path-workspace{display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:14px;align-items:start}
+html.pg-lesson .light-path-workspace canvas{display:block;width:min(100%,calc((100dvh - 295px)*900/620));height:auto;max-height:none;object-fit:contain;margin:auto}
+html.pg-lesson .light-path-tools .draw-toolbar{display:grid;gap:8px;margin:0}
+html.pg-lesson .light-path-tools>.btn,html.pg-lesson .light-path-tools .btn{display:block;width:100%;font-size:13px;padding:10px 7px;min-height:40px;margin:0 0 8px}
+html.pg-lesson .light-path-tools .inquiry-summary{padding:0;margin:10px 0 0;border:0;box-shadow:none}
+html.pg-lesson .light-path-tools .inference-feedback{font-size:13px;line-height:1.55;margin:6px 0}
+[data-light-pen="#2b74a5"]{color:#24638d;border-color:#2b74a5!important}
+[data-light-pen="#bd5735"]{color:#a74628;border-color:#bd5735!important}
+html.pg-lesson .light-whole-pattern{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+html.pg-lesson .light-whole-pattern .light-inference-card{padding:12px;margin:0}
+html.pg-lesson .light-whole-pattern>.inquiry-return{grid-column:1/-1;margin:0}
+html.pg-lesson .light-whole-pattern .inquiry-summary{padding:0;border:0;margin:10px 0 0;box-shadow:none}
+html.pg-lesson .light-whole-pattern .selected-choice-text{font-size:12px;line-height:1.55}
+html.pg-lesson .light-concept-overview{margin:0}
+html.pg-lesson .light-concept-overview .concept-copy{padding:16px}
+html.pg-lesson .light-concept-overview canvas{height:auto;max-height:48vh;object-fit:contain}
+html.pg-lesson .light-summary-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);gap:20px;align-items:start}
+html.pg-lesson .light-summary-visual .light-summary-sim{width:100%;height:auto;max-height:none;object-fit:contain}
+html.pg-lesson .light-summary-concepts p{font-size:15px;line-height:1.7;margin:0 0 12px}
+html.pg-lesson .inquiry-return p{font-size:14px;line-height:1.6;margin:8px 0}
+@media(max-width:1000px){
+ html.pg-lesson .water-record-layout{grid-template-columns:1fr;gap:12px}
+ html.pg-lesson .water-record-inference .inquiry-fields{grid-template-columns:1fr 1fr}
+ html.pg-lesson .water-record-inference .inquiry-fields>label:last-child{grid-column:1/-1}
+ html.pg-lesson .light-whole-pattern{grid-template-columns:1fr}
+ html.pg-lesson .light-path-workspace{grid-template-columns:minmax(0,1fr) 150px}
+}
+@media(max-width:700px){
+ html.pg-lesson .water-lab-streamlined .water-3d-host{height:min(46dvh,330px)}
+ html.pg-lesson .water-lab-streamlined .water-legend{position:static;margin:0 0 5px;font-size:10px}
+ html.pg-lesson .water-lab-streamlined .view-hint{position:static;max-width:none;margin-top:4px;color:#264f49;background:#edf5f1;border:0;font-size:11px}
+ html.pg-lesson .water-lab-footer{padding:8px}
+ html.pg-lesson .water-lab-footer .model-note{font-size:12px}
+ html.pg-lesson .water-record-inference .inquiry-fields{grid-template-columns:1fr 1fr;gap:8px}
+ html.pg-lesson .light-observation-simulator #double-slit-sim{width:100%}
+ html.pg-lesson .light-observation-simulator .sim-reading{display:none}
+ html.pg-lesson .light-path-workspace,html.pg-lesson .light-summary-layout{grid-template-columns:1fr;gap:10px}
+ html.pg-lesson .light-path-workspace canvas{width:100%}
+ html.pg-lesson .light-path-tools .draw-toolbar{grid-template-columns:1fr 1fr}
+ html.pg-lesson .light-path-tools>.btn{display:inline-block;width:auto;margin-right:6px}
+ html.pg-lesson .light-summary-concepts p{font-size:14px;line-height:1.6}
+}
+html.pg-lesson .light-wave-evidence h3{font-size:21px;margin:0 0 18px}
+html.pg-lesson .light-evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+html.pg-lesson .light-evidence-grid>section{padding:16px;background:#edf5f1;border-radius:10px}
+html.pg-lesson .light-evidence-grid h4{font-size:17px;margin:0 0 8px}
+html.pg-lesson .light-evidence-grid p{font-size:16px;line-height:1.75;margin:0}
+@media(max-width:700px){html.pg-lesson .light-evidence-grid{grid-template-columns:1fr;gap:10px}html.pg-lesson .light-evidence-grid>section{padding:12px}html.pg-lesson .light-evidence-grid p{font-size:14px;line-height:1.6}}
+html.pg-lesson .light-pq-response .inquiry-summary{padding:0;border:0;margin:10px 0;box-shadow:none}
+html.pg-lesson .inquiry-summary p:empty{display:none;min-height:0;margin:0}
+html.pg-lesson [hidden]{display:none!important}
+/* The shared pager's legacy 250px cap must not override this full-page lab. */
+html.pg-lesson #w-simulation .water-frame .water-3d-host{height:max(230px,calc(100dvh - 325px));max-height:none;min-height:0;aspect-ratio:auto}
+@media(max-width:700px){html.pg-lesson #w-simulation .water-frame .water-3d-host{height:min(46dvh,330px)}}
+@media(min-width:1600px){
+ html.pg-lesson .water-record-layout{font-size:18px}
+ html.pg-lesson .water-record-data .field-help{font-size:15px}
+ html.pg-lesson .water-record-inference .selected-choice-text{font-size:15px}
+ html.pg-lesson .light-summary-concepts p{font-size:18px;line-height:1.8}
+ html.pg-lesson .light-concept-overview .concept-copy p{font-size:17px;line-height:1.8}
+}
+/* Q6 is a native web diagram with separate, readable HTML instructions. */
+html.pg-lesson .q6-native-intro .q6-model-lead{font-size:16px;line-height:1.7;margin:10px 0 16px;max-width:78em}
+html.pg-lesson .q6-native-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:22px;align-items:start}
+html.pg-lesson .q6-native-figure{margin:0;min-width:0}
+html.pg-lesson .q6-model-tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+html.pg-lesson .q6-model-tools .btn{padding:8px 14px;min-height:38px}
+html.pg-lesson .q6-model-tools .is-active{background:#e2f1ea;border-color:#227568;box-shadow:inset 0 -3px #227568}
+html.pg-lesson .q6-native-diagram{display:block;width:100%;height:auto;border:1px solid #c5d8cf;border-radius:14px;background:#f4faf7}
+html.pg-lesson .q6-native-figure figcaption{font-size:13px;line-height:1.6;color:#50695f;margin-top:8px}
+html.pg-lesson .q6-model-reading{border-left:3px solid #b3cfc0;padding-left:16px}
+html.pg-lesson .q6-model-reading h4{font-size:17px;margin:0 0 14px}
+html.pg-lesson .q6-model-reading ol{padding-left:20px;margin:0}
+html.pg-lesson .q6-model-reading li{padding-left:3px;margin:0 0 14px;color:#224e42;font-size:15px}
+html.pg-lesson .q6-model-reading p{line-height:1.65;font-size:14px;margin:5px 0 0}
+html.pg-lesson .q6-model-reading .field-help{font-size:12px;margin-top:14px}
+html.pg-lesson .light-whole-pattern{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+html.pg-lesson .light-whole-pattern select{font-size:14px;min-height:42px}
+html.pg-lesson .light-whole-pattern .light-inference-card label{margin:10px 0}
+html.pg-lesson .light-whole-pattern .selected-choice-text{font-size:13px}
+html.pg-lesson .light-whole-pattern h4{font-size:19px}
+html.pg-lesson .inquiry-return strong,html.pg-lesson .concept-copy strong,html.pg-lesson .q6-model-lead strong{font-weight:800}
+@media(min-width:1600px){html.pg-lesson .q6-native-layout{grid-template-columns:minmax(0,1fr) 300px}html.pg-lesson .q6-model-reading p{font-size:16px}html.pg-lesson .q6-native-intro .q6-model-lead{font-size:18px}}
+@media(max-width:700px){html.pg-lesson .q6-native-layout{grid-template-columns:1fr;gap:12px}html.pg-lesson .q6-model-reading ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-left:16px}html.pg-lesson .q6-model-reading{border-left:0;padding-left:0}html.pg-lesson .q6-model-reading h4{margin-bottom:10px}html.pg-lesson .q6-model-reading li{font-size:12px;margin:0}html.pg-lesson .q6-model-reading p{font-size:12px;line-height:1.55}html.pg-lesson .q6-native-intro .q6-model-lead{font-size:14px;line-height:1.6}html.pg-lesson .light-whole-pattern{grid-template-columns:1fr;gap:12px}}
+/* Reset the former worksheet canvas sizing on the replacement SVG. */
+html.pg-lesson #huygens-canvas.q6-native-diagram{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:11/5;background:#f4faf7}
+/* Feedback is automatic. Empty former check panels reserve no space. */
+.auto-check-anchor{display:block!important;width:0!important;height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden;pointer-events:none}
+html.pg-lesson .auto-check-feedback{padding:0!important;margin:6px 0 0!important;border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important}
+html.pg-lesson .auto-check-feedback p:empty{display:none!important;min-height:0;margin:0}
+html.pg-lesson .auto-check-feedback .inference-feedback{font-size:14px;margin:4px 0;line-height:1.6}
+html.pg-lesson .auto-check-feedback .inference-feedback button{display:inline-block;width:auto;font-size:13px;min-height:36px;padding:7px 12px;margin:6px 0 0}
+/* Answer review: one coherent task with evidence, personal record, answer and reason. */
+html.pg-lesson .review-group{padding:18px 22px!important;margin:0!important;width:100%;max-width:none}
+.review-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html.pg-lesson .review-header{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 10px}
+html.pg-lesson .review-kicker{font-size:12px;color:#477163;letter-spacing:.04em;margin:0 0 4px}
+html.pg-lesson .review-header h3{font-size:22px;margin:0;line-height:1.4}
+html.pg-lesson .review-jump-label{display:block;width:210px;flex:none;font-size:11px;color:#4d6b5e}
+html.pg-lesson .review-jump-label select{display:block;width:100%;font-size:12px;min-height:34px;padding:6px;margin:4px 0 0}
+html.pg-lesson .review-takeaway{font-size:16px;background:#e7f3ec;border-left:4px solid #1c7461;margin:0 0 12px;padding:9px 12px;line-height:1.6}
+html.pg-lesson .review-open-note{font-size:12px;color:#75603c;margin:0 0 10px}
+html.pg-lesson .review-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}
+html.pg-lesson .review-main.with-drawing{grid-template-columns:1fr;gap:10px}
+html.pg-lesson .review-evidence{min-width:0}
+html.pg-lesson .with-drawing .review-evidence{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+html.pg-lesson .review-reference,html.pg-lesson .review-my-drawing{margin:0;min-width:0;background:#f5faf7;border:1px solid #cfdfd6;border-radius:10px;padding:8px}
+html.pg-lesson .review-svg{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}
+html.pg-lesson .review-main:not(.with-drawing) .review-reference:has(>.review-svg+.review-svg){display:flex;flex-direction:column}
+html.pg-lesson .review-main:not(.with-drawing) .review-reference:has(>.review-svg+.review-svg) .review-svg{max-height:185px}
+html.pg-lesson .review-photo{display:block;width:100%;height:180px;object-fit:contain;margin:0!important}
+html.pg-lesson .review-reference figcaption,html.pg-lesson .review-my-drawing figcaption{font-size:12px;font-weight:700;color:#456653;margin:0 0 5px;line-height:1.5}
+html.pg-lesson .review-my-drawing img{display:block;width:100%;height:155px;object-fit:contain;margin:0!important;max-height:none;background:white}
+html.pg-lesson .review-my-drawing p{font-size:12px;line-height:1.6;margin:6px 0 0}
+html.pg-lesson .review-drawing-answer{padding-top:6px;border-top:1px solid #cbded1}
+html.pg-lesson .review-records{min-width:0}
+html.pg-lesson .review-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:13px;margin:0 0 10px;line-height:1.6}
+html.pg-lesson .review-table caption{text-align:left;font-size:12px;color:#54705e;margin:0 0 6px}
+html.pg-lesson .review-table th,html.pg-lesson .review-table td{border-bottom:1px solid #d6e2da;padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+html.pg-lesson .review-table thead th{background:#edf4ef;font-size:12px;color:#496c59}
+html.pg-lesson .review-table th:first-child{width:24%}
+html.pg-lesson .review-table td[data-review-response]{color:#586d61}
+html.pg-lesson .review-table td:last-child{color:#153c2a;background:#f6faf6}
+html.pg-lesson .review-why{border-top:2px solid #cee0d2;padding:8px 0 0}
+html.pg-lesson .review-why h4{font-size:15px;margin:0 0 5px}
+html.pg-lesson .review-why ol{padding-left:20px;margin:0;display:grid;gap:6px}
+html.pg-lesson .review-why li{font-size:14px;line-height:1.7;margin:0;padding:0}
+html.pg-lesson .review-group footer{display:flex;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid #dbe6dd;padding-top:10px;margin-top:12px}
+html.pg-lesson .review-group footer .btn{min-height:34px;font-size:12px;padding:7px 12px}
+html.pg-lesson .review-group footer span{font-size:11px;color:#617466}
+html.pg-lesson .review-period-plots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html.pg-lesson .review-period-plots .review-svg{max-height:155px}
+html.pg-lesson .review-legend{grid-column:1/-1;font-size:11px;text-align:center;color:#486554;margin:0 0 8px}
+html.pg-lesson .review-time-table td b{display:block;margin-top:3px;color:#163f2a}
+html.pg-lesson .review-time-table th:first-child{width:9%}
+html.pg-lesson .review-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+html.pg-lesson .review-pair h4{font-size:15px;margin:0 0 6px}
+html.pg-lesson .review-pair .review-table{font-size:12px}
+html.pg-lesson .answer-review-backtrail{font-size:12px;padding:6px 10px;min-height:30px;margin:0 0 8px}
+@media(min-width:1600px){html.pg-lesson .review-header h3{font-size:26px}html.pg-lesson .review-table{font-size:16px}html.pg-lesson .review-pair .review-table{font-size:15px}html.pg-lesson .review-why li{font-size:17px}html.pg-lesson .review-svg{max-height:330px}html.pg-lesson .review-my-drawing img{height:210px}html.pg-lesson .review-period-plots .review-svg{max-height:210px}}
+@media(max-width:900px){html.pg-lesson .review-group{padding:12px!important}html.pg-lesson .review-header{gap:8px;align-items:start}html.pg-lesson .review-header h3{font-size:18px}html.pg-lesson .review-jump-label{width:145px}html.pg-lesson .review-main{grid-template-columns:1fr;gap:10px}html.pg-lesson .review-main:not(.with-drawing) .review-svg{max-height:170px}html.pg-lesson .review-main:not(.with-drawing) .review-reference:has(>.review-svg+.review-svg){flex-direction:row}html.pg-lesson .review-photo{height:140px}html.pg-lesson .review-main:not(.with-drawing) .review-reference:has(>.review-svg+.review-svg) .review-svg{width:50%;max-height:140px}}
+@media(max-width:600px){html.pg-lesson .review-header{display:block}html.pg-lesson .review-jump-label{width:100%;margin-top:6px;font-size:10px}html.pg-lesson .review-jump-label select{margin:0;min-height:28px;font-size:11px}html.pg-lesson .review-takeaway{font-size:13px;padding:6px 9px;margin-bottom:8px}html.pg-lesson .review-header h3{font-size:17px}html.pg-lesson .review-open-note{font-size:11px}html.pg-lesson .review-table,html.pg-lesson .review-pair .review-table{font-size:12px}html.pg-lesson .review-table th,html.pg-lesson .review-table td{padding:5px 6px}html.pg-lesson .review-table thead th{font-size:11px}html.pg-lesson .review-why li{font-size:12px;line-height:1.6}html.pg-lesson .review-why ol{gap:4px}html.pg-lesson .review-pair{grid-template-columns:1fr;gap:6px}html.pg-lesson .review-period-plots .review-svg{max-height:105px}html.pg-lesson .review-my-drawing img{height:100px}html.pg-lesson .review-my-drawing p{font-size:11px}html.pg-lesson .review-reference,html.pg-lesson .review-my-drawing{padding:5px}html.pg-lesson .with-drawing .review-evidence{gap:6px}html.pg-lesson .review-group footer span{display:none}html.pg-lesson .review-legend{font-size:10px}html.pg-lesson .review-time-table{font-size:11px}html.pg-lesson .review-time-table td,html.pg-lesson .review-time-table th{padding:4px 3px}}
+/* Semantic task grouping prevents orphan dropdowns, reasons and continue buttons. */
+html.pg-lesson .rope-prediction-case .step-heading{margin:0 0 10px}
+html.pg-lesson .rope-prediction-case .teacher-prompt{padding:7px 10px;margin:0 0 10px;font-size:13px}
+html.pg-lesson .rope-prediction-case .teacher-prompt h3{font-size:14px;margin:0 0 4px}
+html.pg-lesson .rope-prediction-case .teacher-prompt p{font-size:13px;margin:0;line-height:1.6}
+html.pg-lesson .rope-prediction-case .scenario-response{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin:0}
+html.pg-lesson .rope-prediction-case .prediction-scene{padding:10px}
+html.pg-lesson .rope-prediction-case .prediction-scene h3{font-size:16px;margin:0 0 6px}
+html.pg-lesson .rope-prediction-case .prediction-scene p,html.pg-lesson .rope-prediction-case .prediction-scene figcaption{font-size:12px;line-height:1.6;margin:6px 0}
+html.pg-lesson .rope-prediction-case .response-block{padding:10px}
+html.pg-lesson .rope-prediction-case .response-block h3{font-size:17px;margin:0 0 6px}
+html.pg-lesson .rope-prediction-case .response-block p{font-size:13px;margin:6px 0}
+html.pg-lesson .rope-prediction-case canvas{height:150px;width:100%;object-fit:contain}
+html.pg-lesson .rope-prediction-case .response-grid{margin:10px 0 0}
+html.pg-lesson .rope-prediction-case .response-card{padding:10px;font-size:14px}
+html.pg-lesson .rope-prediction-case textarea{min-height:50px;padding:8px}
+html.pg-lesson .rope-case-b-visuals{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+html.pg-lesson .rope-case-b-visuals svg{width:100%;height:auto}
+html.pg-lesson .rope-case-b .inquiry-fields{margin:8px 0}
+html.pg-lesson .rope-case-b .q1-submit-check{padding:0;margin:8px 0}
+html.pg-lesson .rope-case-b .q1-progress-check{font-size:12px;padding:6px;margin:5px 0}
+html.pg-lesson .rope-case-b .q1-progress-check ul{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:3px 0}
+html.pg-lesson .rope-case-b .stage-actions{margin:6px 0 0}
+html.pg-lesson .light-prediction-complete .drawing-pad{height:180px;width:100%;object-fit:contain}
+html.pg-lesson .light-prediction-complete .text-field{margin:8px 0}
+html.pg-lesson .light-prediction-complete textarea{min-height:45px;height:50px;padding:8px}
+html.pg-lesson .light-pq-intro>.inquiry-figure{margin:8px 0 0}
+html.pg-lesson .light-pq-intro svg{display:block;width:100%;height:auto;max-height:40dvh;object-fit:contain}
+html.pg-lesson .water-final-summary>.stage-actions,html.pg-lesson .light-path-drawing>.card-actions,html.pg-lesson .light-path-drawing>.stage-actions{margin:8px 0 0}
+html.pg-lesson .review-group #download-panel{border-top:1px solid #d0dfd4;border-radius:0;box-shadow:none;padding:10px 0 0;margin:10px 0 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+html.pg-lesson .review-group #download-panel h2{font-size:15px;margin:0 0 4px}
+html.pg-lesson .review-group #download-panel p{font-size:11px;margin:0}
+html.pg-lesson .review-group #download-panel .btn{font-size:11px;min-height:30px;padding:6px 10px}
+@media(max-width:700px){html.pg-lesson .rope-prediction-case .scenario-response{grid-template-columns:1fr 1fr;gap:7px}html.pg-lesson .rope-prediction-case .prediction-scene h3{font-size:13px}html.pg-lesson .rope-prediction-case .prediction-scene p,html.pg-lesson .rope-prediction-case .prediction-scene figcaption{font-size:11px}html.pg-lesson .rope-prediction-case .response-block{padding:6px}html.pg-lesson .rope-prediction-case .response-block h3{font-size:13px}html.pg-lesson .rope-prediction-case canvas{height:105px}html.pg-lesson .rope-prediction-case .teacher-prompt{font-size:11px}html.pg-lesson .rope-prediction-case .response-card{padding:6px;font-size:12px}html.pg-lesson .rope-case-b .q1-progress-check ul{font-size:10px}html.pg-lesson .light-prediction-complete .drawing-pad{height:140px}html.pg-lesson .light-pq-intro svg{max-height:29dvh}}
+
+html.pg-lesson .rope-prediction-case details.teacher-prompt{display:block;padding:7px 10px}
+html.pg-lesson .rope-prediction-case details.teacher-prompt>summary{font-size:13px;font-weight:700;cursor:pointer}
+/* Show agreement once; the original response remains available beside the reference. */
+html.pg-lesson .review-table{font-size:14px}
+html.pg-lesson .review-table th:first-child{width:22%}
+html.pg-lesson .review-table thead th:nth-child(2){width:25%}
+html.pg-lesson .review-table th,html.pg-lesson .review-table td{padding:6px 8px}
+html.pg-lesson .review-match{font-size:12px;font-weight:600;color:#247352}
+html.pg-lesson .review-original{font-size:12px;background:transparent;border:0;border-radius:0;padding:0;margin:4px 0 0}
+html.pg-lesson .review-original summary{font-size:11px;cursor:pointer;color:#526e5c}
+html.pg-lesson .review-original p{font-size:12px!important;margin:5px 0!important;line-height:1.6!important}
+html.pg-lesson .review-why li{font-size:15px}
+html.pg-lesson .with-drawing .review-records:has(>.review-table){display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+html.pg-lesson .with-drawing .review-records:has(>.review-table) .review-why{border:0;padding:0}
+html.pg-lesson .review-water-cycle{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+html.pg-lesson .review-water-cycle .review-period-plots{display:block}
+html.pg-lesson .review-water-cycle .review-period-plots .review-svg{max-height:140px}
+html.pg-lesson .review-water-cycle .review-time-table th:first-child{width:12%}
+html.pg-lesson .review-water-cycle .review-time-table thead th:nth-child(2){width:auto}
+html.pg-lesson .review-water-cycle .review-time-table{font-size:13px}
+html.pg-lesson .review-water-cycle .review-time-table th,html.pg-lesson .review-water-cycle .review-time-table td{padding:6px 4px}
+html.pg-lesson .review-water-cycle .review-why li{font-size:14px;line-height:1.6}
+@media(min-width:1600px){html.pg-lesson .review-table{font-size:17px}html.pg-lesson .review-why li{font-size:18px}html.pg-lesson .review-water-cycle .review-why li{font-size:17px}html.pg-lesson .review-water-cycle .review-period-plots .review-svg{max-height:190px}html.pg-lesson .review-water-cycle .review-time-table{font-size:16px}}
+@media(max-width:700px){html.pg-lesson .review-water-cycle{grid-template-columns:1fr;gap:8px}html.pg-lesson .review-water-cycle .review-period-plots{display:grid;grid-template-columns:1fr 1fr}html.pg-lesson .review-water-cycle .review-period-plots .review-svg{max-height:105px}html.pg-lesson .review-water-cycle .review-why{margin-bottom:8px}html.pg-lesson .review-water-cycle .review-why li{font-size:12px}html.pg-lesson .with-drawing .review-records:has(>.review-table){grid-template-columns:1fr;gap:6px}html.pg-lesson .review-table,html.pg-lesson .review-water-cycle .review-time-table{font-size:12px}html.pg-lesson .review-why li{font-size:13px}html.pg-lesson .review-match{font-size:11px}html.pg-lesson .review-original summary{font-size:10px}}
+/* Rope Q1: balanced work areas; status stays with the observation it describes. */
+html.pg-lesson .rope-prediction-case.rope-case-a .scenario-response{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start}
+html.pg-lesson .rope-case-a .prediction-scene{padding:0!important;margin:0!important;border:0;box-shadow:none;background:transparent}
+html.pg-lesson .rope-case-a .prediction-scene .response-grid{display:block;margin:12px 0 0}
+html.pg-lesson .rope-case-a .prediction-scene .response-card{display:block;padding:10px 12px;margin:0}
+html.pg-lesson .rope-case-a .prediction-scene .response-card>span{font-size:12px}
+html.pg-lesson .rope-case-a .prediction-scene .response-card>b{font-size:15px;line-height:1.6}
+html.pg-lesson .rope-prediction-case .compact-response{margin:0!important;padding:12px!important}
+html.pg-lesson .rope-prediction-case .compact-response .question-title{margin:0 0 8px;gap:8px}
+html.pg-lesson .rope-prediction-case .compact-response .question-title h3{font-size:18px;line-height:1.5;margin:0}
+html.pg-lesson .rope-prediction-case .rope-drawing-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+html.pg-lesson .rope-prediction-case .rope-drawing-toolbar p{font-size:14px;line-height:1.5;margin:0}
+html.pg-lesson .rope-prediction-case .rope-drawing-toolbar button{min-height:32px;padding:6px 10px;font-size:12px;margin:0}
+html.pg-lesson .rope-prediction-case canvas{display:block;width:100%;height:auto!important;max-height:none;aspect-ratio:900/280;object-fit:contain;margin:0!important}
+html.pg-lesson .rope-prediction-case .fallback-field{display:block;font-size:14px;line-height:1.6;margin:10px 0 0}
+html.pg-lesson .rope-prediction-case textarea{height:48px!important;min-height:48px!important;margin:5px 0 0;padding:7px 9px;font-size:15px;line-height:1.5}
+html.pg-lesson .rope-case-b>.response-block{padding:12px!important;margin:0!important}
+html.pg-lesson .rope-case-b-visuals{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;align-items:start}
+html.pg-lesson .rope-case-b-records,html.pg-lesson .rope-case-b-drawing{min-width:0}
+html.pg-lesson .rope-case-b-records>label{display:block;font-size:14px;font-weight:700;line-height:1.6;margin:8px 0 0}
+html.pg-lesson .rope-case-b-drawing>.clear-drawing{display:block;min-height:30px;padding:5px 10px;margin:0 0 7px auto;font-size:12px}
+html.pg-lesson .rope-case-b-drawing>.q1-reason-field{display:block;margin:8px 0 0;padding:0;border:0;box-shadow:none;background:transparent;font-size:14px}
+html.pg-lesson .rope-case-b-drawing>.q1-reason-field>.section-label{font-size:12px}
+html.pg-lesson .rope-case-b-drawing>.q1-reason-field>p{font-size:13px;line-height:1.6;margin:4px 0}
+html.pg-lesson .rope-case-b .q1-completion-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px 0 0!important;margin:10px 0 0!important;border:0;border-top:1px solid #cfdfd5;border-radius:0;background:transparent}
+html.pg-lesson .rope-case-b .q1-progress-check{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:0!important;margin:0!important;min-width:0}
+html.pg-lesson .rope-case-b .q1-progress-check p{font-size:12px;margin:0 5px 0 0;line-height:1.5}
+html.pg-lesson .rope-case-b .q1-check-item{display:inline-flex;width:auto;min-height:28px;padding:4px 7px;border:1px solid #cfddd4;border-radius:6px;font-size:12px;line-height:1.4;color:#7b6453;background:#faf6ef}
+html.pg-lesson .rope-case-b .q1-check-item.is-done{color:#24664e;background:#e9f3ed;border-color:#d4e5d9}
+html.pg-lesson .rope-case-b .q1-completion-footer>.stage-actions{flex:none;margin:0}
+html.pg-lesson .rope-case-b .q1-completion-footer .btn{min-height:36px;font-size:14px;padding:7px 12px}
+html.pg-lesson .rope-lab>#rope-observation-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;margin:0;border-top:1px solid #d1dfd7;font-size:12px;background:#f0f6f2}
+html.pg-lesson .rope-lab>#rope-observation-status::before{content:'觀察進度';font-size:12px;font-weight:700;margin-right:4px;color:#4f6c5e}
+html.pg-lesson .rope-lab>#rope-observation-status>span{font-size:12px;padding:4px 8px;line-height:1.4;min-height:0}
+@media(min-width:1600px){html.pg-lesson .rope-case-a .prediction-scene .response-card>b{font-size:18px}html.pg-lesson .rope-prediction-case .fallback-field,html.pg-lesson .rope-case-b-records>label,html.pg-lesson .rope-case-b-drawing>.q1-reason-field{font-size:17px}html.pg-lesson .rope-prediction-case textarea{font-size:17px;height:56px!important;min-height:56px!important}html.pg-lesson .rope-case-b .q1-progress-check p,html.pg-lesson .rope-case-b .q1-check-item{font-size:14px}}
+@media(max-width:700px){html.pg-lesson .rope-prediction-case.rope-case-a .scenario-response,html.pg-lesson .rope-case-b-visuals{gap:10px}html.pg-lesson .rope-prediction-case .compact-response{padding:7px!important}html.pg-lesson .rope-prediction-case .compact-response .question-title h3{font-size:14px}html.pg-lesson .rope-case-a .prediction-scene .response-card{padding:7px}html.pg-lesson .rope-case-a .prediction-scene .response-card>b,html.pg-lesson .rope-prediction-case .fallback-field,html.pg-lesson .rope-case-b-records>label,html.pg-lesson .rope-case-b-drawing>.q1-reason-field{font-size:12px}html.pg-lesson .rope-prediction-case textarea{font-size:13px;height:42px!important;min-height:42px!important}html.pg-lesson .rope-case-b .q1-completion-footer{flex-wrap:wrap;gap:7px}html.pg-lesson .rope-case-b .q1-progress-check{gap:4px}html.pg-lesson .rope-case-b .q1-check-item{font-size:11px;padding:3px 6px}html.pg-lesson .rope-prediction-case .rope-drawing-toolbar p{font-size:11px}html.pg-lesson .rope-prediction-case .rope-drawing-toolbar button{font-size:10px;padding:4px 6px}}
+/* Q2a: two enlarged cases above two planning choices. */
+.q2-plan-layout.q2-plan-expanded{display:block}
+.q2-plan-expanded .q2-plan-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.q2-plan-expanded .q2-plan-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+html.pg-lesson #w-q2-plan{padding:18px 20px;margin:0}
+html.pg-lesson #w-q2-plan>.inquiry-phase{font-size:14px;margin:0 0 6px}
+html.pg-lesson #w-q2-plan .question-title{margin:0}
+html.pg-lesson #w-q2-plan .question-title h3{font-size:24px;line-height:1.4}
+html.pg-lesson #w-q2-plan .q2-plan-intro{font-size:17px;line-height:1.65;margin:8px 0 12px}
+html.pg-lesson #w-q2-plan .q2-plan-figures .inquiry-figure{margin:0 0 14px;padding:10px;background:#f0f6f2;border:1px solid #d1e1d7;border-radius:10px}
+html.pg-lesson #w-q2-plan .q2-plan-figures h4{font-size:19px;line-height:1.5;margin:0 0 8px}
+html.pg-lesson #w-q2-plan .q2-plan-figures img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:6px}
+html.pg-lesson #w-q2-plan .q2-plan-figures figcaption{font-size:16px;line-height:1.6;margin:8px 0 0}
+html.pg-lesson #w-q2-plan .q2-plan-selects{grid-template-columns:repeat(2,minmax(0,1fr));margin:0;align-items:start}
+html.pg-lesson #w-q2-plan .q2-plan-selects label{display:grid;gap:8px;font-size:18px;line-height:1.6;margin:0}
+html.pg-lesson #w-q2-plan .q2-plan-selects select{display:block;width:100%;min-height:56px;font-size:18px;line-height:1.5;padding:12px 14px;margin:0}
+html.pg-lesson #w-q2-plan>.field-help{font-size:14px;line-height:1.6;margin:12px 0 0}
+@media(min-width:1600px){html.pg-lesson #w-q2-plan .question-title h3{font-size:28px}html.pg-lesson #w-q2-plan .q2-plan-intro{font-size:20px}html.pg-lesson #w-q2-plan .q2-plan-figures h4{font-size:22px}html.pg-lesson #w-q2-plan .q2-plan-figures figcaption{font-size:18px}html.pg-lesson #w-q2-plan .q2-plan-selects label,html.pg-lesson #w-q2-plan .q2-plan-selects select{font-size:21px}html.pg-lesson #w-q2-plan .q2-plan-selects select{min-height:62px}}
+@media(max-height:780px){html.pg-lesson #w-q2-plan{padding:12px 14px}html.pg-lesson #w-q2-plan .q2-plan-intro{font-size:16px;margin:5px 0 8px}html.pg-lesson #w-q2-plan .q2-plan-figures .inquiry-figure{padding:7px;margin-bottom:10px}html.pg-lesson #w-q2-plan .q2-plan-figures h4{font-size:17px;margin-bottom:5px}html.pg-lesson #w-q2-plan .q2-plan-figures img{max-height:none}html.pg-lesson #w-q2-plan .q2-plan-figures figcaption{font-size:14px;margin-top:5px}html.pg-lesson #w-q2-plan .q2-plan-selects label,html.pg-lesson #w-q2-plan .q2-plan-selects select{font-size:16px}html.pg-lesson #w-q2-plan .q2-plan-selects label{gap:5px}html.pg-lesson #w-q2-plan .q2-plan-selects select{min-height:46px;padding:9px 10px}html.pg-lesson #w-q2-plan>.field-help{font-size:13px;margin-top:8px}}
+@media(max-width:700px){.q2-plan-expanded .q2-plan-figures{gap:8px}.q2-plan-expanded .q2-plan-selects{grid-template-columns:1fr;gap:14px}html.pg-lesson #w-q2-plan{padding:12px}html.pg-lesson #w-q2-plan .question-title h3{font-size:20px}html.pg-lesson #w-q2-plan .q2-plan-intro{font-size:14px}html.pg-lesson #w-q2-plan .q2-plan-figures h4{font-size:14px}html.pg-lesson #w-q2-plan .q2-plan-figures figcaption{font-size:12px}html.pg-lesson #w-q2-plan .q2-plan-selects label,html.pg-lesson #w-q2-plan .q2-plan-selects select{font-size:16px}html.pg-lesson #w-q2-plan .q2-plan-selects select{min-height:48px}html.pg-lesson #w-q2-plan>.field-help{font-size:12px}}
+
+@media(max-width:700px){html.pg-lesson #w-q2-plan .q2-plan-selects{grid-template-columns:1fr}}
+@media(max-height:700px) and (min-width:701px){html.pg-lesson #w-q2-plan{padding:10px 12px}html.pg-lesson #w-q2-plan>.inquiry-phase{font-size:12px;margin-bottom:4px}html.pg-lesson #w-q2-plan .question-title h3{font-size:22px}html.pg-lesson #w-q2-plan .q2-plan-intro{font-size:14px;line-height:1.5;margin:5px 0 7px}html.pg-lesson #w-q2-plan .q2-plan-figures h4{font-size:16px;line-height:1.4;margin-bottom:4px}html.pg-lesson #w-q2-plan .q2-plan-figures figcaption{font-size:13px;line-height:1.5;margin-top:4px}html.pg-lesson #w-q2-plan .q2-plan-figures .inquiry-figure{padding:6px;margin-bottom:8px}html.pg-lesson #w-q2-plan>.field-help{font-size:12px;margin-top:6px}}
+
+html.pg-lesson #w-q2-plan .q2-plan-figures .inquiry-figure{padding:6px}
+html.pg-lesson #w-q2-plan .q2-plan-figures h4{margin-bottom:5px}
+html.pg-lesson #w-q2-plan .q2-plan-intro{margin:6px 0 10px}
+/* Rope simulator: use the page width for the waveform and keep controls beside it. */
+html.pg-lesson .rope-lab-large .lab-heading{padding:10px 14px;gap:10px}
+html.pg-lesson .rope-lab-large .lab-heading h3{font-size:21px;line-height:1.4;margin:0}
+html.pg-lesson .rope-lab-large .lab-heading .section-label{font-size:12px;margin:0 0 3px}
+html.pg-lesson .rope-lab-large .case-tabs{padding:5px 12px 0}
+html.pg-lesson .rope-lab-large .case-tab{min-height:36px;font-size:15px;padding:7px 12px}
+html.pg-lesson .rope-lab-large .rope-lab-workspace{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:14px;padding:12px;align-items:start;background:#f0f6f2}
+html.pg-lesson .rope-lab-large .rope-lab-workspace>.canvas-frame{padding:0;background:transparent;min-width:0}
+html.pg-lesson .rope-lab-large .rope-lab-workspace #rope-sim{display:block;width:100%;height:auto;max-width:100%;max-height:calc(100dvh - 230px);aspect-ratio:1000/560;object-fit:contain;margin:0;border-radius:10px}
+html.pg-lesson .rope-lab-large .canvas-legend{position:static;display:flex;flex-wrap:wrap;width:max-content;max-width:100%;gap:12px;font-size:14px;padding:5px 9px;margin:0 0 8px;border-radius:7px;background:#fff;backdrop-filter:none}
+html.pg-lesson .rope-lab-large .rope-lab-settings{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;align-self:stretch}
+html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;background:transparent;margin:0}
+html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls>.btn{display:block;min-height:40px;font-size:15px;padding:8px 7px;width:100%;margin:0}
+html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-column:1/-1;width:100%}
+html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group button{min-height:40px;padding:7px 2px;font-size:13px;white-space:nowrap}
+html.pg-lesson .rope-lab-large #capture-rope{grid-column:1/-1}
+html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout{display:grid;grid-template-columns:1fr;border:1px solid #cfdfd5;border-radius:8px;background:#fff;overflow:hidden}
+html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout>div{padding:9px 11px}
+html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout>div+div{border-left:0;border-top:1px solid #d9e5dd}
+html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout span{font-size:12px;line-height:1.5;margin:0 0 3px}
+html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout strong{font-family:inherit;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+html.pg-lesson .rope-lab-large .rope-lab-settings .model-note{padding:8px 10px;border:1px solid #cfdfd5;border-radius:8px;background:#fff;font-size:13px;margin:0}
+html.pg-lesson .rope-lab-large .rope-lab-settings .model-note summary{font-weight:700;cursor:pointer}
+html.pg-lesson .rope-lab-large .rope-lab-settings .model-note p{font-size:14px;line-height:1.7;margin:8px 0 0}
+html.pg-lesson .rope-lab-large .rope-lab-settings .model-note[open]{position:absolute;right:0;bottom:0;width:min(320px,calc(100vw - 32px));z-index:5;box-shadow:0 8px 26px #173c3224}
+html.pg-lesson .rope-lab-large>#rope-observation-status{padding:7px 12px;gap:6px}
+@media(min-width:1600px){html.pg-lesson .rope-lab-large .rope-lab-workspace{grid-template-columns:minmax(0,1fr) 285px;gap:18px;padding:14px}html.pg-lesson .rope-lab-large .canvas-legend{font-size:17px}html.pg-lesson .rope-lab-large .lab-heading h3{font-size:25px}html.pg-lesson .rope-lab-large .case-tab{font-size:19px}html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls>.btn{font-size:18px;min-height:46px}html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group button{font-size:16px;min-height:44px}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout strong{font-size:19px}html.pg-lesson .rope-lab-large .rope-lab-settings .model-note{font-size:16px}}
+@media(max-width:1000px){html.pg-lesson .rope-lab-large .rope-lab-workspace{grid-template-columns:minmax(0,1fr) 190px;gap:10px;padding:10px}html.pg-lesson .rope-lab-large .rope-lab-settings{gap:8px}html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls{gap:6px}html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls>.btn{font-size:14px;min-height:36px;padding:6px}html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group button{font-size:12px;min-height:36px}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout>div{padding:7px 9px}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout strong{font-size:14px}}
+@media(max-height:700px) and (min-width:701px){html.pg-lesson .rope-lab-large .lab-heading{padding:7px 12px}html.pg-lesson .rope-lab-large .lab-heading h3{font-size:18px}html.pg-lesson .rope-lab-large .case-tab{min-height:32px;padding:5px 10px;font-size:14px}html.pg-lesson .rope-lab-large .rope-lab-workspace{padding:8px;gap:10px}html.pg-lesson .rope-lab-large .canvas-legend{font-size:12px;padding:4px 7px;margin-bottom:5px}html.pg-lesson .rope-lab-large .rope-lab-settings{gap:7px}html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls>.btn,html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group button{min-height:34px;padding:6px 3px}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout>div{padding:6px 8px}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout strong{font-size:14px}html.pg-lesson .rope-lab-large>#rope-observation-status{padding:6px 10px}}
+@media(max-width:700px){html.pg-lesson .rope-lab-large .lab-heading h3{font-size:18px}html.pg-lesson .rope-lab-large .lab-heading .model-tag{display:none}html.pg-lesson .rope-lab-large .case-tab{font-size:12px;padding:6px 8px;min-height:32px}html.pg-lesson .rope-lab-large .rope-lab-workspace{grid-template-columns:1fr;gap:9px;padding:8px}html.pg-lesson .rope-lab-large .rope-lab-workspace #rope-sim{max-height:none;width:100%}html.pg-lesson .rope-lab-large .canvas-legend{font-size:11px;padding:4px 6px;margin-bottom:5px;gap:8px}html.pg-lesson .rope-lab-large .rope-lab-settings{display:grid;grid-template-columns:1fr;gap:7px}html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls{display:flex;flex-wrap:wrap;gap:5px}html.pg-lesson .rope-lab-large .rope-lab-settings .sim-controls>.btn{font-size:12px;width:auto;min-height:32px;padding:5px 7px}html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group{width:auto;flex:1;min-width:154px}html.pg-lesson .rope-lab-large .rope-lab-settings .moment-group button{font-size:11px;min-height:32px}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout{grid-template-columns:1fr 1fr}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout>div+div{border-top:0;border-left:1px solid #d9e5dd}html.pg-lesson .rope-lab-large .rope-lab-settings .probe-readout strong{font-size:13px}html.pg-lesson .rope-lab-large .rope-lab-settings .model-note{font-size:12px;padding:6px 8px}html.pg-lesson .rope-lab-large .rope-lab-settings .model-note[open]{width:100%}html.pg-lesson .rope-lab-large>#rope-observation-status>span{font-size:10px;padding:3px 6px}}

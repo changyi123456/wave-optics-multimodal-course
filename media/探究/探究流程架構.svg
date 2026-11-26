@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1650" viewBox="0 0 1600 1650">
+<title>探究流程架構 臺灣教案用語版</title>
+<desc>依Pedaste等人2015年圖3改繪，保留五主階段、七次階段及原圖的分支、回返與貫穿各階段的討論關係；中文名稱依108自然科學課綱及教案用語改寫。各名稱與同份Word整合表一致。</desc>
+<rect width="1600" height="1650" fill="white"/>
+<text x="40" y="55" text-anchor="start" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="43" font-weight="600" fill="#000000">探究流程架構 臺灣教案用語版</text>
+<text x="40" y="112" text-anchor="start" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="27" font-weight="400" fill="#000000">保留文獻圖3的階段關係，依108課綱與教案用語改寫名稱</text>
+<rect x="30" y="175" width="1210" height="220" rx="0" fill="#E1ECF8" stroke="none" stroke-width="2"/>
+<rect x="30" y="175" width="160" height="220" rx="0" fill="#A8C8E9" stroke="none" stroke-width="2"/>
+<text x="110" y="263.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="28" font-weight="600" fill="#18334A"><tspan x="110" y="248.0">觀察現象</tspan><tspan x="110" y="288.0">與察覺問題</tspan></text>
+<text x="110" y="333.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="18" font-weight="400" fill="#18334A">Orientation</text>
+<rect x="30" y="407" width="1210" height="280" rx="0" fill="#EDF2E1" stroke="none" stroke-width="2"/>
+<rect x="30" y="407" width="160" height="280" rx="0" fill="#CBDDA9" stroke="none" stroke-width="2"/>
+<text x="110" y="525.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="28" font-weight="600" fill="#18334A"><tspan x="110" y="510.0">形成問題</tspan><tspan x="110" y="550.0">與假說</tspan></text>
+<text x="110" y="595.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="18" font-weight="400" fill="#18334A">Conceptualization</text>
+<rect x="30" y="699" width="1210" height="520" rx="0" fill="#ECE7F1" stroke="none" stroke-width="2"/>
+<rect x="30" y="699" width="160" height="520" rx="0" fill="#D0C1DF" stroke="none" stroke-width="2"/>
+<text x="110" y="937.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="28" font-weight="600" fill="#18334A"><tspan x="110" y="922.0">規劃與執行</tspan><tspan x="110" y="962.0">探究</tspan></text>
+<text x="110" y="1007.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="18" font-weight="400" fill="#18334A">Investigation</text>
+<rect x="30" y="1231" width="1210" height="210" rx="0" fill="#E3F2F5" stroke="none" stroke-width="2"/>
+<rect x="30" y="1231" width="160" height="210" rx="0" fill="#B2DDE6" stroke="none" stroke-width="2"/>
+<text x="110" y="1314.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="28" font-weight="600" fill="#18334A"><tspan x="110" y="1299.0">依據證據</tspan><tspan x="110" y="1339.0">提出結論</tspan></text>
+<text x="110" y="1384.0" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="18" font-weight="400" fill="#18334A">Conclusion</text>
+<rect x="1320" y="175" width="250" height="1266" rx="0" fill="#FFF0DF" stroke="none" stroke-width="2"/>
+<rect x="1320" y="175" width="250" height="93" rx="0" fill="#EFA85E" stroke="none" stroke-width="2"/>
+<text x="1445" y="210" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="27" font-weight="600" fill="#18334A">表達、討論與省思</text>
+<text x="1445" y="246" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="24" font-weight="400" fill="#18334A">Discussion</text>
+<polyline points="790,355 520,463" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="520.00,463.00 529.13,452.39 533.93,464.39" fill="#28537A"/>
+<polyline points="790,355 990,463" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="990.00,463.00 976.00,462.79 982.15,451.41" fill="#28537A"/>
+<polyline points="690,533 820,533" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="820.00,533.00 807.58,539.46 807.58,526.54" fill="#28537A"/>
+<polyline points="520,603 520,765" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="520.00,765.00 513.54,752.58 526.46,752.58" fill="#28537A"/>
+<polyline points="990,603 990,765" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="990.00,765.00 983.54,752.58 996.46,752.58" fill="#28537A"/>
+<polyline points="520,900 650,1043" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="650.00,1043.00 636.86,1038.16 646.43,1029.46" fill="#28537A"/>
+<polygon points="520.00,900.00 533.14,904.84 523.57,913.54" fill="#28537A"/>
+<polyline points="990,900 930,1043" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="930.00,1043.00 928.84,1029.05 940.77,1034.05" fill="#28537A"/>
+<polygon points="990.00,900.00 991.16,913.95 979.23,908.95" fill="#28537A"/>
+<polyline points="790,1183 790,1270" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="790.00,1270.00 783.54,1257.58 796.46,1257.58" fill="#28537A"/>
+<polygon points="790.00,1183.00 796.46,1195.42 783.54,1195.42" fill="#28537A"/>
+<polyline points="350,825 315,825 315,533 350,533" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="350.00,533.00 337.58,539.46 337.58,526.54" fill="#28537A"/>
+<polyline points="1160,825 1195,825 1195,533 1160,533" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1160.00,533.00 1172.42,526.54 1172.42,539.46" fill="#28537A"/>
+<polyline points="590,1337 255,1337 255,533 350,533" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="350.00,533.00 337.58,539.46 337.58,526.54" fill="#28537A"/>
+<polyline points="990,1337 1265,1337 1265,533 1160,533" fill="none" stroke="#28537A" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1160.00,533.00 1172.42,526.54 1172.42,539.46" fill="#28537A"/>
+<rect x="590" y="215" width="400" height="140" rx="16" fill="#7FA9D5" stroke="#3B6490" stroke-width="3"/>
+<text x="790.0" y="247" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">觀察現象與察覺問題</text>
+<text x="790.0" y="287" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="26" font-weight="400" fill="#18334A">Orientation</text>
+<rect x="350" y="463" width="340" height="140" rx="16" fill="#C2D68F" stroke="#6F873C" stroke-width="3"/>
+<text x="520.0" y="495" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">形成或訂定問題</text>
+<text x="520.0" y="535" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="26" font-weight="400" fill="#18334A">Questioning</text>
+<rect x="820" y="463" width="340" height="140" rx="16" fill="#C2D68F" stroke="#6F873C" stroke-width="3"/>
+<text x="990.0" y="495" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="31" font-weight="600" fill="#18334A"><tspan x="990.0" y="490">提出可驗證的觀點</tspan><tspan x="990.0" y="528">——假說</tspan></text>
+<text x="990.0" y="573" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="22" font-weight="400" fill="#18334A">Hypothesis Generation</text>
+<rect x="350" y="765" width="340" height="135" rx="16" fill="#D3C3E0" stroke="#7C6294" stroke-width="3"/>
+<text x="520.0" y="797" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">有計畫的觀察與探索</text>
+<text x="520.0" y="837" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="26" font-weight="400" fill="#18334A">Exploration</text>
+<rect x="820" y="765" width="340" height="135" rx="16" fill="#D3C3E0" stroke="#7C6294" stroke-width="3"/>
+<text x="990.0" y="797" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">設計與執行實驗</text>
+<text x="990.0" y="837" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="26" font-weight="400" fill="#18334A">Experimentation</text>
+<rect x="590" y="1043" width="400" height="140" rx="16" fill="#D3C3E0" stroke="#7C6294" stroke-width="3"/>
+<text x="790.0" y="1075" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">分析資料與形成解釋</text>
+<text x="790.0" y="1115" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="26" font-weight="400" fill="#18334A">Data Interpretation</text>
+<rect x="590" y="1270" width="400" height="135" rx="16" fill="#8FC8D6" stroke="#3C8192" stroke-width="3"/>
+<text x="790.0" y="1302" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">依據證據提出結論</text>
+<text x="790.0" y="1342" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="26" font-weight="400" fill="#18334A">Conclusion</text>
+<rect x="1340" y="650" width="210" height="150" rx="16" fill="#F8C48A" stroke="#B87530" stroke-width="3"/>
+<text x="1445.0" y="682" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">表達與溝通</text>
+<text x="1445.0" y="722" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="23" font-weight="400" fill="#18334A">Communication</text>
+<rect x="1340" y="930" width="210" height="150" rx="16" fill="#F8C48A" stroke="#B87530" stroke-width="3"/>
+<text x="1445.0" y="962" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="33" font-weight="600" fill="#18334A">評價與省思</text>
+<text x="1445.0" y="1002" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="23" font-weight="400" fill="#18334A">Reflection</text>
+<polyline points="1252,290 1308,290" fill="none" stroke="#B87530" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1308.00,290.00 1295.58,296.46 1295.58,283.54" fill="#B87530"/>
+<polygon points="1252.00,290.00 1264.42,283.54 1264.42,296.46" fill="#B87530"/>
+<polyline points="1252,550 1308,550" fill="none" stroke="#B87530" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1308.00,550.00 1295.58,556.46 1295.58,543.54" fill="#B87530"/>
+<polygon points="1252.00,550.00 1264.42,543.54 1264.42,556.46" fill="#B87530"/>
+<polyline points="1252,1050 1308,1050" fill="none" stroke="#B87530" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1308.00,1050.00 1295.58,1056.46 1295.58,1043.54" fill="#B87530"/>
+<polygon points="1252.00,1050.00 1264.42,1043.54 1264.42,1056.46" fill="#B87530"/>
+<polyline points="1252,1340 1308,1340" fill="none" stroke="#B87530" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="1308.00,1340.00 1295.58,1346.46 1295.58,1333.54" fill="#B87530"/>
+<polygon points="1252.00,1340.00 1264.42,1333.54 1264.42,1346.46" fill="#B87530"/>
+<text x="40" y="1505" text-anchor="start" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="23" font-weight="400" fill="#18334A">箭頭呈現可選路徑與回返；不要求所有活動完成每一分支。</text>
+<text x="40" y="1552" text-anchor="start" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="23" font-weight="400" fill="#18334A">表達與溝通、評價與省思，可在各階段及活動後進行。</text>
+<text x="40" y="1602" text-anchor="start" dominant-baseline="central" font-family="Hiragino Sans GB,Arial Unicode MS,sans-serif" font-size="22" font-weight="400" fill="#18334A">依Pedaste et al. (2015), Fig. 3, p. 56改繪；名稱為課綱用語轉寫。</text>
+</svg>
