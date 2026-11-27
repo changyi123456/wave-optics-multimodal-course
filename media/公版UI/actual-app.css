@@ -120,3 +120,10 @@ svg.lucide, i[data-lucide] { width: 20px; height: 20px; }
 .foot-btn{text-decoration:none}.scrim{padding:0;border:0}.ai-welcome ol{padding-left:22px;font-size:13.5px;line-height:1.9}.ai-welcome li{margin:12px 0}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
 .sidebar{grid-column:1;grid-row:1}.main{grid-column:2;grid-row:1}.ai-panel{grid-column:3;grid-row:1}
+
+/* The textbook follows the supplied forest reader; course activities retain their shell. */
+.shell[data-resource="book"] .topbar{background:#fffefa;color:#19322e;border-bottom:1px solid #d3cebf;min-height:58px}
+.shell[data-resource="book"] .topbar .icon-btn{color:#19322e}
+.shell[data-resource="book"] .topbar .crumb{color:#586a62}
+.shell[data-resource="book"] .topbar .icon-btn:hover{background:#eee8d9}
+.shell[data-resource="book"] .content{background:#f7f3e9}

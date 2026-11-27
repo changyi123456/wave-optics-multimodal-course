@@ -49,13 +49,14 @@
     }
     if (currentPage === 6) screenSim?.draw();
     document.title = `${pageNames[currentPage]}｜干涉與繞射`;
+    document.dispatchEvent(new CustomEvent("book-source-changed", { detail: { index: currentPage } }));
   }
 
   previousButton.addEventListener("click", () => showPage(currentPage - 1));
   nextButton.addEventListener("click", () => showPage(currentPage + 1));
   pageButtons.forEach((button) => button.addEventListener("click", () => showPage(Number(button.dataset.pageGo))));
   document.addEventListener("keydown", (event) => {
-    if (["INPUT", "BUTTON", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+    if (window.ForestBookReader || ["INPUT", "BUTTON", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
     if (event.key === "ArrowRight" || event.key === "PageDown") showPage(currentPage + 1);
     if (event.key === "ArrowLeft" || event.key === "PageUp") showPage(currentPage - 1);
   });
@@ -231,5 +232,6 @@ class HuygensCanvas{constructor(canvas){this.canvas=canvas;this.c=canvas.getCont
         window.setTimeout(()=>{button.textContent=original;if(status)status.textContent=''},2200)
       }
       document.querySelectorAll('[data-copy-prompt]').forEach(button=>button.addEventListener('click',()=>copyAiPrompt(button)));
+window.BookController = { showPage, get index() { return currentPage; } };
 showPage(0);
 })();

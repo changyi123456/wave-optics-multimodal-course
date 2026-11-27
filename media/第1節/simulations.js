@@ -171,7 +171,7 @@
       ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x0 + 18, baseline); ctx.lineTo(x0 + width - 18, baseline);
       ctx.strokeStyle = "#9eb8b0"; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.fillStyle = "#47645f"; ctx.font = "700 16px system-ui"; ctx.fillText(label, x0 + 18, y0 + 27);
+      ctx.fillStyle = "#47645f"; ctx.font = "700 22px system-ui"; ctx.textAlign = "left"; ctx.fillText(label, x0 + 18, y0 + 27);
       ctx.restore();
     }
 
