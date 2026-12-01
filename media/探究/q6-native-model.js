@@ -7,7 +7,7 @@
    this.svg=svg;this.sourceX=300;this.sourceYs=[170,330];this.screenX=870;this.centerY=250;this.wavelength=64;
    let lo=this.centerY,hi=450;for(let i=0;i<50;i++){const mid=(lo+hi)/2;if(this.delta(mid)<this.wavelength/2)lo=mid;else hi=mid;}this.darkY=(lo+hi)/2;
    this.buttons=[...document.querySelectorAll('[data-q6-position]')];this.buttons.forEach(b=>b.addEventListener('click',()=>this.select(b.dataset.q6Position)));
-   this.draw();this.select('center');
+   this.draw();this.select('center');window.LightQ6Model=this;
   }
   node(tag,attributes={},text,parent=this.svg){const el=document.createElementNS(NS,tag);for(const [key,value]of Object.entries(attributes))el.setAttribute(key,String(value));if(text!=null)el.textContent=text;parent.append(el);return el;}
   delta(y){return Math.abs(Math.hypot(this.screenX-this.sourceX,y-this.sourceYs[0])-Math.hypot(this.screenX-this.sourceX,y-this.sourceYs[1]));}
@@ -26,12 +26,21 @@
    this.paths=this.node('g',{'data-native-paths':''});
    for(let i=0;i<2;i++){const sy=this.sourceYs[i];this.node('circle',{cx:300,cy:sy,r:7,fill:'#e37350',stroke:'#fff','stroke-width':2});this.node('text',{x:255,y:sy+5,'text-anchor':'end',fill:'#183b38','font-size':20,'font-weight':800},i?'S₂':'S₁');}
    for(const [name,y]of [['中央亮紋',this.centerY],['相鄰暗紋',this.darkY]]){
-    this.node('line',{x1:this.screenX,y1:y,x2:935,y2:y,stroke:'#728b80','stroke-width':1.5});this.node('circle',{cx:this.screenX,cy:y,r:6,fill:name==='中央亮紋'?'#edb55b':'#36564d',stroke:'#fff','stroke-width':2});this.node('text',{x:945,y:y+6,fill:'#183b38','font-size':20,'font-weight':800},name);
+    this.node('line',{x1:this.screenX,y1:y,x2:935,y2:y,stroke:'#728b80','stroke-width':1.5});this.node('circle',{cx:this.screenX,cy:y,r:6,fill:name==='中央亮紋'?'#edb55b':'#36564d',stroke:'#fff','stroke-width':2});this.node('text',{x:945,y:y+6,fill:'#183b38','font-size':20,'font-weight':800},name+(name==='中央亮紋'?'B':'D'));
    }
    for(const [text,x]of [['單色入射光',145],['雙狹縫／兩個次波源',300],['屏幕',900]])this.node('text',{x,y:487,'text-anchor':'middle',fill:'#3b6157','font-size':18,'font-weight':700},text);
   }
   select(position){
-   const center=position==='center',y=center?this.centerY:this.darkY,color=center?'#2b74a5':'#bd5735';this.paths.replaceChildren();
+   this.paths.replaceChildren();const output=document.querySelector('#q6-symmetry-readout');if(output)output.hidden=position!=='symmetry';
+   if(position==='symmetry'){
+    const points=[{name:'P',y:this.centerY-150,color:'#2b74a5'},{name:'P′',y:this.centerY+150,color:'#9a4a7d'}];
+    const readings=[];
+    for(const p of points){for(const sy of this.sourceYs)this.node('line',{x1:this.sourceX,y1:sy,x2:this.screenX,y2:p.y,stroke:p.color,'stroke-width':3,'stroke-linecap':'round'},null,this.paths);this.node('circle',{cx:this.screenX,cy:p.y,r:9,fill:'#fff',stroke:p.color,'stroke-width':3},null,this.paths);this.node('text',{x:945,y:p.y+7,fill:p.color,'font-size':24,'font-weight':800},p.name,this.paths);readings.push({name:p.name,y:p.y,r1:Math.hypot(this.screenX-this.sourceX,p.y-this.sourceYs[0])/this.wavelength,r2:Math.hypot(this.screenX-this.sourceX,p.y-this.sourceYs[1])/this.wavelength,delta:this.delta(p.y)/this.wavelength});}
+    this.svg.dataset.selectedPosition='symmetry';this.svg.dataset.symmetricPaths=JSON.stringify(readings);
+    if(output)output.innerHTML=readings.map(p=>p.name+'：<math><mfrac><msub><mi>r</mi><mn>1</mn></msub><mi>λ</mi></mfrac><mo>=</mo><mn>'+p.r1.toFixed(3)+'</mn><mo>，</mo><mfrac><msub><mi>r</mi><mn>2</mn></msub><mi>λ</mi></mfrac><mo>=</mo><mn>'+p.r2.toFixed(3)+'</mn></math>').join('<br>');
+    this.buttons.forEach(b=>{const on=b.dataset.q6Position===position;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});return;
+   }
+   const center=position==='center',y=center?this.centerY:this.darkY,color=center?'#2b74a5':'#bd5735';
    for(const sy of this.sourceYs)this.node('line',{x1:this.sourceX,y1:sy,x2:this.screenX,y2:y,stroke:color,'stroke-width':3,'stroke-linecap':'round'},null,this.paths);
    this.node('circle',{cx:this.screenX,cy:y,r:11,fill:'none',stroke:color,'stroke-width':3},null,this.paths);
    this.svg.dataset.selectedPosition=center?'center':'dark';this.svg.dataset.pathDifference=this.delta(y).toFixed(6);this.svg.dataset.modelWavelength=this.wavelength;

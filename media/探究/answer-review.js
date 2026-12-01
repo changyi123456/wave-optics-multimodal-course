@@ -53,15 +53,349 @@ function fringes(){let body='<rect x="10" y="10" width="620" height="220" fill="
 const legend='<p class="review-legend">藍實線：波1　棕虛線：波2　深色短虛線：合成</p>';
 const rows=(...r)=>r;
 const GROUPS=light?[
- {id:'prediction',title:'Q1｜回看屏幕圖樣的預測',take:'預測先保留，觀察後再比較；不以起初是否答對評分。',target:'#prediction-pad',graphic:fringes(),draw:['L2_Q01_PATTERN_DRAW','L2_Q01_PATTERN_DRAW_ALT'],rows:rows(['L2_Q01_PATTERN_CHOICE','原先預測'],['L2_Q01_REASON','預測理由']),why:['單色光通過雙狹縫，屏幕上可見多條明暗相間的干涉條紋。','這些條紋是兩列光波疊加的結果；不能只把狹縫的形狀投影到屏幕。'],open:true},
- {id:'screen',title:'Q2｜把實際觀察與模型分清楚',take:'實拍記錄現象；次波模型用來解釋現象。',target:'#l-q2',photo:'../../media/第2節/真實實驗照片/雙狹縫干涉_紅光實拍_裁切_Patrick_Edwin_Moran_CC-BY-SA-3.0.jpg',credit:'屏幕實拍：Patrick Edwin Moran，CC BY-SA 3.0。只作定性比較。',draw:['L2_Q02_OBSERVATION_DRAW','L2_Q02_OBSERVATION_DRAW_ALT'],rows:rows(['L2_Q02_SOURCE','觀察資料來源'],['L2_Q02_FEATURES','屏幕圖樣特徵']),why:['面向屏幕記錄明暗條紋、中央亮紋及兩側近似對稱。','圓弧是波面，不是屏幕上看到的條紋；照片未提供的尺度不能作為量測資料。']},
- {id:'recall',title:'Q4a｜先回想一維波疊加',take:'位移同向相加；等大反向時相消。',target:'.light-recall',rows:rows(['L_Q4_RECALL_SAME','同相'],['L_Q4_RECALL_OPPOSITE','等振幅反相']),why:['一維波比較位移；光波比較電場，不能把電場當成介質位移。','同一瞬間合成量為0，不能直接判斷振幅為0；須看完整週期。']},
- {id:'period',title:'Q4｜用完整週期判斷亮紋與暗紋',take:'光強取決於合成電場的振幅，不能只看某一瞬間電場是否為0。',target:'#light-wave-comparison',graphic:'<img src="../../media/探究/light-wave-comparison.png" alt="一維波與光的實際現象對照" style="width:100%">',rows:rows(['L_Q5_P_REL','A：振動關係'],['L_Q5_P_CHECK','A：觀察後核對'],['L_Q5_Q_REL','B：振動關係'],['L_Q5_Q_CHECK','B：觀察後核對']),why:['A：兩列電場振動情形相同，合成振幅為2，發生建設性干涉，形成亮紋。','B：兩列電場始終等大反向，合成振幅為0，發生完全破壞性干涉，形成暗紋。','光強與合成電場振幅的平方成正比；P通過電場為0的瞬間，仍是亮紋。']},
- {id:'plan',title:'Q3／Q5a｜從初步解釋到觀察計畫',take:'保持裝置不變，比較亮紋、暗紋及不同時刻。',target:'#l-q5',graphic:lightPaths(),rows:rows(['L_Q3_INITIAL','初步解釋'],['L_Q4_PLAN','比較計畫']),why:['同一列單色光照射兩狹縫，可把兩狹縫視為相干次波源。','追蹤同一位置，分辨波面傳播與亮暗條紋的位置是否改變。'],open:true},
- {id:'wavepath',title:'Q5c｜由兩路與波程差判斷亮暗',take:'同介質、起始同相時：整數倍波長為亮，半波長奇數倍為暗；完全相消另須等振幅。',target:'#double-slit-sim',graphic:lightPaths(),rows:rows(['L_Q5_DELTA_0','0個波長'],['L_Q5_DELTA_1','半個波長'],['L_Q5_DELTA_2','一個波長'],['L_Q5_DELTA_3','一個半波長']),why:['兩路不等長仍可能同相：差一個波長時再次增強，形成亮紋。','相鄰暗紋處仍有兩列光波到達，等振幅反相才完全相消。']},
- {id:'paths',title:'Q5b｜亮紋與暗紋都收到兩列光波',take:'暗紋來自破壞性干涉，不能解釋成沒有光波到達。',target:'#double-slit-sim',graphic:lightPaths(),rows:rows(['L_Q4_B_PATH','中央亮紋：光波能否到達'],['L_Q4_D_PATH','相鄰暗紋：光波能否到達'],['L_Q4_B_TIME','中央亮紋：換時刻後'],['L_Q4_D_TIME','相鄰暗紋：換時刻後']),why:['兩條狹縫發出的光波，都能到達中央亮紋與相鄰暗紋。','固定相干波源及裝置時，波面持續傳播，干涉條紋的位置保持不變。']},
- {id:'drawing',title:'Q5d｜用四條光路比較兩列光波',take:'光路用直線連接；圓弧表示波面。',target:'#draw-light-paths',graphic:lightPaths(),draw:['L_Q4_PATH_DRAW'],rows:[],why:['藍色：由S₁、S₂各連到中央亮紋；棕色：由S₁、S₂各連到相鄰暗紋。','中央兩條光路等長；相鄰暗紋的波程差為半個波長。波峰與波谷相遇，等振幅時完全相消。']},
- {id:'whole',title:'Q6｜把光路、干涉與屏幕現象連起來',take:'中央等距而增強；離開中央，波程差改變，亮暗交替。',target:'#huygens-canvas',whole:true,rows:rows(['L_Q6_CENTER_MODEL','中央：光路與疊加'],['L_Q6_CENTER_TYPE','中央：干涉種類'],['L_Q6_CENTER_EVIDENCE','中央：觀察證據'],['L_Q6_ALTERNATE_MODEL','兩側：光路與疊加'],['L_Q6_ALTERNATE_TYPE','兩側：干涉種類'],['L_Q6_ALTERNATE_EVIDENCE','兩側：觀察證據']),why:['中央到兩狹縫等距，波程差為0，兩列光波相互增強，形成中央亮紋。','向外移動時，波程差改變：建設性干涉形成亮紋；等振幅時的完全破壞性干涉形成暗紋。']}
+ {
+  "id": "prediction",
+  "title": "Q1｜回看屏幕圖樣的預測",
+  "take": "保留預測與理由，再與實拍比較。起初預測不同不影響觀察。",
+  "target": "#prediction-pad",
+  "draw": [
+   "L2_Q01_PATTERN_DRAW",
+   "L2_Q01_PATTERN_DRAW_ALT"
+  ],
+  "rows": [
+   [
+    "L2_Q01_PATTERN_CHOICE",
+    "原先預測"
+   ],
+   [
+    "L2_Q01_REASON",
+    "預測理由"
+   ]
+  ],
+  "why": [
+   "同一束單色光通過雙狹縫，屏幕可見多條明暗相間的干涉條紋。",
+   "先前的預測可保留，用觀察指出需要修正的想法。"
+  ],
+  "open": true
+ },
+ {
+  "id": "screen",
+  "title": "Q2｜實拍觀察與模型比較",
+  "take": "照片記錄實際現象；模型用來解釋，兩者尺度不能直接混用。",
+  "target": "#l-q2",
+  "photo": "../../media/第2節/真實實驗照片/雙狹縫干涉_紅光實拍_裁切_Patrick_Edwin_Moran_CC-BY-SA-3.0.jpg",
+  "credit": "Patrick Edwin Moran，CC BY-SA 3.0；定性比較。",
+  "draw": [
+   "L2_Q02_OBSERVATION_DRAW",
+   "L2_Q02_OBSERVATION_DRAW_ALT"
+  ],
+  "rows": [
+   [
+    "L2_Q02_SOURCE",
+    "觀察資料來源"
+   ],
+   [
+    "L2_Q02_FEATURES",
+    "兩項特徵"
+   ],
+   [
+    "L_Q2_PHOTO_NAME",
+    "照片來源／名稱"
+   ],
+   [
+    "L_Q2_COMPARE",
+    "與模擬比較"
+   ]
+  ],
+  "why": [
+   "可記錄中央亮紋、明暗相間及兩側近似對稱等兩項可見特徵。",
+   "照片可能呈現繞射包絡及器材差異；圓弧是波面，不是屏幕條紋。"
+  ],
+  "open": true
+ },
+ {
+  "id": "initial",
+  "title": "Q3｜保留初步解釋",
+  "take": "先用水波干涉經驗提出可能原因，再依課堂證據補充。",
+  "target": "#l-q3",
+  "rows": [
+   [
+    "L_Q3_INITIAL",
+    "原先解釋"
+   ],
+   [
+    "L_Q3_SUPPLEMENT",
+    "觀察Q4後補充"
+   ]
+  ],
+  "why": [
+   "可提出兩列光波疊加的初步解釋，之後用Q4至Q6檢查。",
+   "開放式解釋由教師依理由與證據判讀，不由字詞是否相同評分。"
+  ],
+  "open": true
+ },
+ {
+  "id": "comparison",
+  "title": "Q4｜一維波疊加與光的實際亮暗",
+  "take": "同相相互增強；等振幅反相完全相消。",
+  "target": "#light-wave-comparison",
+  "graphic": "<img src=\"../../media/探究/light-wave-comparison.png\" alt=\"一維波與光的實際現象對照\" style=\"width:100%\">",
+  "rows": [
+   [
+    "L_Q4_RECALL_SAME",
+    "A：一維波合成振幅"
+   ],
+   [
+    "L_Q5_P_CHECK",
+    "A：光的現象與說明"
+   ],
+   [
+    "L_Q4_RECALL_OPPOSITE",
+    "B：一維波合成振幅"
+   ],
+   [
+    "L_Q5_Q_CHECK",
+    "B：光的現象與說明"
+   ]
+  ],
+  "why": [
+   "每列相對振幅1：同相時合成振幅2，對應光的建設性干涉與亮紋。",
+   "等振幅反相時合成振幅0，對應光的完全破壞性干涉與理想暗紋。",
+   "一維波比較位移，光波疊加的是電場；光強與合成電場振幅的平方成正比，不能只由單一瞬間電場為0判暗紋。"
+  ]
+ },
+ {
+  "id": "plan",
+  "title": "Q5a｜自己的比較計畫",
+  "take": "先決定比較位置、記錄資料及理由。",
+  "target": "#l-q5",
+  "rows": [
+   [
+    "L_Q4_PLAN",
+    "比較的位置或條件"
+   ],
+   [
+    "L_Q5_PLAN_DATA",
+    "資料與理由"
+   ]
+  ],
+  "why": [
+   "可固定裝置，比較波程差0、半個、一個及一個半波長。",
+   "記錄點選前預測、兩路長度、干涉類型及實際亮暗，將推測與證據分開。"
+  ],
+  "open": true
+ },
+ {
+  "id": "wavepath",
+  "title": "Q5b–c｜兩路、干涉類型與亮暗",
+  "take": "起始同相且同介質時，整數倍波長為同相增強；半波長奇數倍為反相。",
+  "target": "#double-slit-sim",
+  "rows": [
+   [
+    "L_Q5_PRED_0",
+    "0：原先預測"
+   ],
+   [
+    "L_Q5_R1_0",
+    "0：第一路（波長）"
+   ],
+   [
+    "L_Q5_R2_0",
+    "0：第二路（波長）"
+   ],
+   [
+    "L_Q5_TYPE_0",
+    "0：干涉類型"
+   ],
+   [
+    "L_Q5_DELTA_0",
+    "0：實際亮暗"
+   ],
+   [
+    "L_Q5_PRED_1",
+    "半個波長：原先預測"
+   ],
+   [
+    "L_Q5_R1_1",
+    "半個波長：第一路（波長）"
+   ],
+   [
+    "L_Q5_R2_1",
+    "半個波長：第二路（波長）"
+   ],
+   [
+    "L_Q5_TYPE_1",
+    "半個波長：干涉類型"
+   ],
+   [
+    "L_Q5_DELTA_1",
+    "半個波長：實際亮暗"
+   ],
+   [
+    "L_Q5_PRED_2",
+    "一個波長：原先預測"
+   ],
+   [
+    "L_Q5_R1_2",
+    "一個波長：第一路（波長）"
+   ],
+   [
+    "L_Q5_R2_2",
+    "一個波長：第二路（波長）"
+   ],
+   [
+    "L_Q5_TYPE_2",
+    "一個波長：干涉類型"
+   ],
+   [
+    "L_Q5_DELTA_2",
+    "一個波長：實際亮暗"
+   ],
+   [
+    "L_Q5_PRED_3",
+    "一個半波長：原先預測"
+   ],
+   [
+    "L_Q5_R1_3",
+    "一個半波長：第一路（波長）"
+   ],
+   [
+    "L_Q5_R2_3",
+    "一個半波長：第二路（波長）"
+   ],
+   [
+    "L_Q5_TYPE_3",
+    "一個半波長：干涉類型"
+   ],
+   [
+    "L_Q5_DELTA_3",
+    "一個半波長：實際亮暗"
+   ]
+  ],
+  "why": [
+   "波程差是兩路長度之差的絕對值；讀值由固定模型取得，預測不同可以保留。",
+   "0及一個波長：建設性干涉，形成亮紋。半個及一個半波長：破壞性干涉；觀察處等振幅時完全相消，形成理想暗紋。",
+   "兩路不等長仍可能同相；相差一整個波長時再次增強。"
+  ]
+ },
+ {
+  "id": "paths",
+  "title": "Q5d｜四條光路與時間比較",
+  "take": "亮紋與暗紋都有兩列光波到達；圓弧表示波面。",
+  "target": "#draw-light-paths",
+  "draw": [
+   "L_Q4_PATH_DRAW"
+  ],
+  "rows": [
+   [
+    "L_Q4_B_PATH",
+    "B亮紋：兩波能否到達"
+   ],
+   [
+    "L_Q4_D_PATH",
+    "D暗紋：兩波能否到達"
+   ],
+   [
+    "L_Q4_B_TIME",
+    "B亮紋：經過一段時間"
+   ],
+   [
+    "L_Q4_D_TIME",
+    "D暗紋：經過一段時間"
+   ]
+  ],
+  "why": [
+   "從S₁、S₂各畫直線到B與D，共四條光路。",
+   "波面持續傳播；固定相干光源及裝置時，亮暗條紋位置保持不變。暗紋不能解釋成兩路都沒有光波到達。"
+  ]
+ },
+ {
+  "id": "whole",
+  "title": "Q6｜中央、交替與對稱",
+  "take": "以中央亮紋B為中心，比較P、P′的兩路。",
+  "target": "#huygens-canvas",
+  "rows": [
+   [
+    "L_Q6_CENTER_MODEL",
+    "中央亮紋B"
+   ],
+   [
+    "L_Q6_ALTERNATE_MODEL",
+    "明暗相間"
+   ],
+   [
+    "L_Q6_SYMMETRY_MODEL",
+    "對稱P、P′"
+   ]
+  ],
+  "why": [
+   "B到兩狹縫等距，波程差為0，兩列光波同相增強。",
+   "向外移動時波程差改變，依序發生增強或相消，形成明暗相間。",
+   "P、P′的兩路長短互換，波程差大小相同，因此亮暗相同。"
+  ]
+ },
+ {
+  "id": "conclusion",
+  "title": "Q7｜個人結論",
+  "take": "自己的結論先保留，再查核其中一句。",
+  "target": "#l-q7",
+  "rows": [
+   [
+    "L_Q7_OWN",
+    "我的結論"
+   ]
+  ],
+  "why": [
+   "參考：同一束單色光照亮兩狹縫，可將兩狹縫視為同相次波源；起始同相且同介質時，波程差為整數倍波長產生建設性干涉，半波長奇數倍產生破壞性干涉，等振幅時完全相消。",
+   "中央等距形成亮紋，向外波程差改變而明暗交替；對稱位置的波程差大小相同，所以亮暗相同。開放式表達由教師依證據與條件判讀。"
+  ],
+  "open": true
+ },
+ {
+  "id": "reflection",
+  "title": "Q8｜查核與反思紀錄",
+  "take": "節錄說法與課堂資料逐項核對；AI回覆不是新實驗資料。",
+  "target": "#l-q8",
+  "rows": [
+   [
+    "L_AI_PLAN",
+    "查核計畫"
+   ],
+   [
+    "L_AI_QUOTE",
+    "說法節錄"
+   ],
+   [
+    "L_AI_EVIDENCE",
+    "課堂資料"
+   ],
+   [
+    "L_AI_JUDGE",
+    "我的判定"
+   ],
+   [
+    "L_AI_REASON",
+    "理由／條件"
+   ],
+   [
+    "L_AI_REFLECT",
+    "幫助或干擾"
+   ],
+   [
+    "L_AI_MODE",
+    "使用方式"
+   ],
+   [
+    "L_AI_PURPOSE",
+    "用途"
+   ]
+  ],
+  "why": [
+   "指出Q4至Q6的題號、位置、圖像特徵或數值關係，再判定支持、不支持或資料不足。",
+   "只查核一項說法，保留Q7的獨立結論並說明理由；使用方式與用途如實記錄，開放式判斷由教師評閱。"
+  ],
+  "open": true
+ }
 ]:[
  {id:'rope-a',title:'Q1｜案例A：兩個向上脈衝相遇',take:'重疊時位移相加，通過後各沿原方向傳播。',target:'#draw-rope-q1',graphic:pulse(),draw:['L1_Q01_ROPE_DRAW','L1_Q01_ROPE_DRAW_ALT'],rows:rows(['L1_Q01_ROPE_AFTER','通過後的方向'],['L1_Q01_ROPE_REASON','原先預測的理由']),why:['依疊加原理，同時同處的兩列波位移作代數相加：＋1＋0.8＝＋1.8。','理想線性介質中，通過後各脈衝保持原波形，沿原方向繼續傳播。'],open:true},
  {id:'rope-b',title:'Q1｜案例B：等大反向脈衝相遇',take:'一度抵銷，並不表示兩列波永久消失。',target:'#draw-rope-b-q1',graphic:pulse(true),draw:['W_Q1_B_DRAW','W_Q1_B'],rows:[],why:['完全重疊時，對應位置的位移等大反向：＋1＋(−1)＝0，繩形暫時平直。','通過後仍可看到原來的兩個脈衝，各沿原方向傳播；波不會像物體碰撞般互相反彈。'],open:true},

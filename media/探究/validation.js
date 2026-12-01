@@ -3,7 +3,8 @@
   'use strict';
   const special = {
     W_AI_OWN_LOCK: {selector:'[data-preserve-own="W_AI"]', label:'Q7a：先按「保留我的結論，進入AI查核」'},
-    L_AI_OWN_LOCK: {selector:'[data-preserve-own="L_AI"]', label:'Q7：先保留自己的結論，再進入AI查核'},
+    L_AI_OWN_LOCK: {selector:'[data-preserve-own="L_AI"]', label:'Q7：先保留自己的結論，再進入Q8查核'},
+    L_AI_MODE: {selector:'#worksheet-ai-mode', label:'Q8b：請記錄至少一種實際使用方式'},
     L_Q5_REVEALED: {selector:'[data-reveal-pq]', label:'Q5：先保留P、Q的預測，再查看合成結果'}
   };
   function issue(qid, message) {
