@@ -8,7 +8,20 @@
   const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
   const clone=x=>JSON.parse(JSON.stringify(x));
   let state={version:bank.version,answers:{},first:null,revisions:[],models:null,previousVersions:[]};
-  try{const saved=JSON.parse(context==='lesson'?record?.value||'null':localStorage.getItem(storageKey));if(saved?.version===bank.version)state={...state,...saved};else if(saved?.version)state.previousVersions=[...(saved.previousVersions||[]),{version:saved.version,answers:saved.answers,first:saved.first,revisions:saved.revisions,models:saved.models}].slice(-5);}catch{}
+  const archive=s=>({version:s.version,answers:s.answers,first:s.first,revisions:s.revisions,models:s.models});
+  try{
+    const saved=JSON.parse(context==='lesson'?record?.value||'null':localStorage.getItem(storageKey));
+    if(saved?.version===bank.version)state={...state,...saved};
+    else if(saved?.version)state.previousVersions=[...(saved.previousVersions||[]),archive(saved)].slice(-5);
+    else if(context==='book'){
+      const prefix='wave-optics:concept-check:book:',previous=[];
+      for(let i=0;i<localStorage.length;i++){
+        const key=localStorage.key(i);if(!key?.startsWith(prefix)||key===storageKey)continue;
+        try{const older=JSON.parse(localStorage.getItem(key));if(older?.version&&older.version!==bank.version)previous.push(...(older.previousVersions||[]),archive(older));}catch{}
+      }
+      state.previousVersions=[...new Map(previous.map(s=>[s.version,s])).values()].sort((a,b)=>a.version.localeCompare(b.version)).slice(-5);
+    }
+  }catch{}
   const answers=()=>Object.fromEntries(bank.items.map(q=>[q.id,$('[data-concept-choice="'+q.id+'"]:checked')?.value||'']));
   function save(){state.answers=answers();state.models=window.LightConceptModels?.snapshot()||null;const json=JSON.stringify(state);if(record){record.value=json;record.dispatchEvent(new Event('input',{bubbles:true}));}else try{localStorage.setItem(storageKey,json);}catch{} }
   function reveal(target){
