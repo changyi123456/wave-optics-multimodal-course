@@ -10,21 +10,21 @@ let waveCase='same';
 function wavePlot(opposite,electric,reveal,t){
  const x0=35,w=380,base=100,amp=31;
  const curve=a=>'M'+Array.from({length:161},(_,i)=>`${(x0+i*w/160).toFixed(2)},${(base-a*amp*Math.sin(2*Math.PI*i/160)).toFixed(2)}`).join(' L');
- let body='';for(let i=-2;i<=2;i++)body+=`<path d="M35 ${base-i*amp}H415" stroke="#dbe5de"/><text x="24" y="${base-i*amp+4}" text-anchor="end" font-size="12">${i}</text>`;
+ let body='';for(let i=-2;i<=2;i++)body+=`<path d="M35 ${base-i*amp}H415" stroke="#dbe5de"/><text x="24" y="${base-i*amp+4}" text-anchor="end" font-size="16">${i}</text>`;
  body+=`<path d="${curve(1)}" fill="none" stroke="#2b74a5" stroke-width="3"/><path d="${curve(opposite?-1:1)}" fill="none" stroke="#bd5735" stroke-width="3" stroke-dasharray="7 5"/>`;
  if(reveal)body+=`<path d="${curve(opposite?0:2)}" fill="none" stroke="#173f38" stroke-width="3.5" stroke-dasharray="3 4"/>`;
- body+=`<path d="M${x0+w*t} 25V165" stroke="#bf9a44" stroke-width="2"/><text x="35" y="17" font-size="13">${electric?'相對電場':'相對位移'}</text><text x="415" y="190" text-anchor="end" font-size="13">一個週期 →</text><text x="35" y="184" font-size="12">0</text><text x="225" y="184" text-anchor="middle" font-size="12">半週期</text>`;
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" role="img" aria-label="${opposite?'等振幅反相':'同相'}的${electric?'電場':'位移'}完整週期，藍色波1，棕色波2${reveal?'，深色為合成':''}">${body}</svg>`;
+ body+=`<path d="M${x0+w*t} 25V165" stroke="#bf9a44" stroke-width="2"/><text x="35" y="17" font-size="17">${electric?'相對電場':'相對位移'}</text><text x="415" y="190" text-anchor="end" font-size="17">一個週期 →</text><text x="35" y="184" font-size="16">0</text><text x="225" y="184" text-anchor="middle" font-size="16">半週期</text>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" role="img" aria-label="${opposite?'破壞性干涉':'建設性干涉'}的位移完整週期，藍色波1，棕色波2${reveal?'，深色為合成':''}">${body}</svg>`;
 }
 function renderComparison(){
  const t=Number($('#comparison-time')?.value||0)/100,opposite=waveCase==='opposite';
  const recalled=['L_Q4_RECALL_SAME','L_Q4_RECALL_OPPOSITE'].every(q=>fld(q)?.value);
  all('[data-wave-plot]').forEach(el=>{const kind=el.dataset.wavePlot;const opp=kind==='rope-opposite'||(kind.includes('current')&&opposite);el.innerHTML=wavePlot(opp,false,kind.includes('current')?true:recalled,t);});
  const heading=$('#comparison-screen');if(!heading)return;
- heading.textContent=opposite?'暗紋：破壞性干涉的對應現象':'亮紋：建設性干涉的對應現象';
+ heading.textContent=opposite?'破壞性干涉 → 暗紋':'建設性干涉 → 亮紋';
  $('#photo-target').style.left=opposite?'56.8%':'50.4%';$('#photo-target').setAttribute('data-phenomenon',opposite?'dark':'bright');
- $('#comparison-light-result').textContent=opposite?'兩列光波到達同一處，電場反向疊加而減弱，形成暗紋。觀察處等振幅反相時，理想模型完全相消。':'兩列光波到達同一處，電場同相疊加而增強，形成亮紋。即使某一瞬間電場為0，時間平均光強仍較大。';
- $('[data-rope-result]').textContent=opposite?'等振幅反相：整個週期的合成位移為0，發生完全破壞性干涉。':'同相：合成振幅為每列的2倍，發生建設性干涉。';
+ $('#comparison-light-result').textContent=opposite?'破壞性干涉使光的強度減小，形成暗紋；理想完全相消時，光的強度為零。':'建設性干涉使光的強度增加，形成亮紋。';
+ $('[data-rope-result]').textContent=opposite?'合成振幅：0（完全相消）':'合成振幅：每列的2倍';
  $('#comparison-time-label').innerHTML=math('<mi>t</mi><mo>/</mo><mi>T</mi><mo>=</mo><mn>'+t.toFixed(2)+'</mn>');
  all('[data-wave-case]').forEach(b=>{const active=b.dataset.waveCase===waveCase;b.setAttribute('aria-pressed',String(active));b.classList.toggle('btn-primary',active);b.classList.toggle('btn-light',!active);});
 }
@@ -56,14 +56,14 @@ class PathDifferenceSimulation extends Base {
  updateReadout(){if(!this.interactive)return;const r=this.read(this.selectionY),g=this.geometry();this.canvas.dataset.pathDifference=String(r.delta);this.canvas.dataset.modelWavelength=String(g.lambda);this.canvas.dataset.selectedY=String(this.selectionY);
   const m=(name,value)=>math(name+'<mo>=</mo><mn>'+num(value)+'</mn>');
   const rs=i=>'<msub><mi>r</mi><mn>'+i+'</mn></msub><mo>/</mo><mi>λ</mi>';
-  const nearest=Math.round(r.ratio*2)/2,exact=Math.abs(r.ratio-nearest)<.003,kind=exact?(Math.round(nearest*2)%2?'等振幅反相相消 → 暗紋':'同相增強 → 亮紋'):'介於明暗極值之間';
-  $('#wavepath-readout').innerHTML='<span>'+m(rs(1),r.r1/g.lambda)+'</span><span>'+m(rs(2),r.r2/g.lambda)+'</span><span>'+m('<mi>Δr</mi><mo>/</mo><mi>λ</mi>',r.ratio)+'</span><strong>'+kind+'</strong>';
+  const nearest=Math.round(r.ratio*2)/2,exact=Math.abs(r.ratio-nearest)<.003,kind=exact?(Math.round(nearest*2)%2?'破壞性干涉 → 暗紋':'建設性干涉 → 亮紋'):'介於明暗極值之間';
+  $('#wavepath-readout').innerHTML='<span>'+m('<mi>Δr</mi>',r.ratio)+' λ</span><strong>'+kind+'</strong>';
   const relation=describePathDifference(r.ratio),bridge=$('#wavepath-concept-link');
   if(bridge){const values={relation:relation.relation,type:relation.type,phenomenon:relation.phenomenon};for(const [name,text]of Object.entries(values))bridge.querySelector('[data-phase-step="'+name+'"]').textContent=text;bridge.querySelector('[data-phase-step="delta"]').innerHTML=m('<mi>Δr</mi><mo>/</mo><mi>λ</mi>',r.ratio);bridge.querySelector('[data-phase-cycle]').textContent=relation.cycle;bridge.dataset.interference=relation.exact?(Math.round(r.ratio*2)%2?'destructive':'constructive'):'intermediate';}
   let visits=[];try{visits=JSON.parse(fld('L_Q5_VISITED')?.value||'[]');}catch{}$('#wavepath-visit-status').textContent='已比較 '+visits.length+'／4 個指定波程差位置。';all('[data-wavepath-sample]').forEach(b=>{const n=Number(b.dataset.wavepathSample);b.classList.toggle('is-visited',visits.includes(n));b.setAttribute('aria-pressed',String(exact&&nearest===n));});
  }
- drawScreenView(){const W=this.canvas.width,H=this.canvas.height,ctx=this.ctx;if(!this.screenCache){const image=ctx.createImageData(W,H);for(let x=0;x<W;x++){const strength=this.read(this.fromFrontX(x)).intensity/4;for(let y=0;y<H;y++){const a=strength*Math.exp(-Math.pow((y-H/2)/(H*.4),6)),i=(y*W+x)*4;image.data[i]=Math.round(250*a);image.data[i+1]=Math.round(87*a);image.data[i+2]=Math.round(52*a);image.data[i+3]=255;}}this.screenCache=image;}ctx.putImageData(this.screenCache,0,0);ctx.fillStyle='white';ctx.font='700 22px system-ui';ctx.fillText('屏幕正面：理想等振幅模型的時間平均亮度',30,40);if(this.interactive){ctx.strokeStyle='#fff5b8';ctx.lineWidth=3;ctx.strokeRect(this.toFrontX(this.selectionY)-5,85,10,H-170);}}
- drawModelView(){super.drawModelView();const g=this.geometry(),ctx=this.ctx,H=this.canvas.height;for(let y=85;y<H-85;y+=2){const a=this.read(y).intensity/4;ctx.fillStyle=`rgb(${Math.round(250*a)},${Math.round(87*a)},${Math.round(52*a)})`;ctx.fillRect(g.screenX-20,y,40,2);}if(!this.interactive)return;const y=this.selectionY;for(const [i,sy]of g.sourceYs.entries()){ctx.beginPath();ctx.moveTo(g.sourceX,sy);ctx.lineTo(g.screenX,y);ctx.strokeStyle=i?'#8a3cac':'#216bb1';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(g.sourceX,sy,5,0,Math.PI*2);ctx.fillStyle=i?'#8a3cac':'#216bb1';ctx.fill();}ctx.beginPath();ctx.arc(g.screenX,y,9,0,Math.PI*2);ctx.fillStyle='#fff6b9';ctx.fill();ctx.strokeStyle='#173f38';ctx.lineWidth=2;ctx.stroke();ctx.font='700 19px system-ui';ctx.fillStyle='#173f38';ctx.fillText('點選屏幕，比較到同一點的兩路',590,77);}
+ drawScreenView(){const W=this.canvas.width,H=this.canvas.height,ctx=this.ctx;if(!this.screenCache){const image=ctx.createImageData(W,H);for(let x=0;x<W;x++){const strength=this.read(this.fromFrontX(x)).intensity/4;for(let y=0;y<H;y++){const a=strength*Math.exp(-Math.pow((y-H/2)/(H*.4),6)),i=(y*W+x)*4;image.data[i]=Math.round(250*a);image.data[i+1]=Math.round(87*a);image.data[i+2]=Math.round(52*a);image.data[i+3]=255;}}this.screenCache=image;}ctx.putImageData(this.screenCache,0,0);ctx.fillStyle='white';ctx.font='700 22px system-ui';ctx.fillText('屏幕正面：光的強度分布',30,40);if(this.interactive){ctx.strokeStyle='#fff5b8';ctx.lineWidth=3;ctx.strokeRect(this.toFrontX(this.selectionY)-5,85,10,H-170);}}
+ drawModelView(){const original=this.ctx.fillText;this.ctx.fillText=()=>{};try{super.drawModelView();}finally{this.ctx.fillText=original;}const g=this.geometry(),ctx=this.ctx,H=this.canvas.height;ctx.font='700 45px system-ui';ctx.fillStyle='#173f38';ctx.fillText('S₁',g.sourceX-90,g.sourceYs[0]-15);ctx.fillText('S₂',g.sourceX-90,g.sourceYs[1]+42);ctx.fillText('屏幕',g.screenX-100,48);for(let y=85;y<H-85;y+=2){const a=this.read(y).intensity/4;ctx.fillStyle=`rgb(${Math.round(250*a)},${Math.round(87*a)},${Math.round(52*a)})`;ctx.fillRect(g.screenX-20,y,40,2);}if(!this.interactive)return;const y=this.selectionY;for(const [i,sy]of g.sourceYs.entries()){ctx.beginPath();ctx.moveTo(g.sourceX,sy);ctx.lineTo(g.screenX,y);ctx.strokeStyle=i?'#8a3cac':'#216bb1';ctx.lineWidth=3;ctx.stroke();ctx.beginPath();ctx.arc(g.sourceX,sy,5,0,Math.PI*2);ctx.fillStyle=i?'#8a3cac':'#216bb1';ctx.fill();}ctx.beginPath();ctx.arc(g.screenX,y,9,0,Math.PI*2);ctx.fillStyle='#fff6b9';ctx.fill();ctx.strokeStyle='#173f38';ctx.lineWidth=2;ctx.stroke();ctx.font='700 32px system-ui';ctx.fillStyle='#173f38';ctx.fillText('比較兩條光路',590,77);}
 }
 window.Lesson2Simulations.DoubleSlitSimulation=PathDifferenceSimulation;
 window.LightWavepathMath={describePathDifference,geometry:{sourceX:452,sourceYs:[235.6,384.4],screenX:1118,lambda:28},field:(phase,t)=>Math.sin(t)+Math.sin(t+phase)};

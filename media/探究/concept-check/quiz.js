@@ -37,7 +37,7 @@
     setTimeout(()=>{
       if(selector==='#double-slit-sim'){
         $('[data-sim-view="model"]')?.click();const sim=window.LightDoubleSlitSimulation;
-        if(sim&&q.reviewRatio!==undefined)sim.selectY(sim.targetY(q.reviewRatio),false);
+        if(sim&&q.reviewRatio!==undefined){sim.selectY(sim.targetY(q.reviewRatio),false);const sample=[0,.5,1,1.5].indexOf(q.reviewRatio);if(sample>=0)window.LightWorksheet11?.showSample(sample);}
       }
       $('.concept-return-trail')?.remove();
       const back=document.createElement('button');back.type='button';back.className='btn btn-light concept-return-trail';back.textContent='觀察後回第'+q.id+'題修訂';
@@ -64,7 +64,7 @@
     let overview=$('[data-concept-overview]');
     if(!overview){overview=document.createElement('ol');overview.dataset.conceptOverview='';score.after(overview);}
     overview.replaceChildren();
-    for(const q of bank.items){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.className='concept-result-link';button.textContent='第'+q.id+'題：'+(attempt.answers[q.id]===q.correct?'正確':'需修正')+'，查看解析';button.onclick=()=>reveal($('#concept-item-'+q.id));li.append(button);overview.append(li);}
+    for(const q of bank.items){const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.className='concept-result-link';button.textContent='第'+q.id+'題：'+(attempt.answers[q.id]===q.correct?'正確':'需修正')+'，查看解析';button.onclick=()=>reveal($('[data-concept-feedback="'+q.id+'"]')||$('#concept-item-'+q.id));li.append(button);overview.append(li);}
     $('[data-concept-submit]').textContent='重新核對修訂答案';window.CoursePager?.refresh?.();
   }
   function submit(){

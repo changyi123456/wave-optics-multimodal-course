@@ -1,25 +1,24 @@
-/* Paper 11 is the activity authority. Open answers are records, not auto-graded claims. */
+/* Predictions and observations; no path-length answer fields. */
 (() => {
- 'use strict';
- if(window.COURSE_CONTENT?.resourceId!=='light-interference-lesson-2')return;
- const $=s=>document.querySelector(s),field=q=>$('[data-qid="'+q+'"]'),value=q=>field(q)?.value||'';
+ 'use strict';if(window.COURSE_CONTENT?.resourceId!=='light-interference-lesson-2')return;
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],field=q=>$('[data-qid="'+q+'"]'),value=q=>field(q)?.value||'';
  const set=(q,v)=>{const f=field(q);if(!f)return;f.value=String(v);f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}));};
- const ratios=[0,.5,1,1.5];
- let records={};try{records=JSON.parse(value('L_Q5_DATA_RECORD')||'{}');}catch{}
- function lockPrediction(i){const f=field('L_Q5_PRED_'+i);if(f&&records[i]){f.disabled=true;$('[data-record-status="'+i+'"]').textContent='點選前預測已保留；請依實際觀察填後兩欄。';}}
- function record(i){
-  const prediction=value('L_Q5_PRED_'+i),status=$('[data-record-status="'+i+'"]'),sim=window.LightDoubleSlitSimulation;
-  if(!prediction){status.textContent='先留下這個位置的亮暗預測，再記錄模型。';field('L_Q5_PRED_'+i).focus();return false;}
-  const reading=sim?.read(sim.selectionY),lambda=sim?.geometry().lambda;
-  if(!reading||Math.abs(reading.ratio-ratios[i])>.003){status.textContent='先回模型點選此列的波程差位置，再按記錄。';return false;}
-  const first=records[i]?.firstPrediction||prediction;
-  records[i]={ratio:ratios[i],firstPrediction:first,r1:reading.r1/lambda,r2:reading.r2/lambda,screenY:sim.selectionY,recordedAt:new Date().toISOString()};
-  set('L_Q5_R1_'+i,records[i].r1.toFixed(3));set('L_Q5_R2_'+i,records[i].r2.toFixed(3));set('L_Q5_DATA_RECORD',JSON.stringify(records));lockPrediction(i);
-  document.dispatchEvent(new CustomEvent('inquiry-checkpoint',{detail:{kind:'worksheet_model_recorded',sample:i,...records[i]}}));return true;
- }
- document.querySelectorAll('[data-record-wavepath]').forEach(b=>b.addEventListener('click',()=>record(Number(b.dataset.recordWavepath))));ratios.forEach((_,i)=>lockPrediction(i));
- const modeBoxes=[...document.querySelectorAll('[data-worksheet-ai-mode]')];for(const box of modeBoxes){box.checked=value('L_AI_MODE').includes(box.dataset.worksheetAiMode);box.addEventListener('change',()=>set('L_AI_MODE',modeBoxes.filter(b=>b.checked).map(b=>b.dataset.worksheetAiMode).join('；')));}
- function reviewState(){const locked=Boolean(value('L_AI_OWN_LOCK'));$('[data-worksheet-review-locked]').hidden=locked;$('.worksheet-summary-review').hidden=!locked;window.CoursePager?.refresh?.();}
- document.addEventListener('inquiry-checkpoint',e=>{if(e.detail?.kind==='independent_conclusion_preserved')reviewState();});reviewState();
- window.LightWorksheet11={record,snapshot:()=>JSON.parse(JSON.stringify(records))};
+ if(!document.querySelector('[data-qid="L2_Q02_SOURCE"]:checked')){const source=document.querySelector('[data-qid="L2_Q02_SOURCE"][value="教師提供的實驗影片或照片"]');source.checked=true;source.dispatchEvent(new Event('change',{bubbles:true}));}
+ if(!value('L_Q2_PHOTO_NAME'))set('L_Q2_PHOTO_NAME','Patrick Edwin Moran 雙狹縫紅光實拍（CC BY-SA 3.0）');
+ const ratios=[0,.5,1,1.5];let records={};try{records=JSON.parse(value('L_Q5_DATA_RECORD')||'{}');}catch{}
+ function showWork(name){all('[data-q5-panel]').forEach(e=>e.hidden=e.dataset.q5Panel!==name);all('[data-q5-work]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q5Work===name)));window.CoursePager?.refresh();}
+ function showSample(i){showWork('compare');all('[data-sample-answer]').forEach(e=>e.hidden=Number(e.dataset.sampleAnswer)!==i);all('[data-sample-tab]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.sampleTab)===i)));}
+ function restorePrediction(i){const done=!!records[i];field('L_Q5_PRED_'+i).disabled=done;$('[data-after-observe="'+i+'"]').hidden=!done;const note=$('[data-sample-answer="'+i+'"] .lr-note');if(note)note.hidden=done;$('[data-record-status="'+i+'"]').textContent=done?'原預測已保留。':'';}
+ function record(i){const prediction=value('L_Q5_PRED_'+i);if(!prediction)return false;records[i]={ratio:ratios[i],firstPrediction:records[i]?.firstPrediction||prediction,observedAt:new Date().toISOString()};set('L_Q5_DATA_RECORD',JSON.stringify(records));restorePrediction(i);return true;}
+ all('[data-q5-work]').forEach(b=>b.onclick=()=>showWork(b.dataset.q5Work));all('[data-sample-tab]').forEach(b=>b.onclick=()=>showSample(Number(b.dataset.sampleTab)));ratios.forEach((_,i)=>restorePrediction(i));showSample(0);showWork('plan');document.querySelector('[data-sim-view="model"]')?.click();setTimeout(()=>{const sim=window.LightDoubleSlitSimulation;if(!sim)return;const ratio=sim.read(sim.selectionY).ratio;const i=ratios.findIndex(n=>Math.abs(n-ratio)<.003);if(i>=0)showSample(i);showWork(value('L_Q4_PLAN')&&value('L_Q5_PLAN_DATA')?'compare':'plan');},0);
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-wavepath-sample]');if(!b)return;const i=ratios.indexOf(Number(b.dataset.wavepathSample));showSample(i);if(!value('L_Q5_PRED_'+i)){e.stopImmediatePropagation();e.preventDefault();$('[data-record-status="'+i+'"]').textContent='先留下亮暗預測，再點選這個波程差。';field('L_Q5_PRED_'+i).focus();}},true);
+ document.addEventListener('inquiry-checkpoint',e=>{if(e.detail?.kind==='wavepath_position_selected'){const i=ratios.findIndex(r=>Math.abs(r-e.detail.ratio)<.003);if(i>=0){showSample(i);record(i);}}if(e.detail?.kind==='independent_conclusion_preserved')reviewState();});
+ function showPath(name){all('[data-path-case]').forEach(p=>p.hidden=p.dataset.pathCase!==name);all('[data-path-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pathTab===name)));}
+ all('[data-path-tab]').forEach(b=>b.onclick=()=>showPath(b.dataset.pathTab));showPath('B');
+ for(let i=0;i<4;i++){const f=field('L_Q5_DELTA_'+i);const sync=()=>{if(f.value)set('L_Q5_TYPE_'+i,f.value==='同相增強，亮紋'?'建設性干涉':'破壞性干涉');};f.addEventListener('change',sync);sync();}
+ const boxes=all('[data-worksheet-ai-mode]');for(const box of boxes){box.checked=value('L_AI_MODE').includes(box.dataset.worksheetAiMode);box.onchange=()=>set('L_AI_MODE',boxes.filter(b=>b.checked).map(b=>b.dataset.worksheetAiMode).join('；'));}
+ function reviewState(){const locked=!!value('L_AI_OWN_LOCK');all('[data-after-own]').forEach(e=>e.hidden=!locked);$('[data-preserve-own]').hidden=locked;$('[data-own-status]').textContent=locked?'個人結論已保留。':'';window.CoursePager?.refresh();}reviewState();
+ function overview(){const host=$('#lr-answer-overview');if(!host)return;host.replaceChildren(...[1,2,3,4].map(i=>{const answer=$('[data-concept-choice="'+i+'"]:checked')?.value,row=document.createElement('div');row.className='lr-answer-row';row.innerHTML='<span>第'+i+'題</span><b>'+ (answer?'已選 '+answer:'尚未選答')+'</b>';return row;}));}
+ document.addEventListener('change',overview);overview();
+ window.LightWorksheet11={record,showWork,showSample,showPath,showFirstIncompletePath(){showPath(['B','D'].find(n=>['PATH','TIME'].some(s=>value('L_Q4_'+n+'_'+s)!==COURSE_CONTENT.inferenceExpected['L_Q4_'+n+'_'+s]))||'D');},showFirstIncomplete(){showSample(Math.max(0,ratios.findIndex((_,i)=>!records[i]||!value('L_Q5_TYPE_'+i)||!value('L_Q5_DELTA_'+i))));},snapshot:()=>JSON.parse(JSON.stringify(records))};
 })();

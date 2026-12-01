@@ -37,7 +37,7 @@
     const readings=[];
     for(const p of points){for(const sy of this.sourceYs)this.node('line',{x1:this.sourceX,y1:sy,x2:this.screenX,y2:p.y,stroke:p.color,'stroke-width':3,'stroke-linecap':'round'},null,this.paths);this.node('circle',{cx:this.screenX,cy:p.y,r:9,fill:'#fff',stroke:p.color,'stroke-width':3},null,this.paths);this.node('text',{x:945,y:p.y+7,fill:p.color,'font-size':24,'font-weight':800},p.name,this.paths);readings.push({name:p.name,y:p.y,r1:Math.hypot(this.screenX-this.sourceX,p.y-this.sourceYs[0])/this.wavelength,r2:Math.hypot(this.screenX-this.sourceX,p.y-this.sourceYs[1])/this.wavelength,delta:this.delta(p.y)/this.wavelength});}
     this.svg.dataset.selectedPosition='symmetry';this.svg.dataset.symmetricPaths=JSON.stringify(readings);
-    if(output)output.innerHTML=readings.map(p=>p.name+'：<math><mfrac><msub><mi>r</mi><mn>1</mn></msub><mi>λ</mi></mfrac><mo>=</mo><mn>'+p.r1.toFixed(3)+'</mn><mo>，</mo><mfrac><msub><mi>r</mi><mn>2</mn></msub><mi>λ</mi></mfrac><mo>=</mo><mn>'+p.r2.toFixed(3)+'</mn></math>').join('<br>');
+    if(output)output.textContent='P、P′的波程差相等，因此發生相同的干涉結果，光的強度也相同。';
     this.buttons.forEach(b=>{const on=b.dataset.q6Position===position;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on));});return;
    }
    const center=position==='center',y=center?this.centerY:this.darkY,color=center?'#2b74a5':'#bd5735';

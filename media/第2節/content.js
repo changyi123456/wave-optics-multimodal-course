@@ -54,7 +54,7 @@ window.COURSE_CONTENT = {
     "L_Q6_CENTER_EVIDENCE": "中央較亮核對",
     "L_Q6_ALTERNATE_MODEL": "離開中央明暗交替模型推論",
     "L_Q6_ALTERNATE_EVIDENCE": "離開中央明暗交替核對",
-    "L_Q6_SYMMETRY_MODEL": "對稱P、P′亮暗相同的兩路推論",
+    "L_Q6_SYMMETRY_MODEL": "對稱P、P′亮暗相同的兩條光路推論",
     "L_Q6_SYMMETRY_EVIDENCE": "兩側對稱位置亮暗相同核對",
     "L_Q7_OWN": "Q7我的個人結論",
     "L_AI_OWN_LOCK": "Q7個人結論保留時間",
@@ -71,8 +71,8 @@ window.COURSE_CONTENT = {
     "L_AI_REFLECT": "Q8b幫助或干擾理解之處",
     "L_Q6_CENTER_TYPE": "中央亮紋對應的干涉種類",
     "L_Q6_ALTERNATE_TYPE": "亮紋與暗紋對應的干涉種類",
-    "L_Q4_RECALL_SAME": "Q4 A同相的一維波合成振幅",
-    "L_Q4_RECALL_OPPOSITE": "Q4 B等振幅反相的一維波合成振幅",
+    "L_Q4_RECALL_SAME": "Q4 A建設性干涉的一維波合成振幅",
+    "L_Q4_RECALL_OPPOSITE": "Q4 B破壞性干涉的一維波合成振幅",
     "L_Q5_DELTA_0": "Q5 波程差0個波長",
     "L_Q5_DELTA_1": "Q5 波程差0.5個波長",
     "L_Q5_DELTA_2": "Q5 波程差1個波長",
@@ -306,7 +306,7 @@ window.COURSE_CONTENT = {
       "retired": true
     },
     "L_Q6_SYMMETRY_MODEL": {
-      "label": "對稱P、P′亮暗相同的兩路推論",
+      "label": "對稱P、P′亮暗相同的兩條光路推論",
       "stage": 3,
       "worksheet": "Q6",
       "type": "select",
@@ -421,14 +421,14 @@ window.COURSE_CONTENT = {
       "retired": true
     },
     "L_Q4_RECALL_SAME": {
-      "label": "Q4 A同相的一維波合成振幅",
+      "label": "Q4 A建設性干涉的一維波合成振幅",
       "stage": 2,
       "worksheet": "Q4",
       "type": "select",
       "retired": false
     },
     "L_Q4_RECALL_OPPOSITE": {
-      "label": "Q4 B等振幅反相的一維波合成振幅",
+      "label": "Q4 B破壞性干涉的一維波合成振幅",
       "stage": 2,
       "worksheet": "Q4",
       "type": "select",
@@ -472,7 +472,8 @@ window.COURSE_CONTENT = {
     },
     "L_CONCEPT_RECORD": {
       "worksheet": "課末概念檢核",
-      "kind": "assessment-record"
+      "kind": "assessment-record",
+      "label": "課末四題單選概念檢核（首次與修訂紀錄）"
     },
     "L_Q2_PHOTO_NAME": {
       "label": "實驗照片來源／名稱",
@@ -514,14 +515,14 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R2_0": {
       "label": "Q5 0波長：第二路長度（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_TYPE_0": {
       "label": "Q5 0波長：建設性／破壞性干涉",
@@ -542,14 +543,14 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R2_1": {
       "label": "Q5 半個波長：第二路長度（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_TYPE_1": {
       "label": "Q5 半個波長：建設性／破壞性干涉",
@@ -570,14 +571,14 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R2_2": {
       "label": "Q5 一個波長：第二路長度（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_TYPE_2": {
       "label": "Q5 一個波長：建設性／破壞性干涉",
@@ -598,14 +599,14 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R2_3": {
       "label": "Q5 一個半波長：第二路長度（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_Q5_TYPE_3": {
       "label": "Q5 一個半波長：建設性／破壞性干涉",
@@ -671,20 +672,12 @@ window.COURSE_CONTENT = {
         "L_Q4_D_PATH",
         "L_Q4_D_TIME",
         "L_Q5_PRED_0",
-        "L_Q5_R1_0",
-        "L_Q5_R2_0",
         "L_Q5_TYPE_0",
         "L_Q5_PRED_1",
-        "L_Q5_R1_1",
-        "L_Q5_R2_1",
         "L_Q5_TYPE_1",
         "L_Q5_PRED_2",
-        "L_Q5_R1_2",
-        "L_Q5_R2_2",
         "L_Q5_TYPE_2",
         "L_Q5_PRED_3",
-        "L_Q5_R1_3",
-        "L_Q5_R2_3",
         "L_Q5_TYPE_3",
         "L_Q5_DELTA_0",
         "L_Q5_DELTA_1",
@@ -747,11 +740,11 @@ window.COURSE_CONTENT = {
       "explanation": "這是預測欄，不要求一開始正確；揭示合成曲線後，以完整週期的振幅核對。"
     },
     "L_Q5_P_CHECK": {
-      "answer": "同相增強，合成電場振幅較大，對應亮紋",
+      "answer": "建設性干涉，光的強度增加，形成亮紋。",
       "explanation": "以一維波的疊加對照光的實際亮暗；光波疊加的是電場，光強取時間平均。"
     },
     "L_Q5_Q_CHECK": {
-      "answer": "等振幅反相相消，合成電場振幅0，對應理想暗紋",
+      "answer": "完全破壞性干涉，理想情況下光的強度為零，形成暗紋。",
       "explanation": "以一維波的疊加對照光的實際亮暗；光波疊加的是電場，光強取時間平均。"
     },
     "L_Q6_CENTER_MODEL": {
