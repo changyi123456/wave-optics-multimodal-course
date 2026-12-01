@@ -7,10 +7,10 @@
   const storageKey='wave-optics:concept-check:'+context+':'+bank.version;
   const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
   const clone=x=>JSON.parse(JSON.stringify(x));
-  let state={version:bank.version,answers:{},first:null,revisions:[]};
-  try{const saved=JSON.parse(context==='lesson'?record?.value||'null':localStorage.getItem(storageKey));if(saved?.version===bank.version)state={...state,...saved};}catch{}
+  let state={version:bank.version,answers:{},first:null,revisions:[],models:null,previousVersions:[]};
+  try{const saved=JSON.parse(context==='lesson'?record?.value||'null':localStorage.getItem(storageKey));if(saved?.version===bank.version)state={...state,...saved};else if(saved?.version)state.previousVersions=[...(saved.previousVersions||[]),{version:saved.version,answers:saved.answers,first:saved.first,revisions:saved.revisions,models:saved.models}].slice(-5);}catch{}
   const answers=()=>Object.fromEntries(bank.items.map(q=>[q.id,$('[data-concept-choice="'+q.id+'"]:checked')?.value||'']));
-  function save(){state.answers=answers();const json=JSON.stringify(state);if(record){record.value=json;record.dispatchEvent(new Event('input',{bubbles:true}));}else try{localStorage.setItem(storageKey,json);}catch{} }
+  function save(){state.answers=answers();state.models=window.LightConceptModels?.snapshot()||null;const json=JSON.stringify(state);if(record){record.value=json;record.dispatchEvent(new Event('input',{bubbles:true}));}else try{localStorage.setItem(storageKey,json);}catch{} }
   function reveal(target){
     const stage=target.closest('[data-stage]');
     if(stage){document.querySelector('[data-nav="'+stage.dataset.stage+'"]')?.click();if(stage.hidden)return false;}
@@ -35,6 +35,7 @@
     },260);
   }
   function renderFeedback(attempt){
+    window.LightConceptModels?.setAssessmentSubmitted(true);
     for(const q of bank.items){
       const panel=$('[data-concept-feedback="'+q.id+'"]'),selected=attempt.answers[q.id],correct=selected===q.correct;
       panel.hidden=false;panel.classList.toggle('is-correct',correct);panel.classList.toggle('is-wrong',!correct);panel.replaceChildren();
@@ -56,7 +57,7 @@
   function submit(){
     const current=answers(),missing=bank.items.filter(q=>!current[q.id]);
     if(missing.length){$('[data-concept-status]').textContent='尚有'+missing.length+'題未選答。先完成四題，再提交。';reveal($('#concept-item-'+missing[0].id));return false;}
-    const attempt={version:bank.version,context,submittedAt:new Date().toISOString(),answers:clone(current),points:bank.items.filter(q=>current[q.id]===q.correct).length};
+    const attempt={version:bank.version,context,submittedAt:new Date().toISOString(),answers:clone(current),points:bank.items.filter(q=>current[q.id]===q.correct).length,models:window.LightConceptModels?.snapshot()||null};
     if(!state.first)state.first=clone(attempt);else{const last=state.revisions.at(-1)||state.first;if(JSON.stringify(last.answers)!==JSON.stringify(current))state.revisions.push(clone(attempt));if(state.revisions.length>20)state.revisions=state.revisions.slice(-20);}
     save();$('[data-concept-status]').textContent='四題已提交；可逐題看解析及回看。';renderFeedback(attempt);
     document.dispatchEvent(new CustomEvent('inquiry-checkpoint',{detail:{kind:'concept_check_submitted',version:bank.version,firstPoints:state.first.points,currentPoints:attempt.points,answers:current,isRevision:state.revisions.length>0}}));
@@ -65,5 +66,8 @@
   for(const input of all('[data-concept-choice]')){input.checked=state.answers[input.dataset.conceptChoice]===input.value;input.addEventListener('change',()=>{save();$('[data-concept-status]').textContent=state.first?'答案已修改，請重新核對；首次結果不變。':'已選答'+Object.values(answers()).filter(Boolean).length+'／4題。';});}
   $('[data-concept-submit]').addEventListener('click',submit);
   if(state.first){renderFeedback(state.revisions.at(-1)||state.first);$('[data-concept-status]').textContent='已還原先前作答；首次結果保留。';}
+  else if(state.previousVersions.length){$('[data-concept-status]').textContent='題目已更新；舊版作答紀錄保留，本版請重新作答。';}
+  window.LightConceptModels?.restore(state.models);
+  document.addEventListener('light-concept-model-change',save);
   window.LightConceptCheck={hasFirst:()=>!!state.first,submit,answers,record:()=>clone(state),review};
 })();

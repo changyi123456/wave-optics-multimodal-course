@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<title id="title">雙狹縫至暗紋P的兩條幾何路徑</title><desc id="desc">相干單色光照射兩狹縫；兩條直線分別連到屏幕暗紋P。兩縫均開啟，未遮住任何狹縫。</desc>
+<rect width="1000" height="360" fill="#f5f8f2"/>
+<g font-family="Noto Sans CJK TC,system-ui,sans-serif" fill="#203f34" font-size="27">
+<text x="35" y="53">相干單色光</text><path d="M35 112H218m-20-13 20 13-20 13M35 223H218m-20-13 20 13-20 13" stroke="#527d69" fill="none" stroke-width="4"/>
+<path d="M286 25V94M286 124V202M286 232V308" stroke="#2d5243" stroke-width="20"/>
+<path d="M298 109L824 252" stroke="#216ca0" stroke-width="4"/><path d="M298 217L824 252" stroke="#b66134" stroke-width="4" stroke-dasharray="11 7"/>
+<text x="310" y="88">狹縫1</text><text x="310" y="201">狹縫2</text><text x="837" y="54">屏幕</text><path d="M824 70V308" stroke="#667d6b" stroke-width="7"/>
+<circle cx="824" cy="252" r="10" fill="#fff" stroke="#233f30" stroke-width="3"/><text x="850" y="263"><tspan font-style="italic">P</tspan>（暗紋）</text>
+<text x="35" y="344" fill="#557060" font-size="22">兩縫均開啟；直線只標示幾何路徑。非比例圖。</text>
+</g></svg>
