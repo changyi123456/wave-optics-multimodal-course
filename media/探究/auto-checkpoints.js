@@ -52,13 +52,13 @@
  }
  const prediction=document.querySelector('#prediction-pad')?.closest('.question-card');
  if(prediction){prediction.setAttribute('data-pg-atomic','');prediction.classList.add('light-prediction-complete');}
- const pq=document.querySelector('#l-q5');
+ const pq=document.querySelector('#l-q5:not(:has(#wavepath-record))');
  if(pq){const visual=document.createElement('section');visual.className='light-pq-intro';visual.setAttribute('data-pg-atomic','');pq.prepend(visual);for(const child of [...pq.children]){if(child===visual)continue;if(child.matches('.light-pq-response'))break;visual.append(child);}}
  const waterDone=document.querySelector('[data-complete-stage="2"]')?.closest('.stage-actions');
  const waterFinal=document.querySelector('.water-final-summary');
  if(waterFinal&&waterDone)waterFinal.append(waterDone);
  const lightDone=document.querySelector('#complete-observation')?.closest('.stage-actions,.card-actions');
- const lightDrawing=document.querySelector('.light-path-drawing');
+ const lightDrawing=document.querySelector('#l-q4 .light-pq-response')||document.querySelector('.light-path-drawing');
  if(lightDone&&lightDrawing)lightDrawing.append(lightDone);
 
  // An observation status is part of its simulator, not an independent reading page.

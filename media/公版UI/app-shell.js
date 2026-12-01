@@ -31,6 +31,7 @@ try{localStorage.removeItem('wave-optics-ui-theme')}catch(_){}
     { group: "三節課" },
     lesson(1, "繩波與水波干涉（多循環）", "第 1–2 節"),
     lesson(2, "光的干涉（單循環）", "第 3 節"),
+    { label: "單狹縫與薄膜自主學習指引", href: `${C}library/lesson-2/self-study.html`, icon: "book-open-check" },
     { group: "延伸互動" },
     { label: "波的疊加", href: `${C}library/supplements/wave-superposition.html`, icon: "activity" },
     { label: "水波干涉與繞射", href: `${C}library/supplements/water-interference.html`, icon: "waves" },
@@ -46,7 +47,7 @@ let current='',position=0,furthest=0,bookSideBefore=null;const narrow=()=>matchM
 function side(open){shell.dataset.sidebar=open?'open':'closed';$('#sidebar').inert=!open;$('#sidebar').setAttribute('aria-hidden',String(!open));$('#btn-sidebar').setAttribute('aria-expanded',String(open));}
 function ai(open){shell.dataset.ai="closed";}
 side(!narrow());matchMedia('(max-width:980px)').addEventListener('change',e=>{side(!e.matches);ai(false);});$('#btn-sidebar').onclick=()=>{const open=shell.dataset.sidebar!=='open';side(open);if(open&&narrow())ai(false);};$('#btn-sidebar-close').onclick=()=>side(false);$('#scrim').onclick=()=>{side(false);ai(false);};document.addEventListener('keydown',e=>{if(e.key==='Escape'){ai(false);if(narrow())side(false);}});
-function valid(route){return typeof route==='string'&&route.startsWith(C)&&!route.includes('..')&&!/[\\<>]/.test(route)&&(/index\.html(?:#.*)?$/.test(route)||/^\/course\/library\/(?:lesson-[12]\/(?:student|teacher-guide|teacher-projection|no-device|worksheet)\.html|textbook\/index\.html|supplements\/(?:wave-superposition|water-interference|light-interference|thin-film)\.html)(?:#.*)?$/.test(route)||/^\/course\/pdf\.html\?src=library\/(?:lesson-[12]\/worksheet|textbook\/paper-book)\.pdf$/.test(route));}
+function valid(route){return typeof route==='string'&&route.startsWith(C)&&!route.includes('..')&&!/[\\<>]/.test(route)&&(/index\.html(?:#.*)?$/.test(route)||/^\/course\/library\/(?:lesson-[12]\/(?:student|teacher-guide|teacher-projection|no-device|worksheet|self-study)\.html|textbook\/index\.html|supplements\/(?:wave-superposition|water-interference|light-interference|thin-film)\.html)(?:#.*)?$/.test(route)||/^\/course\/pdf\.html\?src=library\/(?:lesson-[12]\/worksheet|textbook\/paper-book)\.pdf$/.test(route));}
 function readRoute(){let r;try{r=decodeURIComponent(location.hash.slice(1));}catch(_){r='';}return valid(r)?r:HOME;}
 function source(route){let r=route.slice(C.length);if(r==='index.html')r='course-home.html';return new URL(r,root).href;}
 function highlight(route){const node=nodes.find(x=>x.href===route)||nodes.find(x=>x.href?.split('#')[0]===route.split('#')[0]);tree.querySelectorAll('.row').forEach(row=>{row.classList.remove('is-active','is-open-parent');row.removeAttribute('aria-current');});if(!node)return;const row=tree.querySelector('[data-node="'+node.id+'"]');row.classList.add('is-active');row.setAttribute('aria-current','page');for(const p of node.parents){const r=tree.querySelector('[data-node="'+p.id+'"]');r.classList.add('is-open-parent');r.setAttribute('aria-expanded','true');r.parentElement.classList.add('is-open');}$('#crumb').textContent=node.parents.map(x=>x.label).join(' › ');$('#page-title').textContent=node.label;}

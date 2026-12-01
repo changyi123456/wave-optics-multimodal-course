@@ -46,7 +46,7 @@
  $$('[data-ai-fallback]').forEach(b=>b.addEventListener('click',()=>{
   const p=b.dataset.aiFallback,root=b.closest('[data-ai-panel]');set(p+'_MODE','紙本AI文本查核');set(p+'_SOURCE',p==='W_AI'?'W-AI教師查核卡':'L-AI教師查核卡');set(p+'_VERSION','未提供');set(p+'_DATE',new Date().toLocaleDateString('sv-SE'));set(p+'_QUOTE',$('[data-fallback-text]',root).textContent);$('[data-ai-status]',root).textContent='已載入教師查核卡。請回到課堂圖表填寫判斷，這不記為學生實際操作AI。';
  }));
- const pq=$('[data-reveal-pq]');if(pq){const show=()=>{$$('[data-pq-sum]').forEach(e=>e.style.display='');pq.disabled=true;$$('[data-qid="L_Q5_P_PRED"],[data-qid="L_Q5_Q_PRED"]').forEach(e=>e.disabled=true);$('[data-pq-status]').textContent='預測已保留，深色短虛線為合成結果；請在核對欄說明。';};if(val('L_Q5_REVEALED'))show();pq.addEventListener('click',()=>{if(!val('L_Q5_P_PRED').trim()||!val('L_Q5_Q_PRED').trim()){$('[data-pq-status]').textContent='先填P、Q兩類的預測。';return;}set('L_Q5_REVEALED',new Date().toISOString());show();});}
+ const pq=$('[data-reveal-pq]');if(pq){const show=()=>{$$('[data-pq-sum]').forEach(e=>e.style.display='');pq.disabled=true;$$('[data-qid="L_Q5_P_PRED"],[data-qid="L_Q5_Q_PRED"]').forEach(e=>e.disabled=true);$('[data-pq-status]').textContent='預測已保留。切換A、B案例，對照合成曲線與屏幕亮暗，再完成核對。';};if(val('L_Q5_REVEALED'))show();pq.addEventListener('click',()=>{if(!val('L_Q5_P_PRED').trim()||!val('L_Q5_Q_PRED').trim()){$('[data-pq-status]').textContent='先填A、B兩類的預測。';return;}set('L_Q5_REVEALED',new Date().toISOString());show();});}
 
  $$('[data-check-inquiry]').forEach(b=>b.addEventListener('click',()=>{
   if(b.dataset.inferenceCheck)return;

@@ -34,6 +34,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (!saved || saved.schemaVersion !== COURSE.schemaVersion) return blankState();
+      if(saved.resourceVersion!==COURSE.resourceVersion){saved.completedStages=(saved.completedStages||[]).filter(n=>n<2);saved.completedAt=null;saved.currentStage=Math.min(saved.currentStage||0,2);saved.unlockedStage=Math.min(saved.unlockedStage||0,2);saved.resourceVersion=COURSE.resourceVersion;}
       return {
         ...blankState(),
         ...saved,
@@ -301,6 +302,7 @@
 
 
   const sim = new window.Lesson2Simulations.DoubleSlitSimulation($("#double-slit-sim"));
+  window.LightDoubleSlitSimulation=sim;
   new window.Lesson2Simulations.HuygensIntroCanvas($("#huygens-intro-canvas"));
   new window.Lesson2Simulations.NativeDoubleSlitModel($("#huygens-canvas"));
 
@@ -444,9 +446,13 @@
       logEvent("activity_check_failed", { stage: 3, missingFields: missing(required) });
       return;
     }
+    if(!window.LightConceptCheck?.hasFirst()){
+      $("#validation-3").textContent="請先提交課末四題單選概念檢核；作答後即可完成，不以全對為完成條件。";
+      window.CoursePager?.reveal(document.querySelector('[data-concept-submit]'));return;
+    }
     $("#validation-3").textContent = "";
     state.completedAt = nowIso();
-    recordSubmission(3, "Q5–Q8分析、結論與討論完成");
+    recordSubmission(3, "Q5–Q7分析、結論與討論完成");
     $("#download-panel").hidden = false;
     $("#light-answer-key").hidden = false;
     $("#progress-fill").style.width = "100%";
@@ -528,6 +534,7 @@
       savedFrames: {},
       selectedWaterPositions: [],
       simulationState: { doubleSlit: clone(state.simulation) },
+      conceptCheck: window.LightConceptCheck?.record() || null,
       activitySubmissions: clone(state.activitySubmissions),
       actionLog: clone(state.actionLog),
       modelNotes: [
@@ -538,6 +545,9 @@
   }
 
   function displayResponse(qid, raw) {
+    if(qid==='L_CONCEPT_RECORD'){
+      try{const r=JSON.parse(raw),first=r.first,last=r.revisions?.at(-1);if(!first)return '尚未提交課末四題檢核。';return '首次作答 '+first.points+'/4分（'+Object.entries(first.answers).map(([n,a])=>'第'+n+'題'+a).join('、')+'）'+(last?'；最近修訂 '+last.points+'/4分（'+Object.entries(last.answers).map(([n,a])=>'第'+n+'題'+a).join('、')+'）':'');}catch{return '尚未提交課末四題檢核。';}
+    }
     const select=document.querySelector('select[data-qid="'+qid+'"]');
     const option=select&&Array.from(select.options).find(o=>o.value===String(raw));
     return option?option.textContent.trim():raw;

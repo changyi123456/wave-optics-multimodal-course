@@ -60,6 +60,10 @@
     for (const node of [...source.querySelectorAll('.page4-interference-map,.compare-table')]) { const boundary=node.querySelector('.book-energy-boundary');if(boundary)groups.push([moveToStorage(boundary)]);media.push(moveToStorage(node)); }
     const visit = node => {
       if (!visibleText(node)) return;
+      if(node.matches('.light-concept-check')){
+        for(const part of [...node.children]){if(part.matches('.concept-head,.concept-item,.concept-actions'))extras.push({type:'concept',node:moveToStorage(part),text:[]});}
+        return;
+      }
       if (node.matches('.exam-box')) {
         const fields = [...node.querySelectorAll('fieldset')];
         extras.push(...fields.map((field, question) => ({ type: 'exercise', node, fields, question, text: [] })));
@@ -120,6 +124,7 @@
   function makeSheet(d, recipe, continuation = false) {
     const sheet = document.createElement('section'); sheet.className = 'forest-sheet'; sheet.dataset.recipeType = recipe.type;
     let focusTitle='';if(innerWidth<=600||innerHeight<650){if(recipe.type==='exercise')focusTitle='概念檢核｜第 '+(recipe.question+1)+' 題';else if(recipe.type==='gallery')focusTitle='生活與科技中的波動光學';else if(!recipe.text.length&&recipe.media){focusTitle=recipe.media.matches('.page4-interference-map')?'建設性與破壞性干涉':recipe.media.matches('table')?'觀察結果比較':recipe.media.querySelector('figcaption b')?.textContent.replace(/^圖\s*[\d-]+\s*/, '').replace(/[。．]\s*$/,'')||'';}}
+    if(recipe.type==='concept')focusTitle=recipe.node.dataset.conceptItem?'概念檢核｜第 '+recipe.node.dataset.conceptItem+' 題':'課末四題概念檢核';
     sheet.append(header(d, continuation,focusTitle));
     const body = document.createElement('div'); body.className = 'forest-body'; sheet.append(body);
     const text = document.createElement('div'); text.className = 'forest-prose' + (d.index === 13 ? ' is-reference' : '');
@@ -140,18 +145,20 @@
       body.classList.add('is-wide');
       mediaHost = document.createElement('div'); mediaHost.className = recipe.type === 'gallery' ? 'forest-gallery' : 'forest-media'; body.append(mediaHost);
       if (recipe.type === 'gallery') for (const photo of recipe.photos) mediaHost.append(photo);
+      if(recipe.type==='concept')mediaHost.append(recipe.node);
       if (recipe.type === 'exercise') { recipe.node.classList.add('forest-exercise'); mediaHost.append(recipe.node); recipe.fields.forEach((f, i) => f.hidden = i !== recipe.question); }
     }
     const takeaway = document.createElement('aside'); takeaway.className = 'forest-takeaway';
     takeaway.innerHTML = '<h3>本節重點</h3><p>' + takeaways[d.index] + '</p>';
     if (d.notes.length) { const b = document.createElement('button'); b.type = 'button'; b.className = 'forest-note-button'; b.textContent = '延伸提問'; b.onclick = () => openNote(d); takeaway.append(b); }
-    if(recipe.type!=='exercise')sheet.append(takeaway); d.source.append(sheet);
+    if(!['exercise','concept'].includes(recipe.type))sheet.append(takeaway); d.source.append(sheet);
     const view = { sheet, text, mediaHost, recipe }; d.sheets.push(view); return view;
   }
   function attachMedia(view) {
     const { recipe, mediaHost } = view;
     if (recipe.media) mediaHost.append(recipe.media);
     if (recipe.photos) for (const photo of recipe.photos) mediaHost.append(photo);
+    if(recipe.type==='concept')mediaHost.append(recipe.node);
     if (recipe.type === 'exercise') { mediaHost.append(recipe.node); recipe.fields.forEach((f, i) => f.hidden = i !== recipe.question); }
   }
   function fits(view) { return view.text.scrollHeight <= view.text.clientHeight + 1; }
