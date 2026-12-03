@@ -1,7 +1,7 @@
 window.COURSE_CONTENT = {
   "schemaVersion": "4.0.0",
   "resourceId": "light-interference-lesson-2",
-  "resourceVersion": "2026.12.03-plan-sync-q7",
+  "resourceVersion": "2026.12.03-q5-four-columns",
   "title": "光的雙狹縫干涉｜單循環探究",
   "subject": "高一上物理",
   "durationMinutes": 50,
@@ -73,10 +73,10 @@ window.COURSE_CONTENT = {
     "L_Q6_ALTERNATE_TYPE": "亮紋與暗紋對應的干涉種類",
     "L_Q4_RECALL_SAME": "Q4 A建設性干涉的一維波合成振幅",
     "L_Q4_RECALL_OPPOSITE": "Q4 B破壞性干涉的一維波合成振幅",
-    "L_Q5_DELTA_0": "Q5 波程差0個波長",
-    "L_Q5_DELTA_1": "Q5 波程差0.5個波長",
-    "L_Q5_DELTA_2": "Q5 波程差1個波長",
-    "L_Q5_DELTA_3": "Q5 波程差1.5個波長",
+    "L_Q5_DELTA_0": "Q5c 第1筆：實際位置亮紋／暗紋",
+    "L_Q5_DELTA_1": "Q5c 第2筆：實際位置亮紋／暗紋",
+    "L_Q5_DELTA_2": "Q5c 第3筆：實際位置亮紋／暗紋",
+    "L_Q5_DELTA_3": "Q5c 第4筆：實際位置亮紋／暗紋",
     "L_Q5_VISITED": "Q5 已比較的波程差位置",
     "L_Q5_SELECTED_MODEL": "Q5 最後點選的屏幕位置",
     "L_CONCEPT_RECORD": "課末四題單選概念檢核（首次與修訂紀錄）",
@@ -85,26 +85,30 @@ window.COURSE_CONTENT = {
     "L_Q3_SUPPLEMENT": "修正Q3的初步解釋與理由",
     "L_Q5_PLAN_DATA": "Q5a 觀察時要記錄的資料",
     "L_Q5_PRED_0": "Q5 0波長：點選前亮暗預測",
-    "L_Q5_R1_0": "Q5c 0：S1至觀察位置的波程（波長為單位）",
-    "L_Q5_R2_0": "Q5c 0：S2至觀察位置的波程（波長為單位）",
-    "L_Q5_TYPE_0": "Q5 0波長：建設性／破壞性干涉",
+    "L_Q5_R1_0": "Q5c 第1筆：兩光源之波程r1（以波長為單位）",
+    "L_Q5_R2_0": "Q5c 第1筆：兩光源之波程r2（以波長為單位）",
+    "L_Q5_TYPE_0": "Q5c 第1筆：理論上的干涉結果",
     "L_Q5_PRED_1": "Q5 半個波長：點選前亮暗預測",
-    "L_Q5_R1_1": "Q5c 半個波長：S1至觀察位置的波程（波長為單位）",
-    "L_Q5_R2_1": "Q5c 半個波長：S2至觀察位置的波程（波長為單位）",
-    "L_Q5_TYPE_1": "Q5 半個波長：建設性／破壞性干涉",
+    "L_Q5_R1_1": "Q5c 第2筆：兩光源之波程r1（以波長為單位）",
+    "L_Q5_R2_1": "Q5c 第2筆：兩光源之波程r2（以波長為單位）",
+    "L_Q5_TYPE_1": "Q5c 第2筆：理論上的干涉結果",
     "L_Q5_PRED_2": "Q5 一個波長：點選前亮暗預測",
-    "L_Q5_R1_2": "Q5c 一個波長：S1至觀察位置的波程（波長為單位）",
-    "L_Q5_R2_2": "Q5c 一個波長：S2至觀察位置的波程（波長為單位）",
-    "L_Q5_TYPE_2": "Q5 一個波長：建設性／破壞性干涉",
+    "L_Q5_R1_2": "Q5c 第3筆：兩光源之波程r1（以波長為單位）",
+    "L_Q5_R2_2": "Q5c 第3筆：兩光源之波程r2（以波長為單位）",
+    "L_Q5_TYPE_2": "Q5c 第3筆：理論上的干涉結果",
     "L_Q5_PRED_3": "Q5 一個半波長：點選前亮暗預測",
-    "L_Q5_R1_3": "Q5c 一個半波長：S1至觀察位置的波程（波長為單位）",
-    "L_Q5_R2_3": "Q5c 一個半波長：S2至觀察位置的波程（波長為單位）",
-    "L_Q5_TYPE_3": "Q5 一個半波長：建設性／破壞性干涉",
-    "L_Q5_DATA_RECORD": "Q5模型讀值與首次預測紀錄",
+    "L_Q5_R1_3": "Q5c 第4筆：兩光源之波程r1（以波長為單位）",
+    "L_Q5_R2_3": "Q5c 第4筆：兩光源之波程r2（以波長為單位）",
+    "L_Q5_TYPE_3": "Q5c 第4筆：理論上的干涉結果",
+    "L_Q5_DATA_RECORD": "Q5c 四欄模型紀錄（波程差、兩光源之波程、理論干涉結果、實際亮暗）",
     "L_AI_PURPOSE": "Q7b使用用途",
     "L_Q3_INITIAL_DRAW": "Q3 初步原理假設作圖",
     "L_Q3_REVISION_DRAW": "修正Q3的初步解釋作圖",
-    "L_Q6_CONCLUSION_DRAW": "Q6 圖文結論作圖"
+    "L_Q6_CONCLUSION_DRAW": "Q6 圖文結論作圖",
+    "L_Q5_RATIO_0": "Q5c 第1筆：波程差Δr（以波長為單位）",
+    "L_Q5_RATIO_1": "Q5c 第2筆：波程差Δr（以波長為單位）",
+    "L_Q5_RATIO_2": "Q5c 第3筆：波程差Δr（以波長為單位）",
+    "L_Q5_RATIO_3": "Q5c 第4筆：波程差Δr（以波長為單位）"
   },
   "inquiryFramework": {
     "mainPhases": [
@@ -448,25 +452,25 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5 波程差0個波長",
       "type": "select",
-      "label": "Q5 波程差0個波長"
+      "label": "Q5c 第1筆：實際位置亮紋／暗紋"
     },
     "L_Q5_DELTA_1": {
       "stage": 3,
       "worksheet": "Q5 波程差0.5個波長",
       "type": "select",
-      "label": "Q5 波程差0.5個波長"
+      "label": "Q5c 第2筆：實際位置亮紋／暗紋"
     },
     "L_Q5_DELTA_2": {
       "stage": 3,
       "worksheet": "Q5 波程差1個波長",
       "type": "select",
-      "label": "Q5 波程差1個波長"
+      "label": "Q5c 第3筆：實際位置亮紋／暗紋"
     },
     "L_Q5_DELTA_3": {
       "stage": 3,
       "worksheet": "Q5 波程差1.5個波長",
       "type": "select",
-      "label": "Q5 波程差1.5個波長"
+      "label": "Q5c 第4筆：實際位置亮紋／暗紋"
     },
     "L_Q5_VISITED": {
       "stage": 3,
@@ -518,24 +522,24 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R1_0": {
-      "label": "Q5c 0：S1至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第1筆：兩光源之波程r1（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_R2_0": {
-      "label": "Q5c 0：S2至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第1筆：兩光源之波程r2（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_TYPE_0": {
-      "label": "Q5 0波長：建設性／破壞性干涉",
+      "label": "Q5c 第1筆：理論上的干涉結果",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
@@ -546,24 +550,24 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R1_1": {
-      "label": "Q5c 半個波長：S1至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第2筆：兩光源之波程r1（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_R2_1": {
-      "label": "Q5c 半個波長：S2至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第2筆：兩光源之波程r2（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_TYPE_1": {
-      "label": "Q5 半個波長：建設性／破壞性干涉",
+      "label": "Q5c 第2筆：理論上的干涉結果",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
@@ -574,24 +578,24 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R1_2": {
-      "label": "Q5c 一個波長：S1至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第3筆：兩光源之波程r1（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_R2_2": {
-      "label": "Q5c 一個波長：S2至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第3筆：兩光源之波程r2（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_TYPE_2": {
-      "label": "Q5 一個波長：建設性／破壞性干涉",
+      "label": "Q5c 第3筆：理論上的干涉結果",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
@@ -602,31 +606,31 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
-      "retired": false
+      "retired": true
     },
     "L_Q5_R1_3": {
-      "label": "Q5c 一個半波長：S1至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第4筆：兩光源之波程r1（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_R2_3": {
-      "label": "Q5c 一個半波長：S2至觀察位置的波程（波長為單位）",
+      "label": "Q5c 第4筆：兩光源之波程r2（以波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
       "retired": false
     },
     "L_Q5_TYPE_3": {
-      "label": "Q5 一個半波長：建設性／破壞性干涉",
+      "label": "Q5c 第4筆：理論上的干涉結果",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "select",
       "retired": false
     },
     "L_Q5_DATA_RECORD": {
-      "label": "Q5模型讀值與首次預測紀錄",
+      "label": "Q5c 四欄模型紀錄（波程差、兩光源之波程、理論干涉結果、實際亮暗）",
       "stage": 3,
       "worksheet": "Q5c",
       "type": "hidden",
@@ -656,6 +660,34 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q6",
       "type": "drawing"
+    },
+    "L_Q5_RATIO_0": {
+      "label": "Q5c 第1筆：波程差Δr（以波長為單位）",
+      "stage": 3,
+      "worksheet": "Q5c",
+      "type": "hidden",
+      "retired": false
+    },
+    "L_Q5_RATIO_1": {
+      "label": "Q5c 第2筆：波程差Δr（以波長為單位）",
+      "stage": 3,
+      "worksheet": "Q5c",
+      "type": "hidden",
+      "retired": false
+    },
+    "L_Q5_RATIO_2": {
+      "label": "Q5c 第3筆：波程差Δr（以波長為單位）",
+      "stage": 3,
+      "worksheet": "Q5c",
+      "type": "hidden",
+      "retired": false
+    },
+    "L_Q5_RATIO_3": {
+      "label": "Q5c 第4筆：波程差Δr（以波長為單位）",
+      "stage": 3,
+      "worksheet": "Q5c",
+      "type": "hidden",
+      "retired": false
     }
   },
   "validation": {
@@ -694,13 +726,9 @@ window.COURSE_CONTENT = {
       "required": [
         "L_Q4_PLAN",
         "L_Q5_PLAN_DATA",
-        "L_Q5_PRED_0",
         "L_Q5_TYPE_0",
-        "L_Q5_PRED_1",
         "L_Q5_TYPE_1",
-        "L_Q5_PRED_2",
         "L_Q5_TYPE_2",
-        "L_Q5_PRED_3",
         "L_Q5_TYPE_3",
         "L_Q5_DELTA_0",
         "L_Q5_DELTA_1",
@@ -717,7 +745,11 @@ window.COURSE_CONTENT = {
         "L_Q5_R1_2",
         "L_Q5_R2_2",
         "L_Q5_R1_3",
-        "L_Q5_R2_3"
+        "L_Q5_R2_3",
+        "L_Q5_RATIO_0",
+        "L_Q5_RATIO_1",
+        "L_Q5_RATIO_2",
+        "L_Q5_RATIO_3"
       ]
     }
   },

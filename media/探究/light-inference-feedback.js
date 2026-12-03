@@ -7,7 +7,7 @@
  const displayValue=q=>{const f=field(q);return f?.tagName==='SELECT'?f.selectedOptions[0]?.textContent||'':value(q);};
  const groups={
   'light-recall':{qids:['L_Q4_RECALL_SAME','L_Q4_RECALL_OPPOSITE'],target:'.light-recall',tip:'回看兩種一維波的完整週期：同時同處的位移相加；振幅取最大偏離量，相消不使兩列波永久消失。'},
-  'light-wavepath':{qids:[0,1,2,3].flatMap(i=>['L_Q5_PRED_'+i,'L_Q5_TYPE_'+i,'L_Q5_DELTA_'+i,'L_Q5_R1_'+i,'L_Q5_R2_'+i]),target:'#double-slit-sim',tip:'依序點選0、半個、一個及一個半波長，沿著「波程差→干涉類型→光的強度與亮暗」比較；一個波長仍會建設性干涉。'},
+  'light-wavepath':{qids:[0,1,2,3].flatMap(i=>['L_Q5_RATIO_'+i,'L_Q5_TYPE_'+i,'L_Q5_DELTA_'+i,'L_Q5_R1_'+i,'L_Q5_R2_'+i]),target:'#double-slit-sim',tip:'依序點選0、半個、一個及一個半波長，沿著「波程差→干涉類型→光的強度與亮暗」比較；一個波長仍會建設性干涉。'},
   'light-screen':{record:true,qids:['L2_Q02_FEATURES','L_Q2_PHOTO_NAME','L_Q2_COMPARE'],target:'#l-q2',tip:'回看真實屏幕照片，從中央向兩側讀取條紋數量、亮暗變化與對稱性。'},
   'light-plan':{record:true,qids:['L_Q4_PLAN','L_Q5_PLAN_DATA'],target:'#l-q5',tip:'比較位置與暫停時刻時，先保持光源、狹縫與屏幕條件不變。'},
   'light-path-observation':{qids:['L_Q4_B_PATH','L_Q4_D_PATH','L_Q4_B_TIME','L_Q4_D_TIME'],target:'#double-slit-sim',tip:'切換波前模擬，觀察來自兩狹縫的波是否都能到達中央亮紋與相鄰暗紋；比較兩個暫停時刻，分清移動的波面與固定的亮暗位置。'},

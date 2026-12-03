@@ -13,7 +13,7 @@
    const base=window.InquiryPageGate?.issues(page)||[];
    if(page.dataset.readerPage==='q5'){
      const result=window.InquiryInference?.result('light-wavepath');
-     if(result&&!result.ok)base.push({message:'請先完成四個波程差的預測與觀察。',selector:'[data-q5-work="compare"]'});
+     if(result&&!result.ok)base.push({message:'請先完成四筆波程差、兩光源之波程、理論干涉結果與實際亮暗紀錄。',selector:'[data-sample-tab="0"]'});
    }
    return base;
  }
