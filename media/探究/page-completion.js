@@ -10,7 +10,7 @@
   };
   const drawingGroups=course.resourceId==='physics-wave-interference-lesson-1'
     ? [['L1_Q01_ROPE_DRAW','L1_Q01_ROPE_DRAW_ALT'],['W_Q1_B_DRAW','W_Q1_B'],['W_Q6_DRAW','W_Q6_ALT']]
-    : [['L2_Q01_PATTERN_DRAW','L2_Q01_PATTERN_DRAW_ALT'],['L2_Q02_OBSERVATION_DRAW','L2_Q02_OBSERVATION_DRAW_ALT']];
+    : [['L2_Q01_PATTERN_DRAW','L2_Q01_PATTERN_DRAW_ALT'],['L2_Q02_OBSERVATION_DRAW','L2_Q02_OBSERVATION_DRAW_ALT'],['L_Q3_INITIAL_DRAW','L_Q3_INITIAL'],['L_Q3_REVISION_DRAW','L_Q3_SUPPLEMENT'],['L_Q6_CONCLUSION_DRAW','L_Q7_OWN']];
   function drawn(q){
     const canvas=document.querySelector(`[data-drawing-qid="${q}"]`);
     if(canvas?.dataset.attempted)return canvas.dataset.attempted==='true';
@@ -51,7 +51,7 @@
     // Preserve the student's own conclusion before the AI panel opens. A filled
     // conclusion is sufficient; no extra hidden token or correctness check.
     page.querySelectorAll('[data-preserve-own]:not(:disabled)').forEach(button=>{
-      if(value(button.dataset.ownQid))button.click();
+      if(value(button.dataset.ownQid)||document.querySelector('[data-drawing-qid="L_Q6_CONCLUSION_DRAW"]')?.dataset.attempted==='true')button.click();
     });
     return true;
   }

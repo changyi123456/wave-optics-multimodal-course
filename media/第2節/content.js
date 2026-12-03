@@ -1,7 +1,7 @@
 window.COURSE_CONTENT = {
   "schemaVersion": "4.0.0",
   "resourceId": "light-interference-lesson-2",
-  "resourceVersion": "2026.12.01-worksheet11-sync",
+  "resourceVersion": "2026.12.03-plan-sync-q7",
   "title": "光的雙狹縫干涉｜單循環探究",
   "subject": "高一上物理",
   "durationMinutes": 50,
@@ -16,11 +16,11 @@ window.COURSE_CONTENT = {
     },
     {
       "id": 2,
-      "title": "Q2–Q4：觀察與探索"
+      "title": "Q2–Q4與Q3修正"
     },
     {
       "id": 3,
-      "title": "Q5–Q8：分析、結論與查核"
+      "title": "Q5–Q7：實驗、結論與AI回饋"
     }
   ],
   "questions": {
@@ -37,12 +37,12 @@ window.COURSE_CONTENT = {
     "L2_Q02_OBSERVATION_DRAW_ALT": "若不方便畫圖，可用文字描述",
     "L2_Q02_FEATURES": "Q2我觀察到的兩項特徵",
     "L_Q3_INITIAL": "運用水波干涉經驗提出初步解釋；保留這個想法，稍後以資料檢查",
-    "L_Q4_PLAN": "Q5a我要比較的位置或條件",
+    "L_Q4_PLAN": "Q5a 要比較的條紋位置",
     "L_Q4_B_PATH": "中央亮紋：兩列光波能否到達",
     "L_Q4_B_TIME": "中央亮紋：不同時刻的比較",
     "L_Q4_D_PATH": "相鄰暗紋：兩列光波能否到達",
     "L_Q4_D_TIME": "相鄰暗紋：不同時刻的比較",
-    "L_Q4_PATH_DRAW": "Q5d 兩狹縫到亮紋、暗紋的四條光路",
+    "L_Q4_PATH_DRAW": "學習困難回看：亮紋與暗紋的兩條光路（需要時作圖）",
     "L_Q5_P_REL": "Q4b A同相：一維波振動關係",
     "L_Q5_P_PRED": "P預測振幅與光強",
     "L_Q5_P_CHECK": "Q4 A對應光的亮紋與說明",
@@ -56,19 +56,19 @@ window.COURSE_CONTENT = {
     "L_Q6_ALTERNATE_EVIDENCE": "離開中央明暗交替核對",
     "L_Q6_SYMMETRY_MODEL": "對稱P、P′亮暗相同的兩條光路推論",
     "L_Q6_SYMMETRY_EVIDENCE": "兩側對稱位置亮暗相同核對",
-    "L_Q7_OWN": "Q7我的個人結論",
-    "L_AI_OWN_LOCK": "Q7個人結論保留時間",
-    "L_AI_PLAN": "Q8a我的查核計畫",
-    "L_AI_MODE": "Q8b AI使用方式",
+    "L_Q7_OWN": "Q6 用圖或文字形成光的干涉現象完整定性理論解釋",
+    "L_AI_OWN_LOCK": "Q6 個人結論保留時間",
+    "L_AI_PLAN": "Q7a我的查核計畫",
+    "L_AI_MODE": "Q7b AI使用方式",
     "L_AI_SOURCE": "工具／文本名稱",
     "L_AI_DATE": "日期",
     "L_AI_VERSION": "可見版本（無顯示填「未提供」）",
-    "L_AI_QUOTE": "Q8a AI或查核卡說法節錄",
-    "L_AI_EVIDENCE": "Q8a課堂資料核對",
-    "L_AI_JUDGE": "Q8a支持／不支持／資料不足",
-    "L_AI_REASON": "Q8a判斷理由／還缺的條件",
+    "L_AI_QUOTE": "Q7a 記錄AI對Q6回答給的回饋",
+    "L_AI_EVIDENCE": "Q7a課堂資料核對",
+    "L_AI_JUDGE": "Q7a支持／不支持／資料不足",
+    "L_AI_REASON": "Q7a判斷理由／還缺的條件",
     "L_AI_FINAL": "我最後保留／修改哪一句？依據是什麼？",
-    "L_AI_REFLECT": "Q8b幫助或干擾理解之處",
+    "L_AI_REFLECT": "Q7b 評估AI回饋是否幫助或干擾理解",
     "L_Q6_CENTER_TYPE": "中央亮紋對應的干涉種類",
     "L_Q6_ALTERNATE_TYPE": "亮紋與暗紋對應的干涉種類",
     "L_Q4_RECALL_SAME": "Q4 A建設性干涉的一維波合成振幅",
@@ -82,34 +82,38 @@ window.COURSE_CONTENT = {
     "L_CONCEPT_RECORD": "課末四題單選概念檢核（首次與修訂紀錄）",
     "L_Q2_PHOTO_NAME": "實驗照片來源／名稱",
     "L_Q2_COMPARE": "與模擬相同或不同之處",
-    "L_Q3_SUPPLEMENT": "我對Q3的補充與理由",
-    "L_Q5_PLAN_DATA": "Q5a要記錄的資料與理由",
+    "L_Q3_SUPPLEMENT": "修正Q3的初步解釋與理由",
+    "L_Q5_PLAN_DATA": "Q5a 觀察時要記錄的資料",
     "L_Q5_PRED_0": "Q5 0波長：點選前亮暗預測",
-    "L_Q5_R1_0": "Q5 0波長：第一路長度（以波長為單位）",
-    "L_Q5_R2_0": "Q5 0波長：第二路長度（以波長為單位）",
+    "L_Q5_R1_0": "Q5c 0：S1至觀察位置的波程（波長為單位）",
+    "L_Q5_R2_0": "Q5c 0：S2至觀察位置的波程（波長為單位）",
     "L_Q5_TYPE_0": "Q5 0波長：建設性／破壞性干涉",
     "L_Q5_PRED_1": "Q5 半個波長：點選前亮暗預測",
-    "L_Q5_R1_1": "Q5 半個波長：第一路長度（以波長為單位）",
-    "L_Q5_R2_1": "Q5 半個波長：第二路長度（以波長為單位）",
+    "L_Q5_R1_1": "Q5c 半個波長：S1至觀察位置的波程（波長為單位）",
+    "L_Q5_R2_1": "Q5c 半個波長：S2至觀察位置的波程（波長為單位）",
     "L_Q5_TYPE_1": "Q5 半個波長：建設性／破壞性干涉",
     "L_Q5_PRED_2": "Q5 一個波長：點選前亮暗預測",
-    "L_Q5_R1_2": "Q5 一個波長：第一路長度（以波長為單位）",
-    "L_Q5_R2_2": "Q5 一個波長：第二路長度（以波長為單位）",
+    "L_Q5_R1_2": "Q5c 一個波長：S1至觀察位置的波程（波長為單位）",
+    "L_Q5_R2_2": "Q5c 一個波長：S2至觀察位置的波程（波長為單位）",
     "L_Q5_TYPE_2": "Q5 一個波長：建設性／破壞性干涉",
     "L_Q5_PRED_3": "Q5 一個半波長：點選前亮暗預測",
-    "L_Q5_R1_3": "Q5 一個半波長：第一路長度（以波長為單位）",
-    "L_Q5_R2_3": "Q5 一個半波長：第二路長度（以波長為單位）",
+    "L_Q5_R1_3": "Q5c 一個半波長：S1至觀察位置的波程（波長為單位）",
+    "L_Q5_R2_3": "Q5c 一個半波長：S2至觀察位置的波程（波長為單位）",
     "L_Q5_TYPE_3": "Q5 一個半波長：建設性／破壞性干涉",
     "L_Q5_DATA_RECORD": "Q5模型讀值與首次預測紀錄",
-    "L_AI_PURPOSE": "Q8b使用用途"
+    "L_AI_PURPOSE": "Q7b使用用途",
+    "L_Q3_INITIAL_DRAW": "Q3 初步原理假設作圖",
+    "L_Q3_REVISION_DRAW": "修正Q3的初步解釋作圖",
+    "L_Q6_CONCLUSION_DRAW": "Q6 圖文結論作圖"
   },
   "inquiryFramework": {
     "mainPhases": [
-      "觀察現象與察覺問題",
-      "形成問題與假說",
-      "規劃與執行探究",
-      "依據證據提出結論",
-      "表達、討論與省思"
+      "現象觀察與察覺問題",
+      "提出可驗證的觀點或假說",
+      "設計與形成實驗",
+      "分析資料與形成解釋",
+      "依據證據結論",
+      "查核與反思"
     ],
     "subPhases": [
       "形成或訂定問題",
@@ -195,7 +199,7 @@ window.COURSE_CONTENT = {
       "worksheet": "Q3"
     },
     "L_Q4_PLAN": {
-      "label": "Q5a我要比較的位置或條件",
+      "label": "Q5a 要比較的條紋位置",
       "stage": 3,
       "worksheet": "Q5a",
       "type": "text",
@@ -205,30 +209,34 @@ window.COURSE_CONTENT = {
       "label": "中央亮紋：兩列光波能否到達",
       "stage": 3,
       "worksheet": "Q5",
-      "type": "select"
+      "type": "select",
+      "retired": true
     },
     "L_Q4_B_TIME": {
       "label": "中央亮紋：不同時刻的比較",
       "stage": 3,
       "worksheet": "Q5",
-      "type": "select"
+      "type": "select",
+      "retired": true
     },
     "L_Q4_D_PATH": {
       "label": "相鄰暗紋：兩列光波能否到達",
       "stage": 3,
       "worksheet": "Q5",
-      "type": "select"
+      "type": "select",
+      "retired": true
     },
     "L_Q4_D_TIME": {
       "label": "相鄰暗紋：不同時刻的比較",
       "stage": 3,
       "worksheet": "Q5",
-      "type": "select"
+      "type": "select",
+      "retired": true
     },
     "L_Q4_PATH_DRAW": {
-      "label": "Q5d 兩狹縫到亮紋、暗紋的四條光路",
+      "label": "學習困難回看：亮紋與暗紋的兩條光路（需要時作圖）",
       "stage": 3,
-      "worksheet": "Q5",
+      "worksheet": "學習困難回看",
       "type": "drawing"
     },
     "L_Q5_P_REL": {
@@ -283,7 +291,8 @@ window.COURSE_CONTENT = {
       "label": "中央較亮模型推論",
       "stage": 3,
       "worksheet": "Q6",
-      "type": "select"
+      "type": "select",
+      "retired": true
     },
     "L_Q6_CENTER_EVIDENCE": {
       "label": "中央較亮核對",
@@ -296,7 +305,8 @@ window.COURSE_CONTENT = {
       "label": "離開中央明暗交替模型推論",
       "stage": 3,
       "worksheet": "Q6",
-      "type": "select"
+      "type": "select",
+      "retired": true
     },
     "L_Q6_ALTERNATE_EVIDENCE": {
       "label": "離開中央明暗交替核對",
@@ -310,7 +320,7 @@ window.COURSE_CONTENT = {
       "stage": 3,
       "worksheet": "Q6",
       "type": "select",
-      "retired": false
+      "retired": true
     },
     "L_Q6_SYMMETRY_EVIDENCE": {
       "label": "兩側對稱位置亮暗相同核對",
@@ -320,89 +330,89 @@ window.COURSE_CONTENT = {
       "retired": true
     },
     "L_Q7_OWN": {
-      "label": "Q7我的個人結論",
+      "label": "Q6 用圖或文字形成光的干涉現象完整定性理論解釋",
       "stage": 3,
-      "worksheet": "Q7",
+      "worksheet": "Q6",
       "type": "text",
       "retired": false
     },
     "L_AI_OWN_LOCK": {
-      "label": "Q7個人結論保留時間",
+      "label": "Q6 個人結論保留時間",
       "stage": 3,
-      "worksheet": "Q7",
+      "worksheet": "Q6",
       "type": "hidden",
       "retired": false
     },
     "L_AI_PLAN": {
-      "label": "Q8a我的查核計畫",
+      "label": "Q7a我的查核計畫",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_AI_MODE": {
-      "label": "Q8b AI使用方式",
+      "label": "Q7b AI使用方式",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7",
       "type": "hidden",
-      "retired": false
+      "retired": true
     },
     "L_AI_SOURCE": {
       "label": "工具／文本名稱",
       "stage": 3,
-      "worksheet": "Q8a",
+      "worksheet": "Q7a",
       "retired": true
     },
     "L_AI_DATE": {
       "label": "日期",
       "stage": 3,
-      "worksheet": "Q8a",
+      "worksheet": "Q7a",
       "retired": true
     },
     "L_AI_VERSION": {
       "label": "可見版本（無顯示填「未提供」）",
       "stage": 3,
-      "worksheet": "Q8a",
+      "worksheet": "Q7a",
       "retired": true
     },
     "L_AI_QUOTE": {
-      "label": "Q8a AI或查核卡說法節錄",
+      "label": "Q7a 記錄AI對Q6回答給的回饋",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7a",
       "type": "text",
       "retired": false
     },
     "L_AI_EVIDENCE": {
-      "label": "Q8a課堂資料核對",
+      "label": "Q7a課堂資料核對",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_AI_JUDGE": {
-      "label": "Q8a支持／不支持／資料不足",
+      "label": "Q7a支持／不支持／資料不足",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7",
       "type": "select",
-      "retired": false
+      "retired": true
     },
     "L_AI_REASON": {
-      "label": "Q8a判斷理由／還缺的條件",
+      "label": "Q7a判斷理由／還缺的條件",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7",
       "type": "text",
-      "retired": false
+      "retired": true
     },
     "L_AI_FINAL": {
       "label": "我最後保留／修改哪一句？依據是什麼？",
       "stage": 3,
-      "worksheet": "Q8b",
+      "worksheet": "Q7b",
       "retired": true
     },
     "L_AI_REFLECT": {
-      "label": "Q8b幫助或干擾理解之處",
+      "label": "Q7b 評估AI回饋是否幫助或干擾理解",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7b",
       "type": "text",
       "retired": false
     },
@@ -490,14 +500,14 @@ window.COURSE_CONTENT = {
       "retired": false
     },
     "L_Q3_SUPPLEMENT": {
-      "label": "我對Q3的補充與理由",
+      "label": "修正Q3的初步解釋與理由",
       "stage": 2,
-      "worksheet": "Q4",
+      "worksheet": "Q3修正",
       "type": "text",
       "retired": false
     },
     "L_Q5_PLAN_DATA": {
-      "label": "Q5a要記錄的資料與理由",
+      "label": "Q5a 觀察時要記錄的資料",
       "stage": 3,
       "worksheet": "Q5a",
       "type": "text",
@@ -511,18 +521,18 @@ window.COURSE_CONTENT = {
       "retired": false
     },
     "L_Q5_R1_0": {
-      "label": "Q5 0波長：第一路長度（以波長為單位）",
+      "label": "Q5c 0：S1至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_R2_0": {
-      "label": "Q5 0波長：第二路長度（以波長為單位）",
+      "label": "Q5c 0：S2至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_TYPE_0": {
       "label": "Q5 0波長：建設性／破壞性干涉",
@@ -539,18 +549,18 @@ window.COURSE_CONTENT = {
       "retired": false
     },
     "L_Q5_R1_1": {
-      "label": "Q5 半個波長：第一路長度（以波長為單位）",
+      "label": "Q5c 半個波長：S1至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_R2_1": {
-      "label": "Q5 半個波長：第二路長度（以波長為單位）",
+      "label": "Q5c 半個波長：S2至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_TYPE_1": {
       "label": "Q5 半個波長：建設性／破壞性干涉",
@@ -567,18 +577,18 @@ window.COURSE_CONTENT = {
       "retired": false
     },
     "L_Q5_R1_2": {
-      "label": "Q5 一個波長：第一路長度（以波長為單位）",
+      "label": "Q5c 一個波長：S1至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_R2_2": {
-      "label": "Q5 一個波長：第二路長度（以波長為單位）",
+      "label": "Q5c 一個波長：S2至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_TYPE_2": {
       "label": "Q5 一個波長：建設性／破壞性干涉",
@@ -595,18 +605,18 @@ window.COURSE_CONTENT = {
       "retired": false
     },
     "L_Q5_R1_3": {
-      "label": "Q5 一個半波長：第一路長度（以波長為單位）",
+      "label": "Q5c 一個半波長：S1至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_R2_3": {
-      "label": "Q5 一個半波長：第二路長度（以波長為單位）",
+      "label": "Q5c 一個半波長：S2至觀察位置的波程（波長為單位）",
       "stage": 3,
       "worksheet": "Q5c",
-      "type": "text",
-      "retired": true
+      "type": "hidden",
+      "retired": false
     },
     "L_Q5_TYPE_3": {
       "label": "Q5 一個半波長：建設性／破壞性干涉",
@@ -623,11 +633,29 @@ window.COURSE_CONTENT = {
       "retired": false
     },
     "L_AI_PURPOSE": {
-      "label": "Q8b使用用途",
+      "label": "Q7b使用用途",
       "stage": 3,
-      "worksheet": "Q8",
+      "worksheet": "Q7",
       "type": "text",
-      "retired": false
+      "retired": true
+    },
+    "L_Q3_INITIAL_DRAW": {
+      "label": "Q3 初步原理假設作圖",
+      "stage": 2,
+      "worksheet": "Q3",
+      "type": "drawing"
+    },
+    "L_Q3_REVISION_DRAW": {
+      "label": "修正Q3的初步解釋作圖",
+      "stage": 2,
+      "worksheet": "Q3修正",
+      "type": "drawing"
+    },
+    "L_Q6_CONCLUSION_DRAW": {
+      "label": "Q6 圖文結論作圖",
+      "stage": 3,
+      "worksheet": "Q6",
+      "type": "drawing"
     }
   },
   "validation": {
@@ -652,7 +680,6 @@ window.COURSE_CONTENT = {
         "L2_Q02_FEATURES",
         "L_Q2_PHOTO_NAME",
         "L_Q2_COMPARE",
-        "L_Q3_INITIAL",
         "L_Q4_RECALL_SAME",
         "L_Q4_RECALL_OPPOSITE",
         "L_Q5_P_CHECK",
@@ -667,10 +694,6 @@ window.COURSE_CONTENT = {
       "required": [
         "L_Q4_PLAN",
         "L_Q5_PLAN_DATA",
-        "L_Q4_B_PATH",
-        "L_Q4_B_TIME",
-        "L_Q4_D_PATH",
-        "L_Q4_D_TIME",
         "L_Q5_PRED_0",
         "L_Q5_TYPE_0",
         "L_Q5_PRED_1",
@@ -684,19 +707,17 @@ window.COURSE_CONTENT = {
         "L_Q5_DELTA_2",
         "L_Q5_DELTA_3",
         "L_Q5_VISITED",
-        "L_Q6_CENTER_MODEL",
-        "L_Q6_ALTERNATE_MODEL",
-        "L_Q6_SYMMETRY_MODEL",
-        "L_Q7_OWN",
         "L_AI_OWN_LOCK",
-        "L_AI_PLAN",
         "L_AI_QUOTE",
-        "L_AI_EVIDENCE",
-        "L_AI_JUDGE",
-        "L_AI_REASON",
         "L_AI_REFLECT",
-        "L_AI_MODE",
-        "L_AI_PURPOSE"
+        "L_Q5_R1_0",
+        "L_Q5_R2_0",
+        "L_Q5_R1_1",
+        "L_Q5_R2_1",
+        "L_Q5_R1_2",
+        "L_Q5_R2_2",
+        "L_Q5_R1_3",
+        "L_Q5_R2_3"
       ]
     }
   },
@@ -931,10 +952,10 @@ window.COURSE_CONTENT = {
     "L_Q6_ALTERNATE_MODEL": "離開中央，波程差改變，依序增強與相消",
     "L_Q4_RECALL_SAME": "合成振幅2，建設性干涉",
     "L_Q4_RECALL_OPPOSITE": "合成振幅0，完全破壞性干涉",
-    "L_Q5_DELTA_0": "同相增強，亮紋",
-    "L_Q5_DELTA_1": "等振幅反相相消，暗紋",
-    "L_Q5_DELTA_2": "同相增強，亮紋",
-    "L_Q5_DELTA_3": "等振幅反相相消，暗紋",
+    "L_Q5_DELTA_0": "亮紋",
+    "L_Q5_DELTA_1": "暗紋",
+    "L_Q5_DELTA_2": "亮紋",
+    "L_Q5_DELTA_3": "暗紋",
     "L_Q5_TYPE_0": "建設性干涉",
     "L_Q5_TYPE_1": "破壞性干涉",
     "L_Q5_TYPE_2": "建設性干涉",

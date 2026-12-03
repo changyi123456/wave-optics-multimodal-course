@@ -7,12 +7,12 @@
  const displayValue=q=>{const f=field(q);return f?.tagName==='SELECT'?f.selectedOptions[0]?.textContent||'':value(q);};
  const groups={
   'light-recall':{qids:['L_Q4_RECALL_SAME','L_Q4_RECALL_OPPOSITE'],target:'.light-recall',tip:'回看兩種一維波的完整週期：同時同處的位移相加；振幅取最大偏離量，相消不使兩列波永久消失。'},
-  'light-wavepath':{qids:[0,1,2,3].flatMap(i=>['L_Q5_PRED_'+i,'L_Q5_TYPE_'+i,'L_Q5_DELTA_'+i]),target:'#double-slit-sim',tip:'依序點選0、半個、一個及一個半波長，沿著「波程差→干涉類型→光的強度與亮暗」比較；一個波長仍會建設性干涉。'},
+  'light-wavepath':{qids:[0,1,2,3].flatMap(i=>['L_Q5_PRED_'+i,'L_Q5_TYPE_'+i,'L_Q5_DELTA_'+i,'L_Q5_R1_'+i,'L_Q5_R2_'+i]),target:'#double-slit-sim',tip:'依序點選0、半個、一個及一個半波長，沿著「波程差→干涉類型→光的強度與亮暗」比較；一個波長仍會建設性干涉。'},
   'light-screen':{record:true,qids:['L2_Q02_FEATURES','L_Q2_PHOTO_NAME','L_Q2_COMPARE'],target:'#l-q2',tip:'回看真實屏幕照片，從中央向兩側讀取條紋數量、亮暗變化與對稱性。'},
   'light-plan':{record:true,qids:['L_Q4_PLAN','L_Q5_PLAN_DATA'],target:'#l-q5',tip:'比較位置與暫停時刻時，先保持光源、狹縫與屏幕條件不變。'},
   'light-path-observation':{qids:['L_Q4_B_PATH','L_Q4_D_PATH','L_Q4_B_TIME','L_Q4_D_TIME'],target:'#double-slit-sim',tip:'切換波前模擬，觀察來自兩狹縫的波是否都能到達中央亮紋與相鄰暗紋；比較兩個暫停時刻，分清移動的波面與固定的亮暗位置。'},
   'light-drawing':{qids:[],drawing:true,target:'#double-slit-sim',tip:'回看兩個次波源的位置。由兩條狹縫分別連到中央亮紋，再分別連到相鄰暗紋，共四條直線；圓弧是波面。'},
-  'light-pq':{qids:['L_Q4_RECALL_SAME','L_Q4_RECALL_OPPOSITE','L_Q5_P_CHECK','L_Q5_Q_CHECK'],target:'#light-wave-comparison',tip:'回看左側一維波的完整週期與右側實拍標記：建設性干涉對應亮紋，完全破壞性干涉對應理想暗紋。光波疊加的是電場，不以單一瞬間判亮暗。'},
+  'light-pq':{qids:['L_Q4_RECALL_SAME','L_Q4_RECALL_OPPOSITE','L_Q5_P_CHECK','L_Q5_Q_CHECK'],target:'#light-wave-comparison',tip:'回看左側一維波的完整週期與右側實拍標記：建設性干涉對應亮紋，完全破壞性干涉對應理想暗紋。以完整週期的疊加對照光的強度，不以單一瞬間判斷亮暗。'},
   'light-symmetry':{qids:['L_Q6_SYMMETRY_MODEL'],target:'#huygens-canvas',tip:'標出以中央B為中心的對稱P、P′，比較兩條光路的長短是否互換，以及波程差大小是否相同。'},
   'light-center':{qids:['L_Q6_CENTER_MODEL'],target:'#huygens-canvas',tip:'比較兩條狹縫到中央亮紋的光路長度；再回Q4核對兩列波振動情形相同時的疊加，連結建設性干涉。'},
   'light-alternate':{qids:['L_Q6_ALTERNATE_MODEL'],target:'#double-slit-sim',tip:'比較亮紋與暗紋的位置，再回Q4觀察相互增強與等大反向相消，連結建設性干涉和破壞性干涉。'}
@@ -35,19 +35,26 @@
  function difficulty(id,r){
   const noArrival=(r.wrong||[]).some(q=>/沒有.*光|只有一條狹縫/.test(value(q)));
   if(['light-wavepath','light-path-observation'].includes(id)&&noArrival)return{code:'M06',text:'暗紋仍有來自兩狹縫的光波到達。保留暗紋位置的兩條光路，再回一維波比較完全破壞性干涉；不能把暗紋解釋為沒有光。'};
-  if(id==='light-wavepath')return{code:'M07',text:'先讀兩條光路長度差，再沿模型下方四步對照連到干涉結果、干涉類型與亮暗。特別比較一個波長與半個波長，不只背亮暗順序。'};
+  if(id==='light-wavepath')return{code:'M07',text:'回看Q4同相疊加或等振幅反相疊加，再比較Q5記錄的兩光源之波程。將波程差連到建設性／破壞性干涉與亮紋／暗紋，返回原紀錄修正。'};
   return{code:'',text:groups[id].tip};
  }
- function go(id){const message=$('[data-light-check="'+id+'"]')?.closest('.inquiry-summary')?.querySelector('.inference-feedback');if(message)message.hidden=true;const g=groups[id],r=result(id),d=difficulty(id,r),target=$(g.target);const stage=target.closest('[data-stage]');if(stage)$('[data-nav="'+stage.dataset.stage+'"]')?.click();setTimeout(()=>{if(stage?.hidden)return;if(g.target==='#double-slit-sim'){
-   $('[data-sim-view="model"]')?.click();let ratio=d.code==='M06'?.5:null;
-   if(id==='light-wavepath'&&ratio===null){const q=r.wrong[0],match=q?.match(/_([0-3])$/);if(match)ratio=[0,.5,1,1.5][Number(match[1])];}
-   if(ratio!==null){const sim=window.LightDoubleSlitSimulation;sim?.selectY(sim.targetY(ratio),false);const sample=[0,.5,1,1.5].indexOf(ratio);if(sample>=0)window.LightWorksheet11?.showSample(sample);}
-  }CoursePager?.reveal(target);target.tabIndex=-1;target.focus({preventScroll:true});returnTrail(target,$('[data-light-check="'+id+'"]'));},80);document.dispatchEvent(new CustomEvent('inquiry-return',{detail:{target:g.target,reason:d.text,checkpoint:id,difficulty:d.code}}));}
+ function go(id){
+  const source=$('[data-light-check="'+id+'"]'),message=source?.closest('.inquiry-summary')?.querySelector('.inference-feedback');if(message)message.hidden=true;
+  const g=groups[id],r=result(id),d=difficulty(id,r);let target=$(g.target),ratio=null;
+  if(id==='light-wavepath'){
+   const match=r.wrong[0]?.match(/_([0-3])$/);ratio=match?[0,.5,1,1.5][Number(match[1])]:null;
+   if(d.code==='M07'&&ratio!==null){target=$('#light-wave-comparison');$('[data-wave-case="'+(Math.round(ratio*2)%2?'opposite':'same')+'"]').click();}
+   if(d.code==='M06')ratio=.5;
+  }
+  if(!target)return;const st=target.closest('[data-stage]');if(st)$('[data-nav="'+st.dataset.stage+'"]')?.click();
+  setTimeout(()=>{if(target.id==='double-slit-sim'){$('[data-sim-view="model"]')?.click();if(ratio!==null){const sim=window.LightDoubleSlitSimulation;sim?.selectY(sim.targetY(ratio),false);window.LightWorksheet11?.showSample([0,.5,1,1.5].indexOf(ratio));}}window.CoursePager?.reveal(target);target.tabIndex=-1;target.focus({preventScroll:true});returnTrail(target,source);},80);
+  document.dispatchEvent(new CustomEvent('inquiry-return',{detail:{target:g.target,reason:d.text,checkpoint:id,difficulty:d.code}}));
+ }
  function render(button){if(!button)return;const id=button.dataset.lightCheck,g=groups[id],r=result(id),root=button.closest('.inquiry-summary');let p=root.querySelector('.inference-feedback,[data-check-status]');if(!p){p=document.createElement('p');root.append(p);}p.classList.add('inference-feedback');p.hidden=false;p.replaceChildren();p.classList.toggle('is-error',!r.ok);p.classList.toggle('is-correct',r.ok);p.removeAttribute('data-difficulty');
   const addReturn=(text)=>{const b=document.createElement('button');b.type='button';b.className='btn btn-light';b.textContent=text;b.onclick=()=>go(id);p.append(b);};
   if(r.ok)p.textContent=g.record?'已保留自己的觀察或計畫；請以實際資料核對，開放式內容由教師判讀。':g.drawing?r.reason:id==='light-wavepath'?'四個位置的波程差、干涉結果與亮暗判斷一致。請用其中一組波程差觀察說明理由，再進入整體推論。':'推論與觀察證據一致，可以繼續。';
   else if(!g.drawing&&r.missing.length)p.textContent='先完成本組紀錄與判斷，再核對證據。';
-  else if(!g.drawing&&r.wrong.length){const d=difficulty(id,r);p.dataset.difficulty=d.code;p.append(document.createTextNode(d.text));addReturn(d.code==='M07'?'回兩條光路與四步對照，再修訂':d.code==='M06'?'回暗紋的兩條光路':'返回觀察證據，再修正');}
+  else if(!g.drawing&&r.wrong.length){const d=difficulty(id,r);p.dataset.difficulty=d.code;p.append(document.createTextNode(d.text));addReturn(d.code==='M07'?'回Q4比較一維波疊加，再修訂':d.code==='M06'?'回暗紋的兩條光路':'返回觀察證據，再修正');}
   else if(r.visited){p.textContent='先回模型，點選並比較四個指定的波程差位置，依序讀取兩條光路、干涉結果、干涉類型與亮暗。';addReturn('回到雙狹縫點選');}
   else{p.append(document.createTextNode((g.drawing?r.reason+' ':'')+g.tip));addReturn('返回觀察證據，再修正');}
   if(!r.ok){const close=document.createElement('button');close.type='button';close.className='lr-dismiss-feedback';close.textContent='關閉提示';close.onclick=()=>{p.hidden=true;};p.append(close);}
@@ -59,8 +66,6 @@
  function refreshFeedback(){for(const [id,g]of Object.entries(groups)){const anchor=$('[data-light-check="'+id+'"]');if(anchor&&(g.drawing?(pathCanvas.inquiryStrokes?.length>=4):g.qids.every(q=>value(q))))render(anchor);}}
 
  window.InquiryInference={refreshFeedback,groups,result,drawingResult,paths,pageIssues(page){return Object.entries(groups).filter(([id,g])=>{const b=$('[data-light-check="'+id+'"]');return page.contains(b)&&!b.closest('[hidden]')&&(g.drawing||g.qids.every(q=>value(q)));}).map(([id])=>issue(id)).filter(Boolean);},stageIssues(n){return Object.keys(groups).filter(id=>Number($('[data-light-check="'+id+'"]')?.closest('[data-stage]')?.dataset.stage)===n).map(issue).filter(Boolean);}};
- // Reuse the existing wavefront simulator for the final concept explanation.
- const summary=$('#light-summary-sim'),sim=new Lesson2Simulations.DoubleSlitSimulation(summary);sim.setView('model');sim.setLabels(true);document.querySelectorAll('[data-light-summary]').forEach(b=>b.onclick=()=>sim.setPlaying(b.dataset.lightSummary==='play'));
  document.addEventListener('inquiry-drawing-changed',event=>{
   if(event.detail?.qid!=='L_Q4_PATH_DRAW')return;
   const anchor=$('[data-light-check="light-drawing"]');if(!anchor)return;

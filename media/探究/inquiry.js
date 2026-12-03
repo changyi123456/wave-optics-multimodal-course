@@ -31,7 +31,7 @@
   $('[data-own-status]',b.parentElement).textContent=ready?'原結論已保留。請以課堂資料查核，最後修訂寫在省思欄。':'';
  }
  $$('[data-preserve-own]').forEach(b=>{unlockAI(b);b.addEventListener('click',()=>{
-  const q=b.dataset.ownQid,p=b.dataset.preserveOwn;if(!val(q).trim()){$('[data-own-status]',b.parentElement).textContent='請先寫出自己的物理解釋。';return;}
+  const q=b.dataset.ownQid,p=b.dataset.preserveOwn;if(!val(q).trim()&&!(p==='L_AI'&&document.querySelector('[data-drawing-qid="L_Q6_CONCLUSION_DRAW"]')?.dataset.attempted==='true')){$('[data-own-status]',b.parentElement).textContent='請先寫出自己的物理解釋。';return;}
   set(p+'_OWN_LOCK',new Date().toISOString());unlockAI(b);
   document.dispatchEvent(new CustomEvent('inquiry-checkpoint',{detail:{qid:q,kind:'independent_conclusion_preserved'}}));
  });});
@@ -39,7 +39,7 @@
   const p=b.dataset.copyInquiryPrompt,root=b.closest('[data-ai-panel]');
   const own=val(p==='W_AI'?'W_Q7_OWN':'L_Q7_OWN'),plan=val(p+'_PLAN');
   if(!plan.trim()){$('[data-ai-status]',root).textContent='先填寫查核問題與課堂數值／圖像關係，再複製。';return;}
-  const prompt='請只檢查我的物理解釋，最多回覆80字：指出一項有資料支持的說法、一項需補資料或條件的說法。使用高中物理用語，不新增量測數字、不代寫答案。'+(p==='W_AI'?'模型每列波相對振幅1，忽略反射與衰減。':'使用振動情形相同或相反的說法。')+'\n我的課堂資料與問題：'+plan+'\n我保留的原結論：'+own;
+  const prompt='請只檢查我的物理解釋，最多回覆80字：指出一項有資料支持的說法、一項需補資料或條件的說法。使用高中物理用語，不新增量測數字、不代寫答案。'+(p==='W_AI'?'模型每列波相對振幅1，忽略反射與衰減。':'使用同相、反相、建設性干涉、破壞性干涉及光的強度等高中物理用語。')+'\n我的課堂資料與問題：'+plan+'\n我保留的原結論：'+own;
   $('[data-prompt-template]',root).textContent=prompt;
   try{await navigator.clipboard.writeText(prompt);$('[data-ai-status]',root).textContent='已複製，可貼至教師指定AI。';}catch(_){$('[data-ai-status]',root).textContent='瀏覽器未開放複製，請直接選取上方提示文字。';}
  }));

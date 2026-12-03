@@ -177,6 +177,7 @@
 
     drawBase() {
       const ctx = this.ctx;
+      if(this.canvas.classList.contains("lr-free-draw")){ctx.fillStyle="#fbfcfa";ctx.fillRect(0,0,this.canvas.width,this.canvas.height);return;}
       const W = this.canvas.width;
       const H = this.canvas.height;
       if(this.canvas.classList.contains("inquiry-path-pad")){new window.Lesson2Simulations.HuygensCanvas(this.canvas);return;}
@@ -301,10 +302,17 @@
   $$('[data-undo-canvas]').forEach(button=>button.addEventListener("click",()=>drawingPads[button.dataset.undoCanvas]?.undo()));
 
 
+  function preserveConclusionDrawing(){
+    const locked=Boolean(response("L_AI_OWN_LOCK"));
+    drawingPads["conclusion-pad"]?.setLocked(locked);
+    const clear=document.querySelector('[data-clear-canvas="conclusion-pad"]');if(clear)clear.disabled=locked;
+  }
+  document.addEventListener("inquiry-checkpoint",e=>{if(e.detail?.kind==="independent_conclusion_preserved")preserveConclusionDrawing();});
+  preserveConclusionDrawing();
   const sim = new window.Lesson2Simulations.DoubleSlitSimulation($("#double-slit-sim"));
   window.LightDoubleSlitSimulation=sim;
   new window.Lesson2Simulations.HuygensIntroCanvas($("#huygens-intro-canvas"));
-  new window.Lesson2Simulations.NativeDoubleSlitModel($("#huygens-canvas"));
+
 
   function setSimulationView(view, shouldLog = true) {
     state.simulation.view = view;
@@ -426,13 +434,15 @@
     const required = COURSE.validation[2].required;
     const hasDrawing = validateDrawingOrText("L2_Q02_OBSERVATION_DRAW", "L2_Q02_OBSERVATION_DRAW_ALT");
     const inferenceIssues=window.InquiryInference?.stageIssues(2)||[];
+    if(!validateDrawingOrText("L_Q3_INITIAL_DRAW","L_Q3_INITIAL"))inferenceIssues.push(window.InquiryValidation.issue("L_Q3_INITIAL","Q3：請用圖或文字保留初步解釋。"));
+    if(!validateDrawingOrText("L_Q3_REVISION_DRAW","L_Q3_SUPPLEMENT"))inferenceIssues.push(window.InquiryValidation.issue("L_Q3_SUPPLEMENT","請用圖或文字修正Q3的初步解釋。"));
     if (missing(required).length || !hasDrawing || inferenceIssues.length) {
       window.InquiryValidation.show($("#validation-2"), [...inferenceIssues,...window.InquiryValidation.fromQids(missing(required)), ...(!hasDrawing ? [window.InquiryValidation.issue("L2_Q02_OBSERVATION_DRAW_ALT", "Q2：請完成觀察圖，或填寫替代文字。")] : [])]);
       logEvent("activity_check_failed", { stage: 2, missingFields: missing(required), drawingOrTextMissing: !hasDrawing });
       return;
     }
     $("#validation-2").textContent = "";
-    recordSubmission(2, "Q2–Q4觀察與探索完成");
+    recordSubmission(2, "Q2–Q4與Q3修正完成");
     unlockStage(3);
     showStage(3);
   });
@@ -441,6 +451,7 @@
     const required = COURSE.validation[3].required;
     const writtenRequired = required.filter(qid => document.querySelector(`[data-qid="${qid}"]`)?.type !== "hidden");
     const inferenceIssues=window.InquiryInference?.stageIssues(3)||[];
+    if(!validateDrawingOrText("L_Q6_CONCLUSION_DRAW","L_Q7_OWN"))inferenceIssues.push(window.InquiryValidation.issue("L_Q7_OWN","Q6：請用圖或文字形成結論。"));
     if (missing(required).length || inferenceIssues.length) {
       window.InquiryValidation.show($("#validation-3"), [...inferenceIssues,...window.InquiryValidation.fromQids(missing(required))]);
       logEvent("activity_check_failed", { stage: 3, missingFields: missing(required) });
@@ -452,7 +463,7 @@
     }
     $("#validation-3").textContent = "";
     state.completedAt = nowIso();
-    recordSubmission(3, "Q5–Q8分析、結論、查核與反思完成");
+    recordSubmission(3, "Q5–Q7分析、結論、查核與反思完成");
     $("#download-panel").hidden = false;
     $("#light-answer-key").hidden = false;
     $("#progress-fill").style.width = "100%";
@@ -468,7 +479,7 @@
   function buildFilename(extension) {
     const code = safeFilenamePart(response("META_STUDENT_CODE"));
     const stamp = new Date().toISOString().slice(0, 10).replaceAll("-", "");
-    return `${code}_第3節_光的雙狹縫干涉_${stamp}.${extension}`;
+    return `${code}_光的雙狹縫干涉_${stamp}.${extension}`;
   }
 
   function downloadBlob(content, mime, filename) {
@@ -482,7 +493,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1200);
   }
 
-  const drawingQuestionIds = new Set(["L2_Q01_PATTERN_DRAW", "L2_Q02_OBSERVATION_DRAW", "L_Q4_PATH_DRAW"]);
+  const drawingQuestionIds = new Set(["L2_Q01_PATTERN_DRAW", "L2_Q02_OBSERVATION_DRAW", "L_Q4_PATH_DRAW","L_Q3_INITIAL_DRAW","L_Q3_REVISION_DRAW","L_Q6_CONCLUSION_DRAW"]);
 
   function worksheetFor(qid) {
     if (qid.startsWith("META_")) return "基本資料";
@@ -580,7 +591,7 @@
     const drawings = [
       ["L2_Q01_PATTERN_DRAW", "Q1 屏幕圖樣預測"],
       ["L2_Q02_OBSERVATION_DRAW", "Q2 屏幕亮暗分布觀察紀錄"],
-      ["L_Q4_PATH_DRAW", "Q5d兩狹縫到中央亮紋及相鄰暗紋的四條光路"]
+      ["L_Q4_PATH_DRAW", "學習困難回看作圖"], ["L_Q3_INITIAL_DRAW", "Q3初步原理假設"], ["L_Q3_REVISION_DRAW", "Q3修正"], ["L_Q6_CONCLUSION_DRAW", "Q6結論"]
     ].map(([qid, label]) => state.drawings[qid] ? `<section><h2>${label}</h2><img src="${state.drawings[qid]}" alt="${label}"></section>` : "").join("");
     return `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><title>${htmlEscape(COURSE.title)}學習紀錄</title><style>body{max-width:900px;margin:36px auto;padding:0 24px;color:#183b38;font-family:system-ui,sans-serif;line-height:1.6}h1{border-bottom:5px solid #246e68;padding-bottom:12px}table{width:100%;border-collapse:collapse}th,td{padding:9px 12px;border:1px solid #b9cbc6;vertical-align:top;text-align:left}th{width:34%;background:#e8f3ef}img{max-width:100%;border:1px solid #b9cbc6}small{color:#5d6f6b}@media print{body{margin:0}}</style></head><body><h1>${htmlEscape(COURSE.title)}｜學習紀錄</h1><p><b>學生代碼：</b>${htmlEscape(response("META_STUDENT_CODE"))}　<b>班級：</b>${htmlEscape(response("META_CLASS"))}　<b>座號：</b>${htmlEscape(response("META_SEAT"))}　<b>姓名：</b>${htmlEscape(response("META_NAME"))}</p><small>匯出時間：${htmlEscape(nowIso())}｜Session：${htmlEscape(state.sessionId)}</small><h2>回答</h2><table>${answerRows}</table>${drawings}<h2>完成資訊</h2><p>開始：${htmlEscape(state.startedAt)}<br>完成：${htmlEscape(state.completedAt || "尚未完成")}<br>操作事件：${state.actionLog.length} 筆</p></body></html>`;
   }

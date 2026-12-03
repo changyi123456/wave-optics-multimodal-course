@@ -11,8 +11,6 @@
  function requiredIssues(page){
    if(page.dataset.readerFeedback||page.closest('#light-answer-key'))return [];
    const base=window.InquiryPageGate?.issues(page)||[];
-   if(page.dataset.readerPage==='q7'&&!document.querySelector('[data-qid="L_AI_OWN_LOCK"]').value)base.push({message:'請先保留個人結論，再完成查核計畫。',selector:'[data-preserve-own="L_AI"]'});
-   if(page.dataset.readerPage==='q5-paths'&&!window.InquiryInference?.result('light-path-observation').ok)base.push({message:'請完成亮紋B與暗紋D的比較。',selector:'[data-path-tab="D"]'});
    if(page.dataset.readerPage==='q5'){
      const result=window.InquiryInference?.result('light-wavepath');
      if(result&&!result.ok)base.push({message:'請先完成四個波程差的預測與觀察。',selector:'[data-q5-work="compare"]'});
@@ -29,7 +27,7 @@
    document.dispatchEvent(new CustomEvent('light-reader-page',{detail:{id:activePage?.dataset.readerPage,index:s.__pgIndex,count:pages.length}}));
  }
  function show(page){if(!page)return false;all('dialog[open]').forEach(d=>d.close());activePage=page;update();page.scrollTop=0;return true;}
- function next(){const s=stage(),pages=available(s),i=pages.indexOf(activePage),issues=requiredIssues(activePage);if(issues.length){window.InquiryValidation?.show(activePage.querySelector('.lr-page-validation')||makeValidation(activePage),issues);if(activePage.dataset.readerPage==='q5')window.LightWorksheet11?.showFirstIncomplete();if(activePage.dataset.readerPage==='q5-paths')window.LightWorksheet11?.showFirstIncompletePath();return false;}window.InquiryPageGate?.allow(activePage);return show(pages[i+1]);}
+ function next(){const s=stage(),pages=available(s),i=pages.indexOf(activePage),issues=requiredIssues(activePage);if(issues.length){window.InquiryValidation?.show(activePage.querySelector('.lr-page-validation')||makeValidation(activePage),issues);if(activePage.dataset.readerPage==='q5')window.LightWorksheet11?.showFirstIncomplete();if(activePage.dataset.readerPage==='q5-paths')window.LightWorksheet11?.showFirstIncompletePath();return false;}if(window.InquiryPageGate?.allow(activePage)===false)return false;return show(pages[i+1]);}
  function makeValidation(page){const e=document.createElement('div');e.className='validation lr-page-validation';e.setAttribute('role','alert');page.append(e);return e;}
  function prev(){const s=stage(),pages=available(s);return show(pages[pages.indexOf(activePage)-1]);}
  function reveal(target){if(!target)return false;const dialog=target.closest('dialog');if(dialog){if(!dialog.open)dialog.showModal();return true;}all('dialog[open]').forEach(d=>d.close());const details=target.closest('details');if(details)details.open=true;const path=target.closest('[data-path-case]');if(path)window.LightWorksheet11?.showPath(path.dataset.pathCase);const sample=target.closest('[data-sample-answer]');if(sample)window.LightWorksheet11?.showSample(Number(sample.dataset.sampleAnswer));const work=target.closest('[data-q5-panel]');if(work)window.LightWorksheet11?.showWork(work.dataset.q5Panel);const page=target.closest('.lr-page')||target.querySelector?.('.lr-page');return show(page);}
