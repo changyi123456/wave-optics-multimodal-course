@@ -10,6 +10,7 @@
 
   function suggestions({route, pageId, bookPage}) {
     if (route === '/course/index.html') return ['這套教材該從哪裡開始？','三節課的主線是什麼？','干涉和繞射有什麼差別？'];
+    if (route.includes('/articles/')) return ['這一頁的重點是什麼？','怎麼看這一頁的圖？','我該留意哪些觀察結果？'];
     if (bookPage != null) return ['這一頁的重點是什麼？','怎麼看這一頁的圖？','這個概念和上一節有什麼關係？'];
     if (route.includes('/supplements/')) return ['這個模擬怎麼操作？','我可以改變哪些條件？','比較兩次結果時要注意什麼？'];
     if (route.includes('/student.html')) {

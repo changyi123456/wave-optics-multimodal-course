@@ -32,11 +32,19 @@ try{localStorage.removeItem('wave-optics-ui-theme')}catch(_){}
     lesson(1, "繩波與水波干涉（多循環）", "第 1–2 節"),
     lesson(2, "光的干涉（單循環）", "第 3 節"),
     { label: "單狹縫與薄膜自主學習指引", href: `${C}library/lesson-2/self-study.html`, icon: "book-open-check" },
-    { group: "延伸互動" },
-    { label: "波的疊加", href: `${C}library/supplements/wave-superposition.html`, icon: "activity" },
-    { label: "水波干涉與繞射", href: `${C}library/supplements/water-interference.html`, icon: "waves" },
-    { label: "光的干涉", href: `${C}library/supplements/light-interference.html`, icon: "sun" },
-    { label: "薄膜干涉", href: `${C}library/supplements/thin-film.html`, icon: "droplets" },
+    { label: "延伸文章", href: C+"library/articles/index.html", icon: "book-open-text", badge: "8" },
+    { label: "波的疊加與水波干涉", icon: "waves", children: [
+      { label: "室內音響音場與座位差異", href: C+"library/articles/room-acoustics.html", icon: "file-text" },
+      { label: "降噪耳機如何減少噪音", href: C+"library/articles/noise-cancellation.html", icon: "file-text" },
+      { label: "樂器調音與拍音", href: C+"library/articles/beats.html", icon: "file-text" },
+    ] },
+    { label: "光的干涉與繞射", icon: "sun", children: [
+      { label: "薄膜干涉與鏡片鍍膜", href: C+"library/articles/coating.html", icon: "file-text" },
+      { label: "蝴蝶結構色與智慧材料", href: C+"library/articles/structural-color.html", icon: "file-text" },
+      { label: "光柵繞射與極光巧克力", href: C+"library/articles/grating.html", icon: "file-text" },
+      { label: "全像術與防偽設計", href: C+"library/articles/holography.html", icon: "file-text" },
+      { label: "鏡片製造與干涉檢測", href: C+"library/articles/interferometry.html", icon: "file-text" },
+    ] },
   ];
 
 
@@ -106,10 +114,14 @@ $('#btn-sidebar').onclick = () => {
 $('#btn-sidebar-close').onclick = () => {side(false); $('#btn-sidebar').focus();};
 $('#scrim').onclick = dismiss;
 document.addEventListener('keydown', e => {if(e.key === 'Escape') dismiss();});
-function valid(route){return typeof route==='string'&&route.startsWith(C)&&!route.includes('..')&&!/[\\<>]/.test(route)&&(/index\.html(?:#.*)?$/.test(route)||/^\/course\/library\/(?:lesson-[12]\/(?:student|teacher-guide|teacher-projection|no-device|worksheet|self-study)\.html|textbook\/index\.html|supplements\/(?:wave-superposition|water-interference|light-interference|thin-film)\.html)(?:#.*)?$/.test(route)||/^\/course\/pdf\.html\?src=library\/(?:lesson-[12]\/worksheet|textbook\/paper-book)\.pdf$/.test(route));}
+function valid(route){
+  if (typeof route === 'string' && route.startsWith(C+'library/articles/')) return nodes.some(item=>item.href===route);
+  return typeof route==='string'&&route.startsWith(C)&&!route.includes('..')&&!/[\\<>]/.test(route)&&(/index\.html(?:#.*)?$/.test(route)||/^\/course\/library\/(?:lesson-[12]\/(?:student|teacher-guide|teacher-projection|no-device|worksheet|self-study)\.html|textbook\/index\.html|supplements\/(?:wave-superposition|water-interference|light-interference|thin-film)\.html)(?:#.*)?$/.test(route)||/^\/course\/pdf\.html\?src=library\/(?:lesson-[12]\/worksheet|textbook\/paper-book)\.pdf$/.test(route));}
 function readRoute(){let r;try{r=decodeURIComponent(location.hash.slice(1));}catch(_){r='';}return valid(r)?r:HOME;}
 function source(route){let r=route.slice(C.length);if(r==='index.html')r='course-home.html';return new URL(r,root).href;}
-function highlight(route){const node=nodes.find(x=>x.href===route)||nodes.find(x=>x.href?.split('#')[0]===route.split('#')[0]);tree.querySelectorAll('.row').forEach(row=>{row.classList.remove('is-active','is-open-parent');row.removeAttribute('aria-current');});if(!node)return;const row=tree.querySelector('[data-node="'+node.id+'"]');row.classList.add('is-active');row.setAttribute('aria-current','page');for(const p of node.parents){const r=tree.querySelector('[data-node="'+p.id+'"]');r.classList.add('is-open-parent');r.setAttribute('aria-expanded','true');r.parentElement.classList.add('is-open');}$('#crumb').textContent=node.parents.map(x=>x.label).join(' › ');$('#page-title').textContent=node.label;}
+function highlight(route){const node=nodes.find(x=>x.href===route)||nodes.find(x=>x.href?.split('#')[0]===route.split('#')[0]);tree.querySelectorAll('.row').forEach(row=>{row.classList.remove('is-active','is-open-parent');row.removeAttribute('aria-current');});if(!node)return;const row=tree.querySelector('[data-node="'+node.id+'"]');row.classList.add('is-active');row.setAttribute('aria-current','page');for(const p of node.parents){const r=tree.querySelector('[data-node="'+p.id+'"]');r.classList.add('is-open-parent');r.setAttribute('aria-expanded','true');r.parentElement.classList.add('is-open');}$('#crumb').textContent=node.parents.map(x=>x.label).join(' › ');$('#page-title').textContent=node.label;
+  if(route.includes('/articles/')) row.scrollIntoView({block:'nearest'});
+}
 function buttons(){$('#btn-back').disabled=position===0;$('#btn-forward').disabled=position>=furthest;}
 function show(route){const previous=current;current=route;const book=route.includes('/textbook/');shell.dataset.resource=book?'book':'course';if(book&&!previous.includes('/textbook/')){bookSideBefore=shell.dataset.sidebar==='open'||restoreSidebar;side(false);}else if(!book&&previous.includes('/textbook/')&&bookSideBefore!==null){if(compact.matches && shell.dataset.ai==='open')restoreSidebar=bookSideBefore;else side(bookSideBefore&&!narrow());bookSideBefore=null;}highlight(route);buttons();
   publishContext();

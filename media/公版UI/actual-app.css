@@ -162,3 +162,6 @@ svg.lucide, i[data-lucide] { width: 20px; height: 20px; }
   .ai-context { padding-block: 4px; }
   .ai-note { padding-bottom: 4px; }
 }
+
+.tree a[href$="/articles/index.html"] { margin-top:12px; font-weight:800; }
+.tree a[href*="/articles/"] .label { white-space:normal; line-height:1.5; }

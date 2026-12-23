@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>樂器調音與拍音</title>
+<link rel="stylesheet" href="reading.css?v=1">
+<script defer src="../../media/公版UI/lucide.min.js"></script>
+<script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
+<script defer src="reading.js?v=1"></script>
+</head>
+<body class="reading">
+<main class="reader">
+  <nav class="reader-bar"><a href="index.html"><i data-lucide="library-big" aria-hidden="true"></i> 延伸文章</a>
+    <div class="turn"><a rel="prev" href="noise-cancellation.html" aria-label="上一頁　降噪耳機如何減少噪音" title="降噪耳機如何減少噪音"><i data-lucide="chevron-left" aria-hidden="true"></i><span>降噪耳機如何減少噪音</span></a><span class="count">03 / 08</span><a rel="next" href="coating.html" aria-label="下一頁　薄膜干涉與鏡片鍍膜" title="薄膜干涉與鏡片鍍膜"><span>薄膜干涉與鏡片鍍膜</span><i data-lucide="chevron-right" aria-hidden="true"></i></a></div>
+  </nav>
+  <article>
+    <header class="heading"><div class="unit">波的疊加與水波干涉</div><h1>樂器調音與拍音</h1></header>
+    <div class="layout">
+      <p class="lead">調音時，同時聽參考音與樂器的持續音，可能聽到聲音一陣強、一陣弱。即使演奏者沒有刻意改變音量，強弱仍會規律交替，這種現象稱為拍音。OpenStax以鋼琴調音說明：當琴弦的頻率逐漸接近參考音，拍音的強弱變化會變慢，因此可以用來協助比較兩個音的頻率。</p>
+      <figure>
+        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1800" height="940" src="images/beats.png" alt="兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+        <figcaption>兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。</figcaption>
+        <p class="note">440 Hz與442 Hz為教學模型，非樂器錄音；一秒內有2次拍音，相鄰兩次聲音最強的時刻相隔0.5秒。</p>
+        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p>
+      </figure>
+      <div class="prose"><p>先考慮兩個振幅相近、頻率略有差異的純音。在固定的聆聽位置，兩列聲波的相位差隨時間改變。兩者接近同相時，合成振幅較大，接近反相時，合成振幅較小。因此，即使聽者的位置固定，聽到的聲音仍會時強時弱。本課的兩個水波波源頻率相同，相位差固定，形成的振幅分布也保持穩定。真實樂器發出的聲音還含有泛音，兩個純音的模型只用來說明拍音的基本原理。</p><p>拍頻是每秒出現的拍數，等於兩個純音的頻率差的絕對值。假設參考音為440 Hz，另一純音為442 Hz，拍頻就是2 Hz，相鄰兩次增強約隔0.5秒。這不表示原來兩個聲音的音高變成2 Hz。若拍音變慢，只能表示頻率差縮小；要知道樂器原先偏高或偏低，還須配合已知的調整方向或其他頻率資料，不能只憑拍頻判定。對頻率相近的兩個純音，拍頻關係為：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>拍</mtext></msub><mo>=</mo><mo>|</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo>|</mo></math></div></div>
+    </div>
+    <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://openstax.org/books/university-physics-volume-1/pages/17-6-beats" target="_blank" rel="noopener noreferrer">OpenStax。University Physics Volume 1，第17.6節 Beats。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，Physics，第14.4節 Sound Interference and Resonance。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
+  </article>
+</main>
+<dialog aria-label="樂器調音與拍音">
+  <div class="tools"><strong>樂器調音與拍音</strong>
+    <button type="button" class="size" aria-label="放大" aria-pressed="false"><i data-lucide="zoom-in" aria-hidden="true"></i><i data-lucide="zoom-out" aria-hidden="true"></i></button>
+    <button type="button" class="close" aria-label="關閉"><i data-lucide="x" aria-hidden="true"></i></button>
+  </div>
+  <div class="viewport" tabindex="0"><img width="1800" height="940" src="images/beats.png" alt="兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。"></div>
+</dialog>
+</body>
+</html>

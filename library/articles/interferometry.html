@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>鏡片製造與干涉檢測</title>
+<link rel="stylesheet" href="reading.css?v=1">
+<script defer src="../../media/公版UI/lucide.min.js"></script>
+<script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
+<script defer src="reading.js?v=1"></script>
+</head>
+<body class="reading">
+<main class="reader">
+  <nav class="reader-bar"><a href="index.html"><i data-lucide="library-big" aria-hidden="true"></i> 延伸文章</a>
+    <div class="turn"><a rel="prev" href="holography.html" aria-label="上一頁　全像術與防偽設計" title="全像術與防偽設計"><i data-lucide="chevron-left" aria-hidden="true"></i><span>全像術與防偽設計</span></a><span class="count">08 / 08</span><span></span></div>
+  </nav>
+  <article>
+    <header class="heading"><div class="unit">光的干涉與繞射</div><h1>鏡片製造與干涉檢測</h1></header>
+    <div class="layout">
+      <p class="lead">兩片鏡片在室內看來同樣透明、平滑，裝進望遠鏡後卻可能產生不同的成像品質。國家實驗研究院介紹，玻璃光學元件需要經過成形、研磨與拋光，並在製程中檢查鏡面，再依用途鍍膜與組裝。人眼看到的光滑程度，不能取代對設計曲面的精密量測；相對於可見光波長很小的形狀誤差，也可能改變到達成像位置的光波疊加結果。</p>
+      <figure>
+        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1774" height="887" src="images/interferometry.png" alt="由左至右：研磨拋光、干涉檢測、光學鍍膜。螢幕條紋代表檢測資訊，非實測資料；儀器外形與製程均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+        <figcaption>由左至右：研磨拋光、干涉檢測、光學鍍膜。螢幕條紋代表檢測資訊，非實測資料；儀器外形與製程均為示意。</figcaption>
+        <p class="note">圖意改繪參考：林麗娥原文的光學元件製作流程圖，整理為拋光、檢測與鍍膜三個概念。</p>
+        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p>
+      </figure>
+      <div class="prose"><p>干涉量測會讓受測光與已知的參考光重疊，把原本很難直接看見的光程差，轉成可以記錄的強度變化。參考光的作用是提供比較基準。若受測表面的形狀與設計不同，從各位置返回的光就可能多走或少走一段距離，使干涉條紋偏離預期。儀器螢幕上的明暗分布是光波疊加的結果，並不是鏡片表面真的長出一條條黑色紋路。</p><p>先考慮一個簡化的反射量測：光程是各段路徑長乘上該段介質折射率後的總和。光在折射率近似1的空氣中接近垂直照射，受測反射面沿法線移動高度h，去程與回程都各改變h，所以相對參考光的光程差變化δ約為2h。這個兩倍關係來自往返路徑，不能直接把儀器報告的光程差當成表面高度。以下計算針對反射量測；若量測的是透射光穿過鏡片的變化，還須考慮材料折射率與厚度，不能照搬此關係。</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>δ</mi><mo>≈</mo><mn>2</mn><mi>h</mi><mspace width="1em"/><mi>h</mi><mo>≈</mo><mfrac><mi>δ</mi><mn>2</mn></mfrac></math></div></div>
+    </div>
+    <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://www.niar.org.tw/xcscience/cont?sid=0J070570059384914900&amp;xsmsid=0I148638629329404252" target="_blank" rel="noopener noreferrer">林麗娥（無日期）。磨鏡片的真功夫、大學問。國家實驗研究院，科普講堂。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，University Physics Volume 3，第3.5節 The Michelson Interferometer。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
+  </article>
+</main>
+<dialog aria-label="鏡片製造與干涉檢測">
+  <div class="tools"><strong>鏡片製造與干涉檢測</strong>
+    <button type="button" class="size" aria-label="放大" aria-pressed="false"><i data-lucide="zoom-in" aria-hidden="true"></i><i data-lucide="zoom-out" aria-hidden="true"></i></button>
+    <button type="button" class="close" aria-label="關閉"><i data-lucide="x" aria-hidden="true"></i></button>
+  </div>
+  <div class="viewport" tabindex="0"><img width="1774" height="887" src="images/interferometry.png" alt="由左至右：研磨拋光、干涉檢測、光學鍍膜。螢幕條紋代表檢測資訊，非實測資料；儀器外形與製程均為示意。"></div>
+</dialog>
+</body>
+</html>

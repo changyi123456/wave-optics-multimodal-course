@@ -130,7 +130,7 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
 .featured-cover img { width: 100%; height: 100%; object-fit: cover; }
 .featured-copy { padding: clamp(28px, 5vw, 58px); }
 .card-label { margin: 0 0 10px; color: var(--teal); }
-.featured-copy h3, .lesson-card h3, .teacher-card h3, .supplement-card h3 { font-family: "Noto Serif TC", "Songti TC", serif; }
+.featured-copy h3, .lesson-card h3, .teacher-card h3 { font-family: "Noto Serif TC", "Songti TC", serif; }
 .featured-copy h3 { margin: 0; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.28; }
 .featured-copy > p:not(.card-label) { color: var(--muted); }
 .feature-list { display: grid; gap: 8px; padding: 0; margin: 22px 0; list-style: none; }
@@ -171,13 +171,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 24px 80px; }
 .mini-links a { flex: 1; padding: 8px 5px; text-align: center; color: var(--teal); background: #edf6f2; border-radius: 5px; text-decoration: none; font-size: 12px; font-weight: 800; }
 .mini-links a:hover { color: white; background: var(--teal); }
 
-.supplement-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
-.supplement-card { position: relative; min-height: 260px; padding: 24px; color: var(--chalk); background: var(--board); border: 1px solid var(--board-line); border-radius: 9px; text-decoration: none; box-shadow: 0 12px 25px rgba(20, 32, 25, .18); transition: transform .25s, border-color .25s; }
-.supplement-card:hover { transform: translateY(-6px); border-color: var(--gold); }
-.supplement-card > span { color: var(--gold); font: 700 12px/1 ui-monospace, monospace; }
-.supplement-card h3 { margin: 30px 0 10px; color: var(--chalk); font-size: 24px; }
-.supplement-card p { color: var(--chalk-dim); font-size: 14px; }
-.supplement-card b { position: absolute; left: 24px; bottom: 22px; color: var(--gold); font-size: 13px; }
 
 .closing { margin: 100px 0 0; padding: clamp(42px, 7vw, 74px); color: var(--chalk); text-align: center; background: var(--board-deep); border-top: 8px solid var(--coral); border-radius: 10px; box-shadow: var(--shadow); }
 .closing > p:first-child { color: var(--gold); font: 700 11px/1.5 ui-monospace, monospace; letter-spacing: .18em; }
@@ -200,7 +193,6 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .lesson-grid, .teacher-grid { grid-template-columns: 1fr; }
   .lesson-card { min-height: auto; }
   .lesson-card h3 { min-height: 0; }
-  .supplement-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 700px) {
   .site-nav { gap: 8px; padding-inline: 14px; }
@@ -213,8 +205,6 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .featured-card { grid-template-columns: 1fr; }
   .featured-cover { min-height: 220px; }
   .course-line { flex-wrap: wrap; font-size: 12px; }
-  .supplement-grid { grid-template-columns: 1fr; }
-  .supplement-card { min-height: 225px; }
   footer { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -229,3 +219,19 @@ a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .hero .stats {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
   .chalk-field { overflow:hidden; }
 }
+
+.read-stat {position:relative}
+.read-stat a {color:var(--chalk);text-underline-offset:4px}
+.read-stat a::after {content:"";position:absolute;inset:0}
+.read-stat:hover a,.read-stat:focus-within a {color:var(--gold)}
+.read-stat svg {margin-left:1px}
+.read-all {text-decoration:none}
+.read-all svg {color:var(--teal);width:.8em!important;height:.8em!important}
+.read-groups {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.read-unit {border-top:3px solid var(--teal);background:var(--paper);border-radius:4px 4px 10px 10px;box-shadow:0 5px 16px #1420190c}
+.read-unit h3 {display:flex;align-items:center;gap:10px;font:800 20px/1.5 "Songti TC",serif;margin:0;padding:17px 20px}
+.read-unit h3 svg,.read-unit a svg {color:var(--teal)}
+.read-unit a {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;border-top:1px solid #ddd8cc;text-decoration:none;padding:12px 20px;font-weight:600}
+.read-unit a span {color:var(--teal);font:600 13px/1.3 ui-monospace,monospace}
+.read-unit a:hover,.read-unit a:focus-visible {color:var(--teal);background:#fff}
+@media(max-width:700px){.read-groups{grid-template-columns:minmax(0,1fr)}.read-unit a{padding:10px 12px}.read-stat a{letter-spacing:0}.read-unit h3{padding:12px}}
