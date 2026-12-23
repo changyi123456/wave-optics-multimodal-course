@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蝴蝶結構色與智慧材料</title>
-<link rel="stylesheet" href="reading.css?v=1">
+<link rel="stylesheet" href="reading.css?v=20261223-licensed">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=2"></script>
-<link rel="stylesheet" href="lab.css?v=2">
-<script defer src="lab.js?v=2"></script>
+<script defer src="reading.js?v=20261223-licensed"></script>
+<link rel="stylesheet" href="lab.css?v=20261223-licensed">
+<script defer src="lab.js?v=20261223-licensed"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -23,11 +23,15 @@
       <figure data-lab="structural-color">
         <div class="lab-tools" hidden>
           <div role="group" aria-label="圖解方式">
-            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="scene" aria-pressed="true"><i data-lucide="camera" aria-hidden="true"></i>實拍</button>
             <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+            <button type="button" class="mode" aria-controls="model" aria-pressed="false"><i data-lucide="activity"></i>模擬</button>
           </div>
           <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
           <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="scene">
+        <figure class="photo-unit" id="photo231"><button class="photo-focus" type="button" aria-label="放大藍閃蝶" aria-haspopup="dialog"><img width="1280" height="894" data-shape="normal" src="photos/structural-color-1.jpg" alt="葉片上，一隻藍閃蝶張開雙翅，翅面中央泛著亮藍色，外緣較暗。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>藍閃蝶</strong>翅膀中央那片亮藍色格外醒目。要是蝴蝶慢慢把翅膀豎起來，從原來的位置看，還會一樣亮嗎？蝶翼轉動時，各層反射光的波程差會跟著改變。<div class="creditline"><span class="kind">實拍照片</span><a href="https://commons.wikimedia.org/wiki/File:Blue_Morpho._(8622043957).jpg" target="_blank" rel="noopener noreferrer" title="Blue Morpho. (8622043957).jpg">Bernard Spragg. NZ ↗</a><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons 提供的等比例縮圖，未另改作">CC0 1.0</a></div></figcaption></figure>
         </div>
         <div id="model" hidden>
           <div class="lab-scene">
@@ -38,7 +42,7 @@
           <div class="experiment"></div>
           <small class="assume"></small>
         </div>
-        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/structural-color.png" alt="左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+        <div id="picture" hidden><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/structural-color.png" alt="左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。</figcaption>
         <p class="note">圖意改繪參考：劉俊彥（2025）原文圖三、圖四，依蝶翼結構色與液晶顯色概念重新構圖。</p>
         <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>

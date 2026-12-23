@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>室內音響音場與座位差異</title>
-<link rel="stylesheet" href="reading.css?v=1">
+<link rel="stylesheet" href="reading.css?v=20261223-licensed">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=2"></script>
-<link rel="stylesheet" href="lab.css?v=2">
-<script defer src="lab.js?v=2"></script>
+<script defer src="reading.js?v=20261223-licensed"></script>
+<link rel="stylesheet" href="lab.css?v=20261223-licensed">
+<script defer src="lab.js?v=20261223-licensed"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -23,11 +23,20 @@
       <figure data-lab="room-acoustics">
         <div class="lab-tools" hidden>
           <div role="group" aria-label="圖解方式">
-            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="scene" aria-pressed="true"><i data-lucide="camera" aria-hidden="true"></i>實拍</button>
             <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+            <button type="button" class="mode" aria-controls="model" aria-pressed="false"><i data-lucide="activity"></i>模擬</button>
           </div>
           <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
           <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="scene">
+        <div class="photo-picks" role="group" aria-label="選擇影像">
+        <button type="button" aria-pressed="true" aria-controls="photo332"><b aria-hidden="true">01</b>家中的音響</button>
+        <button type="button" aria-pressed="false" aria-controls="photo322"><b aria-hidden="true">02</b>不同的座位</button>
+        </div>
+        <figure class="photo-unit" id="photo332"><button class="photo-focus" type="button" aria-label="放大家中的音響" aria-haspopup="dialog"><img width="1280" height="961" data-shape="normal" src="photos/room-acoustics-1.jpg" alt="客廳左右各有一支落地喇叭，後方是牆面。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>家中的音響</strong>只開左邊那支喇叭，聲音可以直接到耳朵，也可以先從牆面反射過來。換個座位，兩條路徑的長度差會怎麼變？<div class="creditline"><span class="kind">實拍照片</span><a href="https://commons.wikimedia.org/wiki/File:Listening_room_September_2015_(21147474455).jpg" target="_blank" rel="noopener noreferrer" title="Listening room September 2015 (21147474455).jpg">Jan Hammershaug ↗</a><a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons 提供的等比例縮圖，未另改作">CC BY 2.0</a></div></figcaption></figure>
+        <figure class="photo-unit" id="photo322" hidden><button class="photo-focus" type="button" aria-label="放大不同的座位" aria-haspopup="dialog"><img width="1280" height="853" data-shape="normal" src="photos/room-acoustics-2.jpg" alt="家庭劇院裡，幾張座椅面向同一面銀幕，側牆上有深色板材。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>不同的座位</strong>想像自己先坐在靠牆的座位，再往中間挪一個位置。兩次聽到的同一個低音會一樣強嗎？要判斷哪個位置較響，還得知道頻率和各路聲波抵達時的相位。<div class="creditline"><span class="kind">實拍照片</span><a href="https://commons.wikimedia.org/wiki/File:Dedicated_home_theater.jpg" target="_blank" rel="noopener noreferrer" title="Dedicated home theater.jpg">Geoff Sloan ↗</a><a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons 提供的等比例縮圖，未另改作">CC BY 2.0</a></div></figcaption></figure>
         </div>
         <div id="model" hidden>
           <div class="lab-scene">
@@ -38,7 +47,7 @@
           <div class="experiment"></div>
           <small class="assume"></small>
         </div>
-        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1800" height="940" src="images/room-acoustics.png" alt="左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+        <div id="picture" hidden><button class="expand" type="button" aria-label="放大原圖"><img width="1800" height="940" src="images/room-acoustics.png" alt="左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。</figcaption>
         <p class="note">教學模型圖，非實測音場；反射聲以虛線區分，並非水面波形。</p>
         <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p></div>

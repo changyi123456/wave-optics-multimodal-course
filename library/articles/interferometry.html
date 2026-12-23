@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鏡片製造與干涉檢測</title>
-<link rel="stylesheet" href="reading.css?v=1">
+<link rel="stylesheet" href="reading.css?v=20261223-licensed">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=2"></script>
-<link rel="stylesheet" href="lab.css?v=2">
-<script defer src="lab.js?v=2"></script>
+<script defer src="reading.js?v=20261223-licensed"></script>
+<link rel="stylesheet" href="lab.css?v=20261223-licensed">
+<script defer src="lab.js?v=20261223-licensed"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -23,11 +23,20 @@
       <figure data-lab="interferometry">
         <div class="lab-tools" hidden>
           <div role="group" aria-label="圖解方式">
-            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="scene" aria-pressed="true"><i data-lucide="camera" aria-hidden="true"></i>實拍</button>
             <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+            <button type="button" class="mode" aria-controls="model" aria-pressed="false"><i data-lucide="activity"></i>模擬</button>
           </div>
           <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
           <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="scene">
+        <div class="photo-picks" role="group" aria-label="選擇影像">
+        <button type="button" aria-pressed="true" aria-controls="photo210"><b aria-hidden="true">01</b>鏡片間的干涉環</button>
+        <button type="button" aria-pressed="false" aria-controls="photo222"><b aria-hidden="true">02</b>光學平板檢測</button>
+        </div>
+        <figure class="photo-unit" id="photo210"><button class="photo-focus" type="button" aria-label="放大鏡片間的干涉環" aria-haspopup="dialog"><img width="1280" height="854" data-shape="normal" src="photos/interferometry-1.jpg" alt="兩片相貼的玻璃鏡片上，出現一圈圈彩色的干涉條紋。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>鏡片間的干涉環</strong>鏡片看起來已經貼在一起，兩個表面之間卻還留著薄薄的空氣層。各處的厚度略有不同，從兩個表面反射的光疊加後，就出現一圈圈彩色條紋。<div class="creditline"><span class="kind">實拍照片</span><a href="https://commons.wikimedia.org/wiki/File:Newton_rings.jpg" target="_blank" rel="noopener noreferrer" title="Newton rings.jpg">Ulfbastel ↗</a><a href="https://commons.wikimedia.org/wiki/File:Newton_rings.jpg#Licensing" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons 提供的等比例縮圖，未另改作">公有領域</a></div></figcaption></figure>
+        <figure class="photo-unit" id="photo222" hidden><button class="photo-focus" type="button" aria-label="放大光學平板檢測" aria-haspopup="dialog"><img width="1280" height="1547" data-shape="normal" src="photos/interferometry-2.jpg" alt="六幅光學平板檢測照片中，有的條紋平直，有的條紋彎曲，白光下還可見彩色條紋。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>光學平板檢測</strong>先對照最上排的兩張照片。綠色雷射光照出明暗相間的條紋，換成白光，條紋就有了顏色。再往下看，兩個表面間的空隙改變時，條紋的形狀也跟著改變。<div class="creditline"><span class="kind">實拍照片</span><a href="https://commons.wikimedia.org/wiki/File:Optical_flat_test_with_green_and_white_light.jpg" target="_blank" rel="noopener noreferrer" title="Optical flat test with green and white light.jpg">Zaereth ↗</a><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer" title="Wikimedia Commons 提供的等比例縮圖，未另改作">CC0 1.0</a></div></figcaption></figure>
         </div>
         <div id="model" hidden>
           <div class="lab-scene">
@@ -38,7 +47,7 @@
           <div class="experiment"></div>
           <small class="assume"></small>
         </div>
-        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/interferometry.png" alt="由左至右：研磨拋光、干涉檢測、光學鍍膜。螢幕條紋代表檢測資訊，非實測資料；儀器外形與製程均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+        <div id="picture" hidden><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/interferometry.png" alt="由左至右：研磨拋光、干涉檢測、光學鍍膜。螢幕條紋代表檢測資訊，非實測資料；儀器外形與製程均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>由左至右：研磨拋光、干涉檢測、光學鍍膜。螢幕條紋代表檢測資訊，非實測資料；儀器外形與製程均為示意。</figcaption>
         <p class="note">圖意改繪參考：林麗娥原文的光學元件製作流程圖，整理為拋光、檢測與鍍膜三個概念。</p>
         <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>

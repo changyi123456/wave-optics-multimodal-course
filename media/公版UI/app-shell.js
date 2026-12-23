@@ -118,7 +118,7 @@ function valid(route){
   if (typeof route === 'string' && route.startsWith(C+'library/articles/')) return nodes.some(item=>item.href===route);
   return typeof route==='string'&&route.startsWith(C)&&!route.includes('..')&&!/[\\<>]/.test(route)&&(/index\.html(?:#.*)?$/.test(route)||/^\/course\/library\/(?:lesson-[12]\/(?:student|teacher-guide|teacher-projection|no-device|worksheet|self-study)\.html|textbook\/index\.html|supplements\/(?:wave-superposition|water-interference|light-interference|thin-film)\.html)(?:#.*)?$/.test(route)||/^\/course\/pdf\.html\?src=library\/(?:lesson-[12]\/worksheet|textbook\/paper-book)\.pdf$/.test(route));}
 function readRoute(){let r;try{r=decodeURIComponent(location.hash.slice(1));}catch(_){r='';}return valid(r)?r:HOME;}
-const articleVersion = '?v=20261223-labs';
+const articleVersion = '?v=20261223-licensed';
 function source(route){
   let r=route.slice(C.length);
   if(r==='index.html')r='course-home.html';
@@ -149,7 +149,7 @@ function publishContext(detail = {}) {
   window.dispatchEvent(new CustomEvent('course-context', {detail:context}));
 }
 window.addEventListener('message', e => {
-  if(e.source !== frame.contentWindow || e.origin !== location.origin) return;
+  if(e.source !== frame.contentWindow || (e.origin !== location.origin && !(location.protocol==='file:' && e.origin==='null'))) return;
   const m = e.data || {};
   if(m.type === 'local-course-navigate') navigate(m.route);
   if(m.type !== 'local-course-state') return;

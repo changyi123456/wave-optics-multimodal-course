@@ -77,3 +77,63 @@ canvas.touch{touch-action:pan-y;cursor:ew-resize}
  .layout{display:block}
  .layout figure.fits{position:static}
 }
+
+/* Photograph, source diagram and interactive model share one figure. */
+.thumb{padding:0;background:#102625;overflow:hidden}
+.thumb img{display:block;object-fit:cover;aspect-ratio:1.65;width:100%;height:auto;object-position:var(--focus,50% 50%)}
+.thumb img[data-shape="wide"]{object-fit:contain;background:#000}
+.thumb img[data-shape="tall"]{object-position:50% 14%}
+.thumb img[data-shape="wide-item"]{object-fit:contain;background:#fff}
+.entry{isolation:isolate}
+.card-copy{display:flex;flex-direction:column;align-items:stretch;flex:auto}
+.entry h2{flex:1;margin-bottom:5px}
+.lab-tools{min-width:0;flex-wrap:wrap}
+.lab-tools .mode{gap:6px;white-space:nowrap;padding-inline:12px}
+.lab-tools [role=group]{max-width:100%;flex-wrap:wrap}
+#scene{color:var(--ink);min-width:0}
+.photo-unit{margin:0}
+.photo-focus{display:block;position:relative;overflow:hidden;border-radius:15px;width:100%;background:#102624;cursor:zoom-in;padding:0}
+.photo-focus img{display:block;width:100%;height:auto;object-fit:contain;max-height:min(51dvh,515px)}
+.photo-focus img[data-shape="tall"]{max-height:min(54dvh,560px)}
+.photo-focus img[data-shape="wide"]{background:#000}
+.photo-focus img[data-shape="wide-item"]{background:#fff}
+.photo-focus span{position:absolute;right:10px;bottom:10px;background:#071917c9;border:1px solid #ffffff4a;color:white;font-size:12px;font-weight:650;border-radius:99px;display:flex;align-items:center;gap:6px;padding:6px 10px;line-height:1.3}
+.photo-focus span svg{width:15px;height:15px}
+.photo-focus:hover span{background:#0e564f}
+.photo-unit figcaption{font-weight:450;font-size:clamp(15px,1.3vw,17px);line-height:1.77;margin:16px 0 9px;padding-inline-start:14px}
+.photo-unit figcaption strong{display:block;font-size:1.04em;margin-bottom:3px;color:#154841;letter-spacing:.02em;font-weight:740}
+.photo-picks{display:flex;align-items:stretch;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.photo-picks button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;font-weight:650;font-size:13.5px;color:#415c53;line-height:1.45;background:#fdfcf8;border:1px solid #c9d6ce;padding:6px 11px;border-radius:20px}
+.photo-picks b{font:600 12px ui-monospace,monospace;color:#607c72}
+.photo-picks button[aria-pressed=true]{border-color:var(--green);color:var(--green);background:#e2f1e8;box-shadow:inset 0 0 0 .45px var(--green)}
+.photo-picks button[aria-pressed=true] b{color:var(--green)}
+.photo-picks button:hover{border-color:var(--green)}
+.creditline{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font:13px/1.65 "PingFang TC","Noto Sans TC",sans-serif;color:#536860;margin-left:16px}
+.creditline a{color:#125c57;text-decoration:underline;text-decoration-color:#799f94;text-underline-offset:3px;overflow-wrap:anywhere}
+.creditline a:hover{color:#803b0f}
+.creditline svg{width:13px;height:13px}
+.creditline .kind{font-weight:700}
+@media(max-width:869px){.photo-focus img{max-height:55dvh}.layout figure{margin:18px 0 25px}.photo-unit figcaption{font-size:16px}}
+@media(max-width:555px){.entry{grid-template-columns:34% minmax(0,1fr)}.thumb{height:100%;position:relative;min-height:112px}.thumb img{height:100%;position:absolute;inset:0}.entry h2{margin-bottom:1px}.photo-focus{border-radius:10px}.photo-picks button{font-size:13px;padding:4px 8px;gap:4px}.photo-focus span{padding:5px 8px}.photo-picks{gap:5px}.creditline{font-size:12.5px}.lab-tools .mode{padding-inline:9px;gap:4px}.lab-tools .mode svg{display:none}.lab-tools button{font-size:14px;min-height:37px}.lab-tools .reset{padding-inline:6px}.photo-unit figcaption{margin-top:13px}}
+@media(max-width:368px){.lab-tools .mode{padding-inline:8px}.lab-tools button{font-size:13px}.lab-tools .reset svg{display:none}.lab-tools .enlarge{width:30px}.photo-picks b{display:none}}
+@media print{#scene[hidden],#scene{display:block!important}.photo-picks,.photo-focus span,.photo-unit[hidden]{display:none!important}.photo-focus img{max-height:27vh}.creditline{font-size:9pt}#scene{break-inside:avoid;margin-bottom:12px}.photo-focus{background:white}}
+
+
+.layout .photo-unit{position:static;margin:0}
+.photo-unit .creditline{margin:9px 0 0;letter-spacing:normal}
+.photo-unit figcaption{margin-bottom:0;padding-inline-end:2px;text-align:start}
+.photo-unit figcaption strong{font-family:inherit}
+.photo-picks button,.photo-focus{font-family:inherit}
+.photo-focus{border:none}
+.photo-focus,.photo-picks button{color:var(--ink)}
+.photo-picks button{cursor:pointer}
+@media (min-width:870px) and (max-width:1050px){.lab-tools .mode{padding-inline:9px}.lab-tools .mode svg{display:none}}
+@media (max-width:620px){.lab-tools .mode svg{display:none}}
+@media print{.photo-unit figcaption{font-size:11pt}.photo-unit .creditline{font-size:9pt}}
+
+
+.thumb img[data-shape="pair"]{object-fit:contain}
+.thumbnail-credit{display:block;color:#4c655b;font:12px/1.45 "PingFang TC","Noto Sans TC",sans-serif;overflow-wrap:anywhere;margin-top:7px;letter-spacing:0}
+@media(max-width:555px){.thumbnail-credit{font-size:11.5px;margin-top:4px}}
+
+.thumb.diagram,.thumb.diagram img{background:#fff}.thumb.diagram img{object-fit:contain}

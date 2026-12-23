@@ -9,7 +9,22 @@
     size.setAttribute('aria-label', on ? '縮小' : '放大');
     viewport.scrollTo(0, 0);
   }
-  document.querySelector('.expand').onclick = () => {zoom(false);dialog.showModal()};
+  const articleTitle = dialog.querySelector('strong').textContent;
+  for (const btn of document.querySelectorAll('.expand,.photo-focus')) {
+    btn.onclick = () => {
+      const source = btn.querySelector('img');
+      const target = viewport.querySelector('img');
+      const heading = btn.closest('.photo-unit')?.querySelector('figcaption strong')?.textContent || articleTitle;
+      dialog.querySelector('strong').textContent = heading;
+      dialog.setAttribute('aria-label', heading);
+      target.width = +source.getAttribute('width');
+      target.height = +source.getAttribute('height');
+      target.alt = source.alt;
+      target.src = source.currentSrc || source.src;
+      zoom(false);
+      dialog.showModal();
+    };
+  }
   dialog.querySelector('.close').onclick = () => dialog.close();
   size.onclick = () => zoom(!viewport.classList.contains('large'));
   viewport.querySelector('img').onclick = e => {

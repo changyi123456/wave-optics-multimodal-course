@@ -473,16 +473,28 @@ function resize(){
  if(w!==canvas.width){canvas.width=w;canvas.height=round(w*H/W)}
  render();fit();
 }
-function switchMode(show){
- if(!show)stop();
- model.hidden=!show;picture.hidden=show;
- for(const button of tools.querySelectorAll('.mode')){
-  button.setAttribute('aria-pressed',String(button.getAttribute('aria-controls')===(show?'model':'picture')));
+const scene=$('#scene');
+const panels=scene?{scene,picture,model}:{picture,model};
+function switchMode(key){
+ if(key!=='model')stop();
+ for(const [name,panel] of Object.entries(panels))panel.hidden=name!==key;
+ for(const btn of tools.querySelectorAll('.mode')){
+  btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-controls')===key));
  }
- $('.reset').hidden=$('.enlarge').hidden=!show;
+ $('.reset').hidden=$('.enlarge').hidden=key!=='model';
  resize();
 }
-for(const button of tools.querySelectorAll('.mode'))button.onclick=()=>switchMode(button.getAttribute('aria-controls')==='model');
+for(const btn of tools.querySelectorAll('.mode'))btn.onclick=()=>switchMode(btn.getAttribute('aria-controls'));
+const picks=scene?.querySelectorAll('.photo-picks button') || [];
+for(const btn of picks)btn.onclick=()=>{
+ for(const other of picks){
+  const active=btn===other;
+  other.setAttribute('aria-pressed',String(active));
+  document.getElementById(other.getAttribute('aria-controls')).hidden=!active;
+ }
+ fit();
+};
+
 $('.reset').onclick=()=>{stop();Object.assign(state,defaults);refresh()};
 $('.enlarge').onclick=()=>{modal.append(model);modal.showModal();resize()};
 $('.exit-lab').onclick=()=>modal.close();
@@ -500,5 +512,5 @@ window.addEventListener('resize',fit);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
 window.addEventListener('pagehide',()=>{stop();observer.disconnect();ac?.close();ac=null});
 window.addEventListener('pageshow',e=>{if(e.persisted){observer.observe(canvas);observer.observe(fig);resize()}});
-refresh();tools.hidden=false;switchMode(true);
+refresh();tools.hidden=false;switchMode(scene?'scene':'model');
 })();

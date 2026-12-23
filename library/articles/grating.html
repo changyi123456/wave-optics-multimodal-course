@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>光柵繞射與極光巧克力</title>
-<link rel="stylesheet" href="reading.css?v=1">
+<link rel="stylesheet" href="reading.css?v=20261223-licensed">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=2"></script>
-<link rel="stylesheet" href="lab.css?v=2">
-<script defer src="lab.js?v=2"></script>
+<script defer src="reading.js?v=20261223-licensed"></script>
+<link rel="stylesheet" href="lab.css?v=20261223-licensed">
+<script defer src="lab.js?v=20261223-licensed"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -23,11 +23,20 @@
       <figure data-lab="grating">
         <div class="lab-tools" hidden>
           <div role="group" aria-label="圖解方式">
-            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="scene" aria-pressed="true"><i data-lucide="camera" aria-hidden="true"></i>實拍</button>
             <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+            <button type="button" class="mode" aria-controls="model" aria-pressed="false"><i data-lucide="activity"></i>模擬</button>
           </div>
           <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
           <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="scene">
+        <div class="photo-picks" role="group" aria-label="選擇影像">
+        <button type="button" aria-pressed="true" aria-controls="photont1"><b aria-hidden="true">01</b>極光巧克力</button>
+        <button type="button" aria-pressed="false" aria-controls="photont5"><b aria-hidden="true">02</b>壓印細紋</button>
+        </div>
+        <figure class="photo-unit" id="photont1"><button class="photo-focus" type="button" aria-label="放大極光巧克力" aria-haspopup="dialog"><img width="670" height="600" data-shape="normal" src="photos/grating-1.jpg" alt="一片深褐色巧克力表面映出紅、綠、藍色的亮帶。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>極光巧克力</strong>仔細看巧克力左下角，幾道彩色亮帶從深褐色的表面浮現。巧克力凝固時，複製了薄膜上的細紋。即使把薄膜剝掉，這些細紋仍能讓不同色光朝不同方向傳播。<div class="creditline"><span class="kind">實拍照片</span><a href="https://www.ntsec.edu.tw/liveSupply/detail.aspx?a=6829&amp;cat=6843&amp;lid=19944&amp;p=1" target="_blank" rel="noopener noreferrer" title="極光巧克力炫目登場！ 光碟片彩虹的奧秘應用在極光巧克力製作　圖1 極光巧克力">國立臺灣科學教育館・江淑芳、陳坤龍／圖1 ↗</a><a href="https://www.ntsec.edu.tw/article/detail.aspx?a=13931" target="_blank" rel="noopener noreferrer" title="原檔，未改作">政府網站資料開放宣告</a></div></figcaption></figure>
+        <figure class="photo-unit" id="photont5" hidden><button class="photo-focus" type="button" aria-label="放大壓印細紋" aria-haspopup="dialog"><img width="600" height="485" data-shape="normal" src="photos/grating-2.jpg" alt="尚未凝固的巧克力鋪在泛著彩光的光柵薄膜上。"><span><i data-lucide="zoom-in" aria-hidden="true"></i>放大</span></button><figcaption><strong>壓印細紋</strong>從巧克力邊緣露出的那一小片薄膜，正閃著彩光。等巧克力凝固後，和薄膜貼合的那一面會留下細紋。<div class="creditline"><span class="kind">實拍照片</span><a href="https://www.ntsec.edu.tw/liveSupply/detail.aspx?a=6829&amp;cat=6843&amp;lid=19944&amp;p=1" target="_blank" rel="noopener noreferrer" title="極光巧克力炫目登場！ 光碟片彩虹的奧秘應用在極光巧克力製作　圖5 巧克力放上全像繞射光柵薄膜之成品圖">國立臺灣科學教育館・江淑芳、陳坤龍／圖5 ↗</a><a href="https://www.ntsec.edu.tw/article/detail.aspx?a=13931" target="_blank" rel="noopener noreferrer" title="原檔，未改作">政府網站資料開放宣告</a></div></figcaption></figure>
         </div>
         <div id="model" hidden>
           <div class="lab-scene">
@@ -38,7 +47,7 @@
           <div class="experiment"></div>
           <small class="assume"></small>
         </div>
-        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/grating.png" alt="由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+        <div id="picture" hidden><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/grating.png" alt="由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。</figcaption>
         <p class="note">圖意改繪參考：江淑芳、陳坤龍原文圖1、圖2、圖8及原理說明。</p>
         <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>
