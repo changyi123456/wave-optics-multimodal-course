@@ -154,3 +154,29 @@ html.pg-lesson .pg-bar button { flex:none; }
 }
 @media print { .pg-gate-note { display:none!important; } }
 html.pg-lesson .q1-submit-check > .response-card { display:block; }
+
+@media screen {
+  html.pg-on .pg-page { scrollbar-width:thin; overscroll-behavior:contain; }
+  html.pg-on .pg-page::-webkit-scrollbar {display:block;width:5px;}
+  html.pg-on .pg-page::-webkit-scrollbar-thumb {background:#b4c6be;border-radius:6px;}
+  html.pg-lesson .rope-case-b .q1-completion-footer {flex-wrap:wrap;}
+  html.pg-lesson .rope-case-b .q1-completion-footer>.stage-actions {min-width:0;max-width:100%;flex:1 1 170px;}
+  html.pg-lesson .q1-completion-footer .stage-actions>* {min-width:0;max-width:100%;}
+  html.pg-lesson .q1-completion-footer .validation {overflow-wrap:anywhere;}
+  html.pg-lesson .q1-completion-footer .btn {white-space:normal;}
+}
+@media screen and (max-width:600px) {
+  html.pg-lesson .rope-prediction-case.rope-case-a .scenario-response,
+  html.pg-lesson .rope-case-b-visuals {grid-template-columns:minmax(0,1fr);}
+  html.pg-lesson .rope-prediction-case .rope-drawing-toolbar {flex-wrap:wrap;}
+  html.pg-lesson .rope-prediction-case .fallback-field,
+  html.pg-lesson .rope-case-b-records>label,
+  html.pg-lesson .rope-case-b-drawing>.q1-reason-field {font-size:15px;}
+  html.pg-lesson .rope-prediction-case textarea {font-size:16px;}
+  html.pg-lesson .rope-case-b .q1-completion-footer>.stage-actions {flex-basis:100%;}
+  html.pg-lesson .q1-completion-footer .validation {width:100%;}
+  html.pg-lesson .pg-gate-note {max-width:calc(100% - 16px); width:max-content;}
+}
+@media screen and (min-width:701px) {
+  html.pg-lesson .rope-lab-large .rope-lab-workspace #rope-sim {max-height:max(215px,calc(100dvh - 382px));}
+}

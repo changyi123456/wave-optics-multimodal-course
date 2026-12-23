@@ -127,3 +127,38 @@ svg.lucide, i[data-lucide] { width: 20px; height: 20px; }
 .shell[data-resource="book"] .topbar .crumb{color:#586a62}
 .shell[data-resource="book"] .topbar .icon-btn:hover{background:#eee8d9}
 .shell[data-resource="book"] .content{background:#f7f3e9}
+
+/* Keep enough room for the reader when the assistant is docked. */
+.shell { grid-template-rows: minmax(0, 1fr); transition: none; }
+.sidebar, .main, .ai-panel { min-height: 0; }
+.shell[data-ai="closed"] .ai-panel, .shell[data-sidebar="closed"] .sidebar { visibility: hidden; }
+.ai-head-title { font-weight: 750; }
+.ai-context span { white-space: normal; line-height: 1.5; overflow-wrap: anywhere; }
+.ai-messages { overscroll-behavior: contain; }
+.ai-suggest button { width: 100%; line-height: 1.55; }
+.ai-input textarea { min-width: 0; }
+.ai-send:enabled:hover { background: #116960; }
+.ai-note { padding-bottom: max(10px, env(safe-area-inset-bottom)); font-size: 12px; }
+#ai-log:not(:empty) { padding-top: 18px; }
+#ai-log .bubble { white-space: pre-wrap; }
+#ai-log .ai-status { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+.shell[data-resource="book"] .ai-toggle[aria-pressed="true"] { background: var(--board); }
+@media (min-width:981px) and (max-width:1499px) {
+  :root { --ai-w: clamp(320px, 27vw, 390px); }
+}
+@media (max-width:980px) {
+  .shell[data-ai="open"] .ai-panel { height: 100dvh; }
+  .ai-input textarea { font-size: 16px; }
+  .scrim { cursor: pointer; }
+}
+@media (max-width:540px) {
+  .topbar { gap: 5px; padding-inline: 5px; }
+  .topbar-left,.topbar-right {gap: 0;}
+  .topbar-title b {font-size: 14px;}
+}
+@media (max-height:480px) {
+  .ai-input { padding: 5px 10px; }
+  .ai-input textarea { max-height: 22dvh; }
+  .ai-context { padding-block: 4px; }
+  .ai-note { padding-bottom: 4px; }
+}

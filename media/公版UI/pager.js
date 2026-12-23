@@ -151,7 +151,7 @@
       const f = document.querySelector(".book-footer");
       if (f && getComputedStyle(f).display !== "none") bottom = Math.max(bottom, f.getBoundingClientRect().height);
     }
-    return Math.max(220, window.innerHeight - top - bottom - px(cs.paddingBottom) - 8);
+    return Math.max(90, window.innerHeight - top - bottom - px(cs.paddingBottom) - 8);
   }
 
   function unwrap(container) {
@@ -193,7 +193,7 @@
     }
     newPage();
 
-    let joinNext = false; // 前一個是標題：下一個 atom 無論多高都放同一頁（過高時由 zoom 縮小）
+    let joinNext = false; // Keep a heading with the first item it introduces.
     atoms.forEach((a, i) => {
       if (mode === "lesson" && a.el?.hasAttribute("data-pg-break-before") && cur.atoms.some(item => item.h > 0)) {
         newPage();
@@ -254,38 +254,15 @@
     container.__pgHeight = window.innerHeight;
   }
 
-  function fitLessonPage(page) {
-    // Fix the unscaled width before zooming so media and text shrink together.
-    // Auto width otherwise expands under zoom and can leave the page too tall.
-    const children = Array.from(page.children);
-    children.forEach(clearFit);
-    if (page.clientHeight <= 0 || page.scrollHeight <= page.clientHeight + 1) return;
-    const widths = children.map(k => k.getBoundingClientRect().width);
-    children.forEach((k,i) => {
-      k.__pgFitStyles = Object.fromEntries(["width","minWidth","maxWidth","zoom","marginLeft","marginRight"].map(key => [key,k.style[key]]));
-      k.style.width = widths[i] + "px";
-      k.style.minWidth = "0";
-      k.style.maxWidth = "none";
-      k.style.marginLeft = "auto";
-      k.style.marginRight = "auto";
-      k.dataset.pgFit = "1";
-    });
-    let scale = 1;
-    for (let pass=0;pass<8;pass++) {
-      const excess = page.scrollHeight-page.clientHeight;
-      if (excess <= 1) break;
-      scale = Math.max(.35,Math.floor(scale*(page.clientHeight-4)/page.scrollHeight*1000)/1000);
-      children.forEach(k => k.style.zoom = scale);
-    }
-  }
-
+  // Keep question text at its authored size. Long activities stay scrollable
+  // within the space above the fixed pager, including at high browser zoom.
   function fitPage(page) {
-    if (mode === "lesson") return fitLessonPage(page);
+    if (mode === "lesson") return;
     let z = Number((page.firstElementChild && page.firstElementChild.style.zoom) || 1) || 1;
     for (let pass = 0; pass < 3; pass++) {
       const over = page.scrollHeight - page.clientHeight;
       if (over <= 2 || page.clientHeight <= 0) break;
-      const next = Math.max(0.55, Math.floor(z * (page.clientHeight / page.scrollHeight) * 100 - 1) / 100);
+      const next = Math.max(0.88, Math.floor(z * (page.clientHeight / page.scrollHeight) * 100 - 1) / 100);
       if (next >= z) break;
       Array.from(page.children).forEach((k) => { k.style.zoom = next; k.dataset.pgFit = "1"; });
       if (page.scrollHeight - page.clientHeight >= over) { Array.from(page.children).forEach((k) => { k.style.zoom = z === 1 ? "" : z; }); break; }
@@ -328,6 +305,7 @@
   }
   let lateTimer = null;
   function lateLayoutCheck() {
+    if (mode === "lesson") return;
     clearTimeout(lateTimer);
     lateTimer = setTimeout(() => {
       const c = activeContainer();
@@ -354,15 +332,6 @@
   }
   const state = { docIndex: 0 };
 
-  let fitFrame = 0;
-  const lessonSizeObserver = mode === "lesson" && window.ResizeObserver ? new ResizeObserver(() => {
-    cancelAnimationFrame(fitFrame);
-    fitFrame = requestAnimationFrame(() => {
-      const c=activeContainer(),page=c?.__pgPages?.[c.__pgIndex];
-      if(page&&!page.hidden&&page.scrollHeight>page.clientHeight+1)fitPage(page);
-    });
-  }) : null;
-
   function show(container, index) {
     if (!container.__pgReady || container.__pgWidth !== window.innerWidth || container.__pgHeight !== window.innerHeight) pack(container);
     const pages = container.__pgPages;
@@ -375,13 +344,6 @@
     window.dispatchEvent(new Event("resize"));
     pages[index].querySelectorAll(".reveal").forEach((r) => r.classList.add("is-visible"));
     updateBar(container);
-    if (lessonSizeObserver) {
-      lessonSizeObserver.disconnect();
-      Array.from(pages[index].children).forEach(node=>lessonSizeObserver.observe(node));
-      requestAnimationFrame(()=>{
-        if(!pages[index].hidden && pages[index].scrollHeight>pages[index].clientHeight+1)fitPage(pages[index]);
-      });
-    }
   }
 
   function outerLabel(container) {

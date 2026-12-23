@@ -18,3 +18,15 @@
 探究流程參考 Pedaste et al. (2015) 與本專案的臺灣教案用語對照。原有照片與程式授權保留於相應素材目錄及教材說明；新增真實水波影像為 Psgs123xyz，CC0 1.0。模型為理想化教學模型，適用條件與限制見各模擬說明。
 
 教科書版面參考：https://physics-g10.myagent.tw/template/preview.html?theme=forest#U01-S01/1
+
+## AI 助教側欄（本機介面版）
+
+從整站右上角打開「AI 助教」。桌面可與教材並排，窄螢幕使用可收合的面板。翻頁時「正在參考」會更新。提問與草稿依教材內容分開，只留在目前分頁的記憶體，重新整理後清除。既有學習單作答仍由教材獨立儲存。
+
+目前沒有連接模型。選擇建議問題會將文字填入輸入框，按下按鈕或 Enter 只會暫存。Shift + Enter 可換行。
+
+### 日後串接
+
+- 在整站外框載入 `media/公版UI/ai-panel.js` 後呼叫 `window.CourseAssistant.connect(handler)`。處理函式接收 `{ question, context, signal }`，回傳回覆文字或解析為文字的 Promise。清除對話時會中止該題的 `signal`。呼叫 `window.CourseAssistant.connect(null)` 可回到暫存模式。
+- `window.CourseAssistant.getContext()` 可取得目前教材的路徑、單元、標題、段落、頁面識別碼與頁次。外框也會發出 `course-context` 事件。這些資訊不包含姓名、學生代碼、學習單答案或畫圖。提問文字由使用者輸入。
+- 連接時由自己的後端處理模型呼叫與金鑰。此版本未加入帳號登入、API 金鑰或遠端服務。

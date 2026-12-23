@@ -124,3 +124,37 @@ html.forest-book{--paper:#f7f3e9;--soft:#eee8d9;--ink:#19322e;--muted:#586a62;--
 @media(max-width:850px){.forest-sheet{padding-left:22px;padding-right:22px}.forest-body{gap:22px}.forest-head h1{font-size:29px}.forest-head .forest-intro{font-size:15px}.forest-prose{font-size:17px}.forest-takeaway{display:block}.forest-takeaway h3{margin-bottom:3px}.forest-note-button{float:right}.forest-book .forest-prose h2{font-size:21px}}
 @media(max-width:600px){.forest-sheet{padding:18px 18px 12px;gap:12px}.forest-body{grid-template-columns:1fr!important}.forest-column:has(>.forest-media){max-height:42%}.forest-head h1{font-size:25px}.forest-head .forest-intro{font-size:14px}.forest-prose{font-size:16px;line-height:1.85}.forest-gallery{gap:12px}.forest-gallery figcaption{font-size:13px}.forest-pager{padding:8px 12px;font-size:12px}.forest-pager button{padding:6px}.forest-page-count{font-size:10px}.forest-page-count b{font-size:12px}.forest-book .forest-media figcaption{font-size:12px}.forest-takeaway p{font-size:13px}.forest-book .cover-physics{display:none}.forest-book .cover-content{width:85%;top:16%}.forest-dialog{font-size:16px;padding:18px}}
 @media print{html.forest-book,html.forest-book body{height:auto;overflow:visible}.forest-pager{display:none}.forest-book #book-main{height:auto;overflow:visible}.forest-book .book-page,.forest-book .book-page[hidden],.forest-sheet,.forest-sheet[hidden]{display:block!important;height:auto;overflow:visible}.forest-storage{display:none!important}}
+
+/* The space for each sheet is determined by the embedded reader, not the browser window. */
+@media screen {
+  .forest-book .forest-body {overflow:auto; overscroll-behavior:contain;scrollbar-width:thin;}
+  .forest-prose {overflow-wrap:anywhere;}
+  .forest-book .forest-media .figure-controls {row-gap:4px;}
+  .forest-book .forest-media>.water-figure {gap:6px;}
+}
+@media screen and (max-height:560px) {
+  .forest-book #book-main {height:calc(100dvh - 48px);}
+  .forest-book .forest-pager {height:48px;padding-block:3px;}
+  .forest-sheet {padding:9px 18px 7px;gap:6px;}
+  .forest-head .forest-kicker {margin-bottom:0;}
+  .forest-head h1 {font-size:23px;margin-bottom:2px;line-height:1.23;}
+  .forest-head .forest-intro {font-size:14px;line-height:1.45;}
+  .forest-column {gap:5px;}
+  .forest-book .forest-media>figure {gap:5px;}
+  .forest-takeaway {display:flex;padding:5px 10px;gap:8px;align-items:center;}
+  .forest-takeaway p {line-height:1.4;font-size:13px;}
+  .forest-prose {font-size:16px;line-height:1.65;padding-bottom:5px;}
+  .forest-book .forest-prose h2 {font-size:19px;margin:0 0 5px;}
+  .forest-book .forest-prose p {margin-bottom:6px;}
+  .forest-book .forest-media .compare-table :is(td,th){padding:6px;}
+  .forest-book .forest-media .page4-interference-map{padding:7px;gap:5px;}
+}
+@media screen and (min-width:601px) and (max-width:900px) {
+  .forest-takeaway {display:flex;align-items:center;gap:10px;}
+  .forest-head h1 {font-size:25px;}
+}
+@media screen and (max-height:410px) {
+  .forest-book .forest-sheet {overflow:auto;}
+  .forest-book .forest-body {flex:1 0 auto;min-height:255px;}
+  .forest-book .forest-body:has(.forest-media) {min-height:365px;}
+}

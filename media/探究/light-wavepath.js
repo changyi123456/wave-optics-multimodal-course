@@ -41,7 +41,11 @@ class PathDifferenceSimulation extends Base {
  constructor(canvas){
   super(canvas);this.selectionY=canvas.height/2;this.interactive=canvas.id==='double-slit-sim';this.screenCache=null;
   if(this.interactive){
-   canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*canvas.width/r.width,y=(e.clientY-r.top)*canvas.height/r.height;if(this.view==='model'&&Math.abs(x-this.geometry().screenX)>75)return;let yy=this.view==='model'?y:this.fromFrontX(x);yy=Math.max(85,Math.min(canvas.height-85,yy));const nearest=Math.round(this.read(yy).ratio*2)/2;if(Math.abs(this.read(yy).ratio-nearest)<.065&&nearest<=1.5)yy=this.targetY(nearest,yy<canvas.height/2?-1:1);this.selectY(yy,true);});
+   canvas.addEventListener('click',e=>{// Map the pointer to the visible, aspect-fitted canvas, excluding its letterbox.
+     const point = window.InquiryCanvasGeometry.point(canvas, e);
+     if (!point) return;
+     const {x, y} = point;
+     if(this.view==='model'&&Math.abs(x-this.geometry().screenX)>75)return;let yy=this.view==='model'?y:this.fromFrontX(x);yy=Math.max(85,Math.min(canvas.height-85,yy));const nearest=Math.round(this.read(yy).ratio*2)/2;if(Math.abs(this.read(yy).ratio-nearest)<.065&&nearest<=1.5)yy=this.targetY(nearest,yy<canvas.height/2?-1:1);this.selectY(yy,true);});
    canvas.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const direction=['ArrowUp','ArrowLeft'].includes(e.key)?-1:1;this.selectY(Math.max(85,Math.min(canvas.height-85,this.selectionY+direction*5)),true);});
    all('[data-wavepath-sample]').forEach(b=>b.addEventListener('click',()=>{document.querySelector('[data-sim-view="model"]')?.click();this.selectY(this.targetY(Number(b.dataset.wavepathSample)),true);}));
    setTimeout(()=>{const saved=Number(fld('L_Q5_SELECTED_MODEL')?.value);if(saved>=85&&saved<=canvas.height-85)this.selectionY=saved;this.updateReadout();this.draw();renderComparison();},0);

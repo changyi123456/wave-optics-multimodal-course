@@ -123,7 +123,7 @@
   }
   function makeSheet(d, recipe, continuation = false) {
     const sheet = document.createElement('section'); sheet.className = 'forest-sheet'; sheet.dataset.recipeType = recipe.type;
-    let focusTitle='';if(innerWidth<=600||innerHeight<650){if(recipe.type==='exercise')focusTitle='概念檢核｜第 '+(recipe.question+1)+' 題';else if(recipe.type==='gallery')focusTitle='生活與科技中的波動光學';else if(!recipe.text.length&&recipe.media){focusTitle=recipe.media.matches('.page4-interference-map')?'建設性與破壞性干涉':recipe.media.matches('table')?'觀察結果比較':recipe.media.querySelector('figcaption b')?.textContent.replace(/^圖\s*[\d-]+\s*/, '').replace(/[。．]\s*$/,'')||'';}}
+    let focusTitle='';if(innerWidth<=900||innerHeight<680){if(recipe.type==='exercise')focusTitle='概念檢核｜第 '+(recipe.question+1)+' 題';else if(recipe.type==='gallery')focusTitle='生活與科技中的波動光學';else if(!recipe.text.length&&recipe.media){focusTitle=recipe.media.matches('.page4-interference-map')?'建設性與破壞性干涉':recipe.media.matches('table')?'觀察結果比較':recipe.media.querySelector('figcaption b')?.textContent.replace(/^圖\s*[\d-]+\s*/, '').replace(/[。．]\s*$/,'')||'';}}
     if(recipe.type==='concept')focusTitle=recipe.node.dataset.conceptItem?'概念檢核｜第 '+recipe.node.dataset.conceptItem+' 題':'課末四題概念檢核';
     sheet.append(header(d, continuation,focusTitle));
     const body = document.createElement('div'); body.className = 'forest-body'; sheet.append(body);
@@ -171,7 +171,7 @@
       for (const photo of recipe.photos || []) moveToStorage(photo);
     }
     d.sheets.forEach(v => v.sheet.remove()); d.sheets = [];
-    const recipes=d.recipes.flatMap(r=>innerWidth<=600&&r.type==='gallery'?r.photos.map(photo=>({...r,base:r,photos:[photo]})):r.type==='reading'&&r.text.length&&r.media&&(innerWidth<=600||innerHeight<650)?[{...r,base:r,media:null},{...r,base:r,text:[]}]:[r]);
+    const recipes=d.recipes.flatMap(r=>innerWidth<=600&&r.type==='gallery'?r.photos.map(photo=>({...r,base:r,photos:[photo]})):r.type==='reading'&&r.text.length&&r.media&&(innerWidth<=900||innerHeight<680)?[{...r,base:r,media:null},{...r,base:r,text:[]}]:[r]);
     for (const recipe of recipes) {
       let view = makeSheet(d, recipe, d.sheets.length > 0), count = 0;
       if (recipe.type === 'reading') {
@@ -202,13 +202,14 @@
       attachMedia(d.sheets[d.view]);
     } else d.view = 0;
     document.title = (current ? d.title : "干涉與繞射") + "｜高中物理教科書";
-    if (window.parent !== window) parent.postMessage({type:"local-course-state",title:current?d.title:"干涉與繞射",page:current},"*");
+    
     const count = current ? d.sheets.length : 1;
     pager.querySelector('b').textContent = `${d.view + 1} / ${count}`;
     pager.querySelector('.forest-page-count>span').textContent = current ? d.kicker : '干涉與繞射';
     pager.querySelector('.forest-prev').disabled = current === 0 && d.view === 0;
     pager.querySelector('.forest-next').disabled = current === sources.length - 1 && d.view === count - 1;
     pager.dataset.source = String(current);
+    document.dispatchEvent(new Event('forest-page-changed'));
     requestAnimationFrame(() => window.dispatchEvent(new Event('forest-media-resized')));
   }
   function navigate(direction) {
@@ -230,7 +231,11 @@
   try { const answers = JSON.parse(localStorage.getItem(answerKey) || '{}'); for (const [name, value] of Object.entries(answers)) for (const input of document.querySelectorAll('input[type="radio"]')) if ((input.form?.id+':'+input.name) === name && input.value === value) input.checked = true; } catch (_) {}
   document.addEventListener('change', e => { if (!e.target.matches('input[type="radio"]')) return; const answers = {}; for (const input of document.querySelectorAll('input[type="radio"]:checked')) answers[input.form?.id+':'+input.name] = input.value; try { localStorage.setItem(answerKey, JSON.stringify(answers)); } catch (_) {} });
   let timer, width = innerWidth, height = innerHeight;
-  window.addEventListener('resize', () => { if (width === innerWidth && height === innerHeight) return; width = innerWidth; height = innerHeight; clearTimeout(timer); timer = setTimeout(() => { if (rendering) return; const d = data[current], oldView = d.view, anchor = d.sheets[oldView]?.text.querySelector('[data-book-source-item]'); data.slice(1).forEach(x => x.built = false); if (current) build(d); const same = anchor ? d.sheets.findIndex(v => v.text.contains(anchor)) : -1;show(current, same >= 0 ? same : oldView); }, 180); });
+  window.addEventListener('resize', () => { if (width === innerWidth && height === innerHeight) return; width = innerWidth; height = innerHeight; clearTimeout(timer); timer = setTimeout(() => { if (rendering) return; const d = data[current], oldView = d.view, oldRecipe = d.sheets[oldView]?.recipe, anchor = d.sheets[oldView]?.text.querySelector('[data-book-source-item]'); data.slice(1).forEach(x => x.built = false); if (current) build(d); const same = anchor ? d.sheets.findIndex(v => v.text.contains(anchor)) :
+      oldRecipe ? d.sheets.findIndex(v => (v.recipe.base || v.recipe) === (oldRecipe.base || oldRecipe)
+        && (!oldRecipe.media || v.recipe.media === oldRecipe.media)
+        && (!oldRecipe.photos || v.recipe.photos?.includes(oldRecipe.photos[0]))) : -1;
+      show(current, same >= 0 ? same : oldView); }, 180); });
   function integrity() {
     const assigned = data.flatMap(d => [d.header, ...d.notes, ...d.recipes.flatMap(r => [...(r.text || []), r.media, r.node, ...(r.photos || [])])]).filter(Boolean);
     return {originalCount:original.length,disconnected:original.flatMap((e,i)=>e.isConnected?[]:[i]),changed:original.flatMap((e,i)=>normalize(e.textContent)===originalText[i]?[]:[i]),unassigned:original.flatMap((e,i)=>e.closest('.cover-page')||assigned.some(n=>n===e||n.contains(e))?[]:[i]),recipes:data.map(d=>d.recipes.length)};
