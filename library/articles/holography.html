@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,41 @@
   <article>
     <header class="heading"><div class="unit">光的干涉與繞射</div><h1>全像術與防偽設計</h1></header>
     <div class="layout">
-      <p class="lead">一張商品保證卡上的圖案，正看像圓環，換個方向卻出現星形。若把它用高解析度彩色影印機印出來，正面顏色也許很接近，轉動時的影像變化卻可能無法保留。這是全像防偽設計所利用的特徵之一。師大新聞介紹的點矩陣全像術，就是把由規律細紋組成、能將光導向特定方向的光柵依設計安排，讓不同觀看方向接收到不同影像；圓環與星形則是本篇為說明方向差異而設定的圖案。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1774" height="887" src="images/holography.png" alt="左：兩束相干光在記錄面重疊並形成干涉條紋。右：同一防偽圖案隨觀看方向呈現不同影像。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">把一張有防偽貼紙的保證卡平放在桌上，從一側看見圓環，再移動視線，星星漸漸亮了起來。假如用相機拍下圓環，把照片印得和原來一樣清楚，換個角度還能找到那顆星星嗎？</p>
+      <figure data-lab="holography">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/holography.png" alt="左：兩束相干光在記錄面重疊並形成干涉條紋。右：同一防偽圖案隨觀看方向呈現不同影像。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：兩束相干光在記錄面重疊並形成干涉條紋。右：同一防偽圖案隨觀看方向呈現不同影像。</figcaption>
         <p class="note">圖意改繪參考：師大新聞原文的全像防偽說明與展示圖，另繪相干光記錄及觀看方向改變的概念。</p>
-        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p>
+        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>
       </figure>
-      <div class="prose"><p>要理解全像技術，必須分開看『記錄』與『觀看』兩個階段。記錄時，兩束相干光在記錄材料上重疊，產生明暗干涉條紋。讓感光材料在一段時間內接收光照，稱為曝光。相干表示光波之間的振動關係能保持足夠穩定，使條紋在曝光期間不會迅速漂移而被平均掉。實驗常將同一束雷射分成兩束；只挑兩盞看起來同色的燈，不能保證它們彼此相干。光很亮，也不代表一定能記錄到清楚的干涉條紋。</p><p>一般全像記錄可以讓來自物體的光，與另一束參考光干涉；條紋因而含有重建物體光波所需的資訊。點矩陣全像技術則可在許多小區域製作不同方向或間距的光柵，再把這些區域組成設計圖案。兩者都運用干涉與繞射，但不能把所有全像片都想成把兩張普通照片直接疊在一起。記錄材料經適當處理後，留下的是能控制光傳播的細微結構。</p></div>
+      <div class="prose">
+        <h2>相機拍下了哪一部分？</h2>
+        <p>拍照的那一刻，鏡頭收到了朝它傳來的光。從另一個方向才看得見的星形，未必也進了鏡頭。要讓一張薄薄的貼紙呈現這樣的變化，製作時就得安排好哪些地方要把光送往哪個方向。</p>
+        <p>這可以從極光巧克力的光柵想起。改變細紋的間距或方向，就能改變亮紋的位置。<strong>點矩陣全像術</strong>把圖案分成許多小區域，在各區製作細小的光柵。可是，這麼密的細紋要怎麼刻出來？</p>
+        <h2>用光在材料上畫出細紋</h2>
+        <p>把同一束雷射分成兩束，讓它們從不同方向照到感光材料上。在兩束光重疊的地方，有些位置的光波互相增強，有些位置的光波互相減弱，於是出現一條條明暗相間的干涉條紋。</p>
+        <p>讓材料接受光照、留下紀錄的過程叫作曝光。曝光時，若兩束光的相位差在各位置都能保持穩定，亮處就持續亮、暗處就持續暗，條紋才能清楚地留下來。這種穩定的相位關係稱為相干性。實驗常把同一束雷射分成兩束來取得相干光。換成兩盞顏色相同的燈，條紋就可能在曝光期間被平均掉。</p>
+        <h2>把光送往兩個方向</h2>
+        <p>兩束雷射的夾角愈大，留下的條紋愈密。材料經過處理後，這些細紋就能使光發生繞射。在圓環和星形對應的小區域分別製作疏密不同的細紋，用同一種色光照明，從一個方向看，圓環亮了起來。換個位置，星形才變得清楚。</p>
+        <p>這裡用兩個圖案來說明方向的選擇。若要重建立體物體的光波，還可以讓物體散射的光與一束參考光干涉，再用適當的光照射記錄下來的條紋，讓眼睛從不同方向看到物體的不同側面。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://pr.ntnu.edu.tw/ntnunews/index.php?id=14820&amp;mode=data" target="_blank" rel="noopener noreferrer">國立臺灣師範大學（2015年2月2日）。【科學不一樣】防偽設計靠「全像術」 兩角度影像疊合成。師大新聞。 <i data-lucide="external-link" aria-hidden="true"></i></a><p>原頁資料來源：TVBS聯意製作股份有限公司；節目時間為2014年12月11日。</p></li><li><a href="https://openstax.org/books/university-physics-volume-3/pages/4-7-holography" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，University Physics Volume 3，第4.7節 Holography。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +65,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1774" height="887" src="images/holography.png" alt="左：兩束相干光在記錄面重疊並形成干涉條紋。右：同一防偽圖案隨觀看方向呈現不同影像。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>全像術與防偽設計</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>

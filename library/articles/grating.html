@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,43 @@
   <article>
     <header class="heading"><div class="unit">光的干涉與繞射</div><h1>光柵繞射與極光巧克力</h1></header>
     <div class="layout">
-      <p class="lead">科學活動中的極光巧克力，會在轉動時閃出彩色光澤，卻不必另外加入彩色色素。臺灣網路科教館介紹的做法，是讓適當調溫後的巧克力貼合光柵薄膜，凝固後剝離模具，把規律細紋複製到巧克力表面。薄膜已被移除，彩色反光仍可出現，因此顏色的解釋必須考慮留下來的表面結構，而不只是模具本身的顏色。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1774" height="887" src="images/grating.png" alt="由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">掀開薄膜，巧克力上竟然留了一道彩虹。把巧克力轉個方向，原本泛著綠光的地方又閃出紅光。薄膜已經拿走了，留在巧克力上的，究竟是什麼？</p>
+      <figure data-lab="grating">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/grating.png" alt="由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。</figcaption>
         <p class="note">圖意改繪參考：江淑芳、陳坤龍原文圖1、圖2、圖8及原理說明。</p>
-        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p>
+        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>
       </figure>
-      <div class="prose"><p>光通過狹縫或遇到細微結構時，會出現偏離直線傳播的繞射。光柵則把許多細紋規律排列，使各位置的光波疊加，在某些方向發生建設性干涉，形成較強的光。光柵可以做成讓光穿透的形式，也可以像巧克力表面一樣反射光。這裡所說的彩色光澤，需要外來光照射；它不是巧克力自行發光。</p><p>為了理解不同顏色出現在哪個方向，先把實際複雜的紋理簡化成一組平行等間距細紋。相鄰細紋的距離稱為光柵間距d。若光在空氣中垂直入射，並在離表面足夠遠處觀察，相鄰位置射向同一方向的光波，其波程差為d sin θ；θ是該方向與表面法線的夾角。當波程差等於波長λ的整數倍，就形成主要的強光方向：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi mathvariant="normal">sin</mi><mi>θ</mi><mo>=</mo><mi>m</mi><mi>λ</mi></math></div></div>
+      <div class="prose">
+        <h2>巧克力複製了什麼？</h2>
+        <p>做極光巧克力時，先將調好溫的巧克力抹在刻有細紋的薄膜上。等它凝固，再剝開薄膜。仔細看圖中的放大剖面，巧克力表面也印上了一排排規律的凹凸紋路。</p>
+        <p>這些細紋排得夠密，就能像<strong>光柵</strong>一樣，把白光中的各種色光分開。想想光碟片在燈下閃動的彩虹，光碟表面也有排列規律的細紋。</p>
+        <h2>哪一種光會往眼睛這裡來？</h2>
+        <p>先只看一組平行、等距的細紋。白光垂直照下來，在細紋處發生繞射，光向許多方向傳開。選定一個遠處的觀察位置，從相鄰兩條細紋傳來的光，有一道要多走一小段路。</p>
+        <p>假如多走的路恰好等於綠光的一個波長，從每一條細紋傳來的綠光就會同相到達，互相增強。紅光的波長較長，要讓相鄰兩道紅光也相差一個波長，就得往離法線更遠的方向看。</p>
+        <p>設細紋間距為 <i>d</i>，觀察方向與表面法線的夾角為 <i>θ</i>。相鄰兩道光的波程差若等於波長 <i>λ</i> 的整數倍，就會出現亮紋。用整數 <i>m</i> 表示亮紋的級數，便得到</p>
+        <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>d</mi><mi mathvariant="normal">sin</mi><mi>θ</mi><mo>=</mo><mi>m</mi><mi>λ</mi></math></div>
+        <h2>換個角度，彩虹就換了顏色</h2>
+        <p>以間距 1000&nbsp;nm 的光柵為例，從法線往旁邊看 30°，相鄰兩道光的波程差是 500&nbsp;nm。這時看到的第一級亮紋偏藍綠色。再往旁邊移到約 40°，波程差增為約 643&nbsp;nm，第一級亮紋就轉成紅色。</p>
+        <p>整個過程中，巧克力表面的細紋都沒有變。移動的是眼睛，改變的是哪一種色光恰好能沿著這個方向傳來，並且彼此增強。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://www.ntsec.edu.tw/liveSupply/detail.aspx?a=6829&amp;cat=6843&amp;lid=19944&amp;p=1&amp;print=1" target="_blank" rel="noopener noreferrer">江淑芳、陳坤龍（無日期）。極光巧克力炫目登場！光碟片彩虹的奧秘應用在極光巧克力製作。臺灣網路科教館，國立臺灣科學教育館。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/university-physics-volume-3/pages/4-4-diffraction-gratings" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，University Physics Volume 3，第4.4節 Diffraction Gratings。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +67,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1774" height="887" src="images/grating.png" alt="由左至右：複製光柵紋理、移除模具、白光照射後形成不同方向的色光。放大剖面表示表面起伏，光線與色彩均為示意。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>光柵繞射與極光巧克力</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>

@@ -118,7 +118,13 @@ function valid(route){
   if (typeof route === 'string' && route.startsWith(C+'library/articles/')) return nodes.some(item=>item.href===route);
   return typeof route==='string'&&route.startsWith(C)&&!route.includes('..')&&!/[\\<>]/.test(route)&&(/index\.html(?:#.*)?$/.test(route)||/^\/course\/library\/(?:lesson-[12]\/(?:student|teacher-guide|teacher-projection|no-device|worksheet|self-study)\.html|textbook\/index\.html|supplements\/(?:wave-superposition|water-interference|light-interference|thin-film)\.html)(?:#.*)?$/.test(route)||/^\/course\/pdf\.html\?src=library\/(?:lesson-[12]\/worksheet|textbook\/paper-book)\.pdf$/.test(route));}
 function readRoute(){let r;try{r=decodeURIComponent(location.hash.slice(1));}catch(_){r='';}return valid(r)?r:HOME;}
-function source(route){let r=route.slice(C.length);if(r==='index.html')r='course-home.html';return new URL(r,root).href;}
+const articleVersion = '?v=20261223-labs';
+function source(route){
+  let r=route.slice(C.length);
+  if(r==='index.html')r='course-home.html';
+  if(r.startsWith('library/articles/'))r+=articleVersion;
+  return new URL(r,root).href;
+}
 function highlight(route){const node=nodes.find(x=>x.href===route)||nodes.find(x=>x.href?.split('#')[0]===route.split('#')[0]);tree.querySelectorAll('.row').forEach(row=>{row.classList.remove('is-active','is-open-parent');row.removeAttribute('aria-current');});if(!node)return;const row=tree.querySelector('[data-node="'+node.id+'"]');row.classList.add('is-active');row.setAttribute('aria-current','page');for(const p of node.parents){const r=tree.querySelector('[data-node="'+p.id+'"]');r.classList.add('is-open-parent');r.setAttribute('aria-expanded','true');r.parentElement.classList.add('is-open');}$('#crumb').textContent=node.parents.map(x=>x.label).join(' › ');$('#page-title').textContent=node.label;
   if(route.includes('/articles/')) row.scrollIntoView({block:'nearest'});
 }
@@ -147,7 +153,8 @@ window.addEventListener('message', e => {
   const m = e.data || {};
   if(m.type === 'local-course-navigate') navigate(m.route);
   if(m.type !== 'local-course-state') return;
-  if(m.path && m.path !== current.split('#')[0]) return;
+  const routePath = current.split('#')[0];
+  if(m.path && m.path !== routePath && !(routePath.startsWith(C+'library/articles/') && m.path===routePath+articleVersion)) return;
   if(Number.isInteger(m.page) && current.includes('/textbook/')) {
     current = current.split('#')[0] + '#p=' + m.page;
     history.replaceState({localCourse:position}, '', '#'+current);

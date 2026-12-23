@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,42 @@
   <article>
     <header class="heading"><div class="unit">波的疊加與水波干涉</div><h1>降噪耳機如何減少噪音</h1></header>
     <div class="layout">
-      <p class="lead">戴上耳機後，即使沒有播放音樂，啟動降噪功能仍可能讓持續的背景聲變小。這與把音樂開得更大、用音樂蓋過噪音不同。OpenStax介紹，主動降噪會分析外來聲音，再產生適當的控制聲波，使耳朵附近的聲壓變化減小。耳罩材料阻隔聲音的效果則屬於被動隔音，兩種方式可以同時存在。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1800" height="940" src="images/noise-cancellation.png" alt="左：外來噪音與耳機產生的控制聲波在耳朵附近疊加。右：理想情況下，固定位置的聲壓隨時間變化的曲線。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">火車開出車站，車廂裡一直有低低的轟隆聲。戴上耳機，音樂還沒播放，按一下降噪鍵，轟隆聲就小了許多。這時，耳機裡的喇叭其實正在發出聲音。多了一個聲音，怎麼反而安靜了？</p>
+      <figure data-lab="noise-cancellation">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1800" height="940" src="images/noise-cancellation.png" alt="左：外來噪音與耳機產生的控制聲波在耳朵附近疊加。右：理想情況下，固定位置的聲壓隨時間變化的曲線。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：外來噪音與耳機產生的控制聲波在耳朵附近疊加。右：理想情況下，固定位置的聲壓隨時間變化的曲線。</figcaption>
         <p class="note">教學模型圖，非耳機實測；下方的零值表示兩列波在該位置完全相消，不代表所有位置都沒有聲音。</p>
-        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p>
+        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p></div>
       </figure>
-      <div class="prose"><p>在線性近似下，兩列聲波在同一位置、同一時刻各自造成的聲壓可以相加。若噪音使耳朵附近的氣壓升高，控制聲波就要使該處的氣壓降低，並隨著噪音的變化持續調整。先考慮單一頻率的噪音。若控制聲波與噪音的頻率相同，且在耳朵附近反相、振幅相等，兩者在該處就會完全相消。這與本課水波模型中兩列波完全相消的條件相似。</p><p>圖中的兩條曲線表示固定位置的聲壓隨時間變化，不是空氣像繩子一樣上下起伏。理想曲線的合成值為零，不代表整個房間的聲音或總能量都消失。真實耳機必須持續偵測與處理聲音，控制聲波到達的時機、振幅及位置也有誤差，因此通常只能降低部分噪音。判斷降噪效果，應比較相同環境與佩戴方式下耳朵附近的聲音，不能只看耳機是否宣稱使用了「反相」技術。理想相消可表示為：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>p</mi><mn>2</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>⇒</mo><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></div></div>
+      <div class="prose">
+        <h2>耳機裡的喇叭在播什麼？</h2>
+        <p>耳罩能擋住一部分聲音，這叫被動隔音。開啟<strong>主動降噪</strong>後，耳機還會利用麥克風偵測噪音，再由喇叭發出一道控制聲波。兩列聲波疊加時，能抵消多少，得看它們在耳邊如何改變氣壓。</p>
+        <p>先把轟隆聲簡化成頻率為 200&nbsp;Hz 的純音。氣壓每 5 毫秒就完成一次高低起伏。假如控制聲波和噪音的頻率相同，卻比噪音晚了半個週期，也就是 2.5 毫秒，噪音使氣壓升到最高時，控制聲波恰好使氣壓降到最低。</p>
+        <h2>反相了，為什麼還聽得見？</h2>
+        <p>假如控制聲波的振幅只有噪音的一半，即使兩列波反相，仍會留下一半的聲壓振幅。等到兩者的振幅也相等，合成聲壓的曲線才會貼著零線。</p>
+        <p>若以 <math><msub><mi>p</mi><mn>1</mn></msub></math> 和 <math><msub><mi>p</mi><mn>2</mn></msub></math> 分別表示噪音和控制聲波在耳邊造成的聲壓，兩者在每一時刻 <i>t</i> 都大小相等、正負相反，就能在這裡完全相消。</p>
+        <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>p</mi><mn>2</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mo>−</mo><msub><mi>p</mi><mn>1</mn></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>⇒</mo><mi>p</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></math></div>
+        <h2>車廂裡的人也會覺得安靜嗎？</h2>
+        <p>旁邊乘客的耳朵離車輪和耳機的距離都不同，兩列波到達那裡的時間差也跟著變。耳邊的聲壓抵消了，車廂裡的聲音仍然存在。</p>
+        <p>真實的噪音混合了許多頻率，耳機得一面偵測、一面調整。持續的低鳴較容易預測，隔壁突然響起的一聲咳嗽，就難得多了。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance" target="_blank" rel="noopener noreferrer">OpenStax。Physics，第14.4節 Sound Interference and Resonance，降噪耳機的聲波干涉說明。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/college-physics/pages/16-10-superposition-and-interference" target="_blank" rel="noopener noreferrer">補充：OpenStax，College Physics，第16.10節 Superposition and Interference。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +66,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1800" height="940" src="images/noise-cancellation.png" alt="左：外來噪音與耳機產生的控制聲波在耳朵附近疊加。右：理想情況下，固定位置的聲壓隨時間變化的曲線。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>降噪耳機如何減少噪音</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>

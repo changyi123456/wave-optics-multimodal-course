@@ -1,0 +1,79 @@
+/* Reading panel, with the original figure as the print and no-JS fallback. */
+[hidden]{display:none!important}
+.open-lab{display:flex;align-items:center;gap:6px;color:var(--green);font-weight:600;font-size:13px;margin-top:10px}
+.open-lab svg{width:15px;height:15px}
+.prose h2{font-size:1.15em;margin:1.25em 0 .48em;color:#13554d;text-align:start;line-height:1.5}
+.prose h2:first-child{margin-top:.2em}
+.prose p math{font-size:1.04em;display:inline math}
+.prose strong{color:#10594c}
+.lead{text-align:start}
+.lab-tools,.lab-tools>div,.lab-tools button,.lab-action,.lab-aux{display:flex;align-items:center;gap:6px}
+.lab-tools{margin:0 0 10px;gap:4px}
+.lab-tools>div{background:#e5ebe4;padding:4px;gap:0;border-radius:10px;margin-right:auto}
+.lab-tools button,.lab-action,.lab-aux{font-size:14px;font-weight:700;justify-content:center;min-height:35px;padding:4px 10px;border-radius:7px;line-height:1.45}
+.lab-tools .mode{padding-inline:15px}
+.lab-tools svg,.lab-action svg{width:17px;height:17px}
+.lab-tools button[aria-pressed=true],.lab-action{color:white;background:#105f54}
+.lab-tools button:hover:not([aria-pressed=true]),.lab-aux:hover{background:#d8e4db}
+.lab-tools .enlarge{padding:0;width:36px}
+#model{--teal:#0b655b;background:#fff;border:1px solid #cbd9ce;border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px #153e2910;container-type:inline-size}
+.lab-scene{background:#102f33;color:white}
+#model canvas{display:block;width:100%;height:auto;aspect-ratio:480/252;max-width:100%;margin:auto}
+canvas.touch{touch-action:pan-y;cursor:ew-resize}
+.readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#1a4245;line-height:1.3}
+.readouts div{display:flex;justify-content:center;align-items:center;gap:6px;padding:10px 3px;color:#dbebe7;font-size:13px;flex-wrap:wrap}
+.readouts div+div{border-left:1px solid #547173}
+.readouts b{color:#ffe2a2;font-size:16px}
+.lab-controls{display:flex;flex-direction:column;gap:4px;padding:11px 16px}
+.adjust{display:grid;grid-template-columns:auto minmax(60px,1fr) 5.2em;align-items:center;cursor:pointer;gap:10px;min-height:36px;font-size:14px;font-weight:600}
+.adjust output{text-align:right;font-size:15px;color:var(--teal);white-space:nowrap}
+.adjust input{width:100%;min-width:0;margin:0;accent-color:var(--teal);height:34px;cursor:pointer}
+.lab-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:4px 0}
+.lab-action{padding-inline:14px}
+.lab-action:hover{background:#164b45}
+.lab-aux{border:1px solid #c5d9cf;color:var(--teal);background:#f6faf7}
+.lab-aux[aria-pressed=true]{background:#d9f2e6;border-color:#2b8476;color:#104d43}
+.experiment{background:#f0f6f0;padding:10px 16px;color:#17483c;font-size:15px;font-weight:600;line-height:1.65}
+.assume{display:block;font-size:12.5px;color:#50615b;line-height:1.6;padding:8px 16px 10px}
+.wide-lab{width:min(98vw,1050px);overflow:auto;overscroll-behavior:contain}
+.wide-lab .tools{position:sticky;top:0;z-index:3}
+.wide-lab #model{border:none;border-radius:0;overflow:visible}
+.wide-lab canvas{max-width:min(100%,max(360px,(90dvh - 250px) * 1.9))!important}
+@container (max-width:420px){
+ .readouts div{flex-direction:column;gap:1px;padding:5px 1px;font-size:12px}
+ .readouts b{font-size:15px}
+ .lab-controls{padding:7px 10px}
+ .adjust{font-size:13px;gap:6px;grid-template-columns:auto minmax(50px,1fr) 5em}
+ .adjust output{font-size:14px}
+ .lab-action,.lab-aux{font-size:13px;padding:5px 9px}
+ .experiment,.assume{padding-inline:11px}
+}
+@media(min-width:870px){
+ .reader{max-width:1410px}
+ .layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0 clamp(24px,3vw,46px)}
+ .layout figure{margin:0;position:static}
+ .layout figure.fits{position:sticky;top:12px}
+ .heading{padding:16px 0 18px}
+}
+@media(max-width:869px){
+ .lab-tools{margin-bottom:7px}
+ .lab-tools button,.lab-tools .mode{padding-inline:10px}
+ .heading{padding-bottom:12px}
+ .prose h2:first-child{margin-top:1.2em}
+}
+@media(max-width:350px){
+ .lab-tools .mode{padding-inline:9px}.mode svg,.reset svg{display:none}
+}
+@media(max-height:560px) and (min-width:620px){
+ .wide-lab #model{display:grid;grid-template-columns:56% 44%;align-content:center}
+ .wide-lab .lab-scene{grid-row:1 / span 3;align-self:center}
+ .wide-lab .lab-controls,.wide-lab .assume,.wide-lab .experiment{grid-column:2;padding:6px 10px}
+ .wide-lab .experiment{font-size:13px}
+ .wide-lab .adjust{font-size:12px;gap:4px}
+}
+@media print{
+ #model,.lab-tools,.open-lab,.wide-lab{display:none!important}
+ #picture[hidden]{display:block!important}
+ .layout{display:block}
+ .layout figure.fits{position:static}
+}

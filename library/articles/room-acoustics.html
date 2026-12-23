@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,42 @@
   <article>
     <header class="heading"><div class="unit">波的疊加與水波干涉</div><h1>室內音響音場與座位差異</h1></header>
     <div class="layout">
-      <p class="lead">在房間播放同一首歌，音量旋鈕沒有改變，換到另一個座位卻覺得某些低音變弱。把音量調大，也可能只是讓其他聲音更響。要找出原因，除了喇叭本身，還要考慮聲音如何在房間傳播。Genelec的音響設置說明指出，牆面反射的聲音會與直達聲疊加，使某些頻率的聲音減弱。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1800" height="940" src="images/room-acoustics.png" alt="左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">一首歌的間奏裡有一段貝斯獨奏。坐在沙發中央，每個低音都聽得清清楚楚。往旁邊挪個位子，其中一個音卻像被人偷偷調小了。把這一段倒回去再聽，偏偏又是同一個音。喇叭明明沒動，怎麼換了座位，這個音就變小了？</p>
+      <figure data-lab="room-acoustics">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1800" height="940" src="images/room-acoustics.png" alt="左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。</figcaption>
         <p class="note">教學模型圖，非實測音場；反射聲以虛線區分，並非水面波形。</p>
-        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p>
+        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p></div>
       </figure>
-      <div class="prose"><p>同一支喇叭發出的聲音，可以直接到達耳朵，也可以經牆面反射後到達。在空氣中，某處的壓力與平衡壓力之差稱為聲壓。聲壓為正，表示當地壓力高於平衡壓力，為負則表示低於平衡壓力。先考慮單一頻率，在同一位置、同一時刻，直達聲與反射聲各自造成的聲壓相加，就得到合成聲壓。兩列聲波在該處同相時相互增強，反相時相互減弱。若要完全相消，還須振幅相等。水波模型中相加的是水面的位移，這裡相加的是聲壓。</p><p>移動座位或喇叭，會改變直達聲與反射聲的路徑長差，因此同一頻率可能由增強轉為減弱。真實房間有多次反射，音樂也包含許多頻率，不能把整間房簡化成只有兩個理想波源，或認定某個座位對所有聲音都最安靜。適當調整位置與減少反射，能改善聆聽處的聲音分布；單純加大音量，並不會改變兩列聲波到達聆聽位置時的相位差。若以p₁、p₂表示兩列聲波在同一位置、同一時刻各自造成的聲壓，則：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub></math></div></div>
+      <div class="prose">
+        <h2>一個音，走了兩條路</h2>
+        <p>想像房間裡只剩下一面牆。喇叭一響，有些聲波直接傳到耳邊，有些先碰到牆，反射後才傳來。沿第二條路走的聲波多繞了一段路，抵達時就晚了一點。</p>
+        <p>這一點時間差，對低音有多大影響？讓喇叭和座位都離牆 2 公尺，彼此相距 3 公尺。直達聲走了 3 公尺，反射聲走了 5 公尺。若聲速為每秒 340 公尺，頻率為 85&nbsp;Hz 的聲波，波長恰好是 4 公尺。多走的 2 公尺，正好是半個波長。</p>
+        <h2>耳邊的空氣怎麼了？</h2>
+        <p>聲波經過時，氣壓會在平衡值附近起伏。當地氣壓與平衡值的差，稱為<strong>聲壓</strong>。在這個座位上，直達聲使氣壓升高時，反射聲恰好使氣壓降低。兩者的作用互相抵消了一部分，低音就變弱了。</p>
+        <p>水波相遇時，我們把同一時刻、同一位置的水面位移相加。換成聲波，就把兩列波在耳邊各自造成的聲壓 <math><msub><mi>p</mi><mn>1</mn></msub></math>、<math><msub><mi>p</mi><mn>2</mn></msub></math> 相加，求出合成聲壓 <i>p</i>。</p>
+        <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>p</mi><mo>=</mo><msub><mi>p</mi><mn>1</mn></msub><mo>+</mo><msub><mi>p</mi><mn>2</mn></msub></math></div>
+        <h2>同一個座位，換個音試試</h2>
+        <p>座位留在原處，把頻率調到 170&nbsp;Hz。這回波長只有 2 公尺，反射聲剛好多走了一整個波長。兩列波使氣壓同時升高、同時降低，合成振幅反而變大了。</p>
+        <p>一首歌裡有許多頻率，房間裡也有好幾面牆。轉大音量，直達聲和反射聲會一起變強，兩者到達的時間差卻沒變。下次發現某個低音特別弱，不妨先換個位子聽聽看。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://www.genelec.com/en/improving-room-acoustics" target="_blank" rel="noopener noreferrer">Genelec。How to Improve Room Acoustics and Studio Monitor Placement，Boundary effects and wall placement。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/college-physics/pages/16-10-superposition-and-interference" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，College Physics，第16.10節 Superposition and Interference。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +66,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1800" height="940" src="images/room-acoustics.png" alt="左：同一支喇叭的直達聲與牆面反射聲。右：同一位置的直達聲與反射聲各自造成的聲壓隨時間變化的曲線。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>室內音響音場與座位差異</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>

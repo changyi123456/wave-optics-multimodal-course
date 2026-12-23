@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,41 @@
   <article>
     <header class="heading"><div class="unit">光的干涉與繞射</div><h1>蝴蝶結構色與智慧材料</h1></header>
     <div class="layout">
-      <p class="lead">若想知道模型飛機表面的哪個位置較熱，逐點接觸量測可能太慢，也可能影響表面的狀態。另一種方法是在表面塗上會隨溫度變色的材料，再用攝影機記錄。科學月刊介紹的膽固醇液晶，就有利用顏色顯示溫度分布的應用潛力。它與部分蝴蝶翅膀的共同點，是顏色與微細結構有關；但這不表示蝴蝶翅膀就是液晶，或所有蝴蝶都以相同機制顯色。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1774" height="887" src="images/structural-color.png" alt="左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">一隻藍色的蝴蝶停在葉片上。牠慢慢合起翅膀，剛才還耀眼的藍光忽然暗了下來。翅膀上的色素來不及在一瞬間改變，為什麼我們看到的顏色卻變了？</p>
+      <figure data-lab="structural-color">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/structural-color.png" alt="左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。</figcaption>
         <p class="note">圖意改繪參考：劉俊彥（2025）原文圖三、圖四，依蝶翼結構色與液晶顯色概念重新構圖。</p>
-        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p>
+        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>
       </figure>
-      <div class="prose"><p>色素會選擇性吸收某些波長的光，使剩下的反射光或穿透光呈現顏色。結構色則與材料內部或表面的微細排列有關：從不同位置反射或散射的光波疊加，讓某些波長在觀察方向較強。當結構尺寸、排列週期或觀看方向改變時，增強的波長可能跟著改變。同一個物體也可能同時具有色素與結構色，所以只看一張彩色照片，仍不足以判定全部顏色的來源。</p><p>液晶是一種仍保有部分規則分子排列的物質狀態。在膽固醇液晶中，分子的主要朝向沿某一軸逐漸旋轉，形成螺旋排列；朝向轉完一整圈所需的距離稱為螺距p。這種週期結構能選擇性地反射一段波長的光。若沿螺旋軸接近垂直照射，主要反射波長λ可用下列簡化關係估計，其中n為材料的平均折射率，用來描述光在材料中的傳播速度：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi><mo>≈</mo><mi>n</mi><mi>p</mi></math></div></div>
+      <div class="prose">
+        <h2>把蝶翼放到顯微鏡下</h2>
+        <p>有些蝴蝶的翅膀上密布著鱗片。把鱗片再放大，能看到一層層排列的細小構造。白光照在上面，各層反射的光傳到眼睛，沿途走過的距離略有不同。</p>
+        <p>從某個方向看，藍光恰好能一層接著一層互相增強。蝶翼稍微一轉，光走的路跟著改變，原先明亮的藍光就可能減弱。這種由微細構造使某些色光特別突出的現象，稱為<strong>結構色</strong>。鱗片中的色素也會吸收部分色光，兩種作用可以同時影響蝶翼的顏色。</p>
+        <h2>讓材料自己顯出冷熱</h2>
+        <p>假設要找出模型飛機的機翼哪裡最熱，用溫度計一點一點量，還沒量完，溫度可能已經變了。若在機翼上塗一層會隨溫度變色的材料，拍一張照片，就有機會同時比較許多位置。</p>
+        <p>膽固醇型液晶就有這種用途。沿著某個方向一層層看進去，分子的平均朝向會逐漸轉動。轉滿一整圈所跨過的距離，叫作<strong>螺距</strong>。這和蝶翼的構造不同，卻也能讓某一段波長的光特別容易被反射。</p>
+        <p>讓光沿著螺旋軸入射。若平均折射率為 <i>n</i>，螺距為 <i>p</i>，反射最強的波段，其中心波長 <i>λ</i> 約為</p>
+        <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>λ</mi><mo>≈</mo><mi>n</mi><mi>p</mi></math></div>
+        <p>當平均折射率為 1.50 時，螺距從 300&nbsp;nm 增至 420&nbsp;nm，中心波長就從 450&nbsp;nm 移到 630&nbsp;nm，顏色從藍轉向紅。至於紅色代表較熱還是較冷，得先量出這種液晶在不同溫度下各呈現什麼顏色，才能讀懂機翼上的溫度分布。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://www.scimonth.com.tw/archives/12396" target="_blank" rel="noopener noreferrer">劉俊彥（2025年5月1日）。從蝴蝶翅膀到智慧材料 神奇的結構能夠產生顏色。科學月刊，665期。 <i data-lucide="external-link" aria-hidden="true"></i></a><p>本篇依網站公開節錄整理改寫；完整文章請參閱《科學月刊》第665期。</p></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9356073/" target="_blank" rel="noopener noreferrer">補充物理資料：Zhang, P., de Haan, L. T., Debije, M. G., &amp; Schenning, A. P. H. J.（2022）。Liquid crystal-based structural color actuators。Light: Science &amp; Applications, 11, 248。doi:10.1038/s41377-022-00937-y。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +65,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1774" height="887" src="images/structural-color.png" alt="左：蝶翼及分層微結構的概念。右：結構週期改變的材料色彩。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>蝴蝶結構色與智慧材料</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>

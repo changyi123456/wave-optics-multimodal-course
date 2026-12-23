@@ -20,7 +20,7 @@
     if(on) viewport.scrollTo(x*viewport.scrollWidth - viewport.clientWidth/2, y*viewport.scrollHeight - viewport.clientHeight/2);
   };
   document.addEventListener('keydown', e => {
-    if (dialog.open || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    if (document.querySelector("dialog[open]") || e.target.closest("input,button,select,textarea,[contenteditable]") || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     const rel = {ArrowLeft:'prev',ArrowRight:'next'}[e.key];
     if (rel) document.querySelector('a[rel="'+rel+'"]')?.click();
   });

@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,41 @@
   <article>
     <header class="heading"><div class="unit">波的疊加與水波干涉</div><h1>樂器調音與拍音</h1></header>
     <div class="layout">
-      <p class="lead">調音時，同時聽參考音與樂器的持續音，可能聽到聲音一陣強、一陣弱。即使演奏者沒有刻意改變音量，強弱仍會規律交替，這種現象稱為拍音。OpenStax以鋼琴調音說明：當琴弦的頻率逐漸接近參考音，拍音的強弱變化會變慢，因此可以用來協助比較兩個音的頻率。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1800" height="940" src="images/beats.png" alt="兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">兩把小提琴拉著同一個長音。兩人運弓都很平穩，合起來聽，聲音卻一陣強、一陣弱。琴手輕輕轉動微調鈕，兩次增強之間的時間愈拉愈長。琴手知道，兩把琴的音愈來愈接近了。</p>
+      <figure data-lab="beats">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1800" height="940" src="images/beats.png" alt="兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。</figcaption>
         <p class="note">440 Hz與442 Hz為教學模型，非樂器錄音；一秒內有2次拍音，相鄰兩次聲音最強的時刻相隔0.5秒。</p>
-        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p>
+        <p class="note">製圖方式：依物理模型繪製的教學示意，非照片。</p></div>
       </figure>
-      <div class="prose"><p>先考慮兩個振幅相近、頻率略有差異的純音。在固定的聆聽位置，兩列聲波的相位差隨時間改變。兩者接近同相時，合成振幅較大，接近反相時，合成振幅較小。因此，即使聽者的位置固定，聽到的聲音仍會時強時弱。本課的兩個水波波源頻率相同，相位差固定，形成的振幅分布也保持穩定。真實樂器發出的聲音還含有泛音，兩個純音的模型只用來說明拍音的基本原理。</p><p>拍頻是每秒出現的拍數，等於兩個純音的頻率差的絕對值。假設參考音為440 Hz，另一純音為442 Hz，拍頻就是2 Hz，相鄰兩次增強約隔0.5秒。這不表示原來兩個聲音的音高變成2 Hz。若拍音變慢，只能表示頻率差縮小；要知道樂器原先偏高或偏低，還須配合已知的調整方向或其他頻率資料，不能只憑拍頻判定。對頻率相近的兩個純音，拍頻關係為：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>拍</mtext></msub><mo>=</mo><mo>|</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo>|</mo></math></div></div>
+      <div class="prose">
+        <h2>相隔多久，聲音又會變強？</h2>
+        <p>先從兩個純音聽起。每秒振動 440 次的參考音，和每秒振動 442 次的另一個音，起初在耳邊同時使氣壓升高。兩列聲波同相，合起來特別響。</p>
+        <p>過了 0.25 秒，後者多振動了半次。這時一列波使氣壓升高，另一列使氣壓降低，聲音就弱了下來。到 0.5 秒時，後者恰好多振動了一整次，兩列波又回到同相，聲音再次增強。</p>
+        <p>這種聲音強弱規律交替的現象叫作<strong>拍音</strong>。圖中的橙線描出合成振幅的變化，稱為包絡線。沿著橙線看，兩次振幅最大之間，恰好有一次振幅最小。</p>
+        <h2>每秒兩拍，琴音偏高還是偏低？</h2>
+        <p>拍頻是每秒出現的拍數。對頻率相近的兩個純音，拍頻等於兩者頻率 <math><msub><mi>f</mi><mn>1</mn></msub></math>、<math><msub><mi>f</mi><mn>2</mn></msub></math> 之差的絕對值。</p>
+        <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><msub><mi>f</mi><mtext>拍</mtext></msub><mo>=</mo><mo>|</mo><msub><mi>f</mi><mn>1</mn></msub><mo>−</mo><msub><mi>f</mi><mn>2</mn></msub><mo>|</mo></math></div>
+        <p>把 442&nbsp;Hz 換成 438&nbsp;Hz，兩次聽到的都是每秒兩拍。這個 2&nbsp;Hz 描述的是聲音強弱變化的快慢。耳朵聽到的音高仍在 440&nbsp;Hz 附近。</p>
+        <p>琴手怎麼知道該往哪裡轉？把原來的音稍微調高，若拍音變慢，表示兩個頻率更接近了。若拍音變快，就往反方向試。真實的琴聲還有許多泛音，練習時先聽兩個純音，會比較容易掌握這個訣竅。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://openstax.org/books/university-physics-volume-1/pages/17-6-beats" target="_blank" rel="noopener noreferrer">OpenStax。University Physics Volume 1，第17.6節 Beats。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，Physics，第14.4節 Sound Interference and Resonance。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +65,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1800" height="940" src="images/beats.png" alt="兩個純音疊加後，同一位置的聲壓隨時間變化。橙色曲線為包絡線，表示振幅隨時間的變化。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>樂器調音與拍音</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>

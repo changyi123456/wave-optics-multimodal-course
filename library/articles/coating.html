@@ -7,7 +7,9 @@
 <link rel="stylesheet" href="reading.css?v=1">
 <script defer src="../../media/公版UI/lucide.min.js"></script>
 <script defer src="../../media/公版UI/embed.js?v=20261223-1"></script>
-<script defer src="reading.js?v=1"></script>
+<script defer src="reading.js?v=2"></script>
+<link rel="stylesheet" href="lab.css?v=2">
+<script defer src="lab.js?v=2"></script>
 </head>
 <body class="reading">
 <main class="reader">
@@ -17,14 +19,42 @@
   <article>
     <header class="heading"><div class="unit">光的干涉與繞射</div><h1>薄膜干涉與鏡片鍍膜</h1></header>
     <div class="layout">
-      <p class="lead">用手機隔著玻璃拍攝夜景時，室內燈光的反射可能疊在景物上；相機鏡頭內部的反射，也可能降低影像對比。鏡片上的抗反射鍍膜，就是為了減少特定條件下的反射。香港天文台介紹，鍍膜鏡片沾上油脂後，厚薄不均的油膜還可能形成彩色污痕。這兩種看似不同的現象，都與薄膜不同界面反射的光波疊加有關。</p>
-      <figure>
-        <button class="expand" type="button" aria-label="放大圖像與操作"><img width="1774" height="887" src="images/coating.png" alt="左：鍍膜與鏡片的分層概念。右：膜厚差異與反射色彩的概念示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
+      <p class="lead">把眼鏡摘下來，對著白色的檯燈看鏡片上的倒影。燈明明是白的，倒影卻可能泛著淡淡的紫色或綠色。鏡片既然鍍了抗反射膜，為什麼還看得到有顏色的反光？</p>
+      <figure data-lab="coating">
+        <div class="lab-tools" hidden>
+          <div role="group" aria-label="圖解方式">
+            <button type="button" class="mode" aria-controls="model" aria-pressed="true"><i data-lucide="activity"></i>模擬</button>
+            <button type="button" class="mode" aria-controls="picture" aria-pressed="false"><i data-lucide="image"></i>原圖</button>
+          </div>
+          <button type="button" class="reset"><i data-lucide="rotate-ccw"></i>重設</button>
+          <button type="button" class="enlarge" aria-label="放大模擬" title="放大模擬"><i data-lucide="maximize-2"></i></button>
+        </div>
+        <div id="model" hidden>
+          <div class="lab-scene">
+            <canvas role="img" width="960" height="504"></canvas>
+            <div class="readouts" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="lab-controls"></div>
+          <div class="experiment"></div>
+          <small class="assume"></small>
+        </div>
+        <div id="picture"><button class="expand" type="button" aria-label="放大原圖"><img width="1774" height="887" src="images/coating.png" alt="左：鍍膜與鏡片的分層概念。右：膜厚差異與反射色彩的概念示意。"><span><i data-lucide="zoom-in" aria-hidden="true"></i> 放大</span></button>
         <figcaption>左：鍍膜與鏡片的分層概念。右：膜厚差異與反射色彩的概念示意。</figcaption>
         <p class="note">圖意改繪參考：李本瀅／香港天文台原文的鍍膜示意與油膜照片。</p>
-        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p>
+        <p class="note">製圖方式：AI生成教學圖，依物理概念重新構圖。</p></div>
       </figure>
-      <div class="prose"><p>薄膜是否能減少反射，取決於材料、厚度、入射光波長與入射角。材料的折射率n定義為真空中光速c與材料內光速v的比值，即n＝c/v。光進入材料後，頻率不變，傳播速度與波長改變；若真空中的波長為λ₀，材料中的波長就是λ₀/n。在均勻介質中，幾何距離乘上折射率，稱為該段光程；跨介質時，則把各段光程相加。因此，不能只看光在薄膜內多走了幾奈米。</p><p>考慮光從空氣垂直射入透明薄膜，再進入玻璃，且三者的折射率依序增加。光在薄膜上表面反射，以及進入薄膜後在下表面反射，都有反射造成的半個週期振動改變；兩者這項改變相同。後者另外在膜內往返一次，若膜厚為t，就多出2nt的光程。當這段光程相當於半個真空波長時，兩束反射光發生破壞性干涉，反射強度降低。最薄的設計條件可寫成：</p><div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mfrac><msub><mi>λ</mi><mn>0</mn></msub><mrow><mn>4</mn><mi>n</mi></mrow></mfrac></math></div></div>
+      <div class="prose">
+        <h2>多了一層膜，也多了一道反射光</h2>
+        <p>光從空氣射向鏡片，先在薄膜表面反射一部分。另有一部分進入薄膜，遇到玻璃再反射回來。兩道光幾乎沿著同一方向回到眼裡，後者卻在膜內多走了一個來回。</p>
+        <p>光進入薄膜以後，波長會怎麼變？光在真空中的速率 <i>c</i> 除以在薄膜中的速率 <i>v</i>，就是薄膜的折射率 <i>n</i>。光進入薄膜後，頻率不變，速率變小，波長也跟著縮短。把真空中的波長除以折射率，就得到膜內的波長。</p>
+        <h2>膜厚只有四分之一個波長</h2>
+        <p>先讓光垂直入射，並選用折射率介於空氣與玻璃之間的透明薄膜。兩道光各自在折射率較高的介質表面反射，反射時的相位都改變了 180°。兩者的相位差，便取決於其中一道光在膜內多走的路。</p>
+        <p>假如膜厚恰好是膜內波長的四分之一，往返一次就多走半個波長。把往返的距離乘以折射率，便是多出的光程，恰好等於真空波長的一半。兩道反射光反相，發生<strong>破壞性干涉</strong>。對真空波長為 <math><msub><mi>λ</mi><mn>0</mn></msub></math> 的光，符合這個條件的最小膜厚 <i>t</i> 為</p>
+        <div class="equation"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mi>t</mi><mo>=</mo><mfrac><msub><mi>λ</mi><mn>0</mn></msub><mrow><mn>4</mn><mi>n</mi></mrow></mfrac></math></div>
+        <p>以波長 550 奈米（nm）的綠光為例，薄膜折射率為 1.375 時，光在膜內的波長是 400&nbsp;nm。鍍上 100&nbsp;nm 厚的膜，就能讓這個波長的反射率降到最低。若兩道反射光振幅不相等，仍會有少量反光。</p>
+        <h2>白光裡，哪些顏色留了下來？</h2>
+        <p>保持膜厚不變，改看紅光或藍光。相同的一段路，對它們來說都不再是半個波長。因此，白光中有些色光反射得少，有些反射得多，倒影便帶上了顏色。鏡片上若沾了厚薄不一的油膜，也可能在不同位置看見不同的色彩。</p>
+      </div>
     </div>
     <details><summary><i data-lucide="book-marked" aria-hidden="true"></i> 原文出處</summary><ol><li><a href="https://www.hko.gov.hk/tc/education/earth-science/optical-phenomena/00359-why-are-spectacles-or-camera-lens-so-difficult-to-clean.html" target="_blank" rel="noopener noreferrer">李本瀅。為什麼眼鏡和相機鏡頭很難清潔？香港天文台。 <i data-lucide="external-link" aria-hidden="true"></i></a></li><li><a href="https://openstax.org/books/university-physics-volume-3/pages/3-4-interference-in-thin-films" target="_blank" rel="noopener noreferrer">補充物理資料：OpenStax，University Physics Volume 3，第3.4節 Interference in Thin Films。 <i data-lucide="external-link" aria-hidden="true"></i></a></li></ol></details>
   </article>
@@ -36,5 +66,6 @@
   </div>
   <div class="viewport" tabindex="0"><img width="1774" height="887" src="images/coating.png" alt="左：鍍膜與鏡片的分層概念。右：膜厚差異與反射色彩的概念示意。"></div>
 </dialog>
+<dialog class="wide-lab" aria-label="放大模擬"><div class="tools"><strong>薄膜干涉與鏡片鍍膜</strong><button class="exit-lab" type="button" aria-label="關閉放大模擬"><i data-lucide="x"></i></button></div></dialog>
 </body>
 </html>
